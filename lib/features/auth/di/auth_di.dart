@@ -1,6 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:tech_nest_admin/core/services/remote/dio_consumer.dart';
-import 'package:tech_nest_admin/features/auth/data/data_source/remote/auth_remote_data_source.dart';
+import 'package:tech_nest_admin/features/auth/data/data_source/auth_remote_data_source.dart';
 import 'package:tech_nest_admin/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:tech_nest_admin/features/auth/domain/use_cases/auth_login_use_case.dart';
 import 'package:tech_nest_admin/features/auth/domain/use_cases/auth_logout_use_case.dart';

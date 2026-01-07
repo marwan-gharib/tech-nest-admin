@@ -2,10 +2,7 @@ import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tech_nest_admin/core/constants/api_keys.dart';
-import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/params/auth_params.dart';
-import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/features/auth/presentation/cubit/auth_cubit.dart';
@@ -72,10 +69,6 @@ class _LoginScreenState extends State<LoginScreen> {
               BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {
                   if (state is AuthSuccess) {
-                    sl<CacheService>().setData(
-                      key: ApiKeys.token,
-                      value: state.adminEntity!.token,
-                    );
                     WidgetsBinding.instance.addPostFrameCallback(
                       (_) => context.go("/test"),
                     );
