@@ -1,0 +1,19 @@
+class ApiKeys {
+  const ApiKeys._();
+
+  static String get status => "status";
+  static String get message => "message";
+  static String get data => "data";
+  static String get id => "id";
+  static String get name => "name";
+  static String get email => "email";
+  static String get pass => "password";
+  static String get role => "role";
+  static String get description => "description";
+  static String get price => "price";
+  static String get stock => "stock";
+  static String get categoryID => "category_id";
+  static String get image => "image";
+  static String get quantity => "quantity";
+  static String get token => "token";
+}

@@ -1,0 +1,37 @@
+import 'package:dartz/dartz.dart';
+import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
+import 'package:tech_nest_admin/core/errors/failures/failure.dart';
+import 'package:tech_nest_admin/core/params/auth_params.dart';
+import 'package:tech_nest_admin/features/auth/data/data_source/remote/auth_remote_data_source.dart';
+import 'package:tech_nest_admin/features/auth/domain/entities/auth_admin_entity.dart';
+import 'package:tech_nest_admin/features/auth/domain/repositories/auth_repo.dart';
+
+class AuthRepoImpl extends AuthRepo {
+  final AuthRemoteDataSource _dataSource;
+
+  AuthRepoImpl(this._dataSource);
+
+  @override
+  Future<Either<Failure, AuthAdminEntity>> login(AuthParams params) async {
+    try {
+      final model = await _dataSource.login(params: params);
+      return Right(model.toEntity());
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errModel: e.errModel));
+    } catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> logout(String token) async {
+    try {
+      await _dataSource.logout(token: token);
+      return const Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errModel: e.errModel));
+    } catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+}
