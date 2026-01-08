@@ -18,3 +18,7 @@ final class AuthFailed extends AuthState {
 
   AuthFailed({required this.message});
 }
+
+final class Authinticated extends AuthState {}
+
+final class UnAuthinticated extends AuthState {}

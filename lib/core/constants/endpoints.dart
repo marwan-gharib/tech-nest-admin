@@ -6,6 +6,7 @@ class Endpoints {
 
   static String get login => "auth/login.php";
   static String get logout => "auth/logout.php";
+  static String get validateToken => "auth/validate_token.php";
 
   static String get productsAdd => "products/add.php";
   static String get productsUpdate => "products/upgate.php";

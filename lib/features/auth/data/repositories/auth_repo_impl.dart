@@ -24,6 +24,8 @@ class AuthRepoImpl extends AuthRepo {
       return Right(model.data!.toEntity());
     } on ServerException catch (e) {
       return Left(ServerFailure(errModel: e.errModel));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
     } catch (e) {
       return Left(UnknownFailure(message: e.toString()));
     }
@@ -39,6 +41,23 @@ class AuthRepoImpl extends AuthRepo {
       return const Right(null);
     } on ServerException catch (e) {
       return Left(ServerFailure(errModel: e.errModel));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, bool>> validateToken() async {
+    try {
+      final model = await _dataSource.validateToken();
+
+      return Right(model.statusCode == 200);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errModel: e.errModel));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
     } catch (e) {
       return Left(UnknownFailure(message: e.toString()));
     }

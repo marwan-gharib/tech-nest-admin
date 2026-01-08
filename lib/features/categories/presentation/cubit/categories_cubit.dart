@@ -24,6 +24,8 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   ) : super(CategoriesInitial());
 
   Future<void> addCategory({required CategoryParams params}) async {
+    emit(CategoriesLoading());
+
     final res = await _addCategoryUseCase.call(params: params);
 
     res.fold((failure) {
@@ -38,6 +40,8 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   }
 
   Future<void> updateCategory({required CategoryParams params}) async {
+    emit(CategoriesLoading());
+
     final res = await _updateCategoryUseCase.call(params: params);
 
     res.fold((failure) {
@@ -52,6 +56,8 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   }
 
   Future<void> deleteCategory({required CategoryParams params}) async {
+    emit(CategoriesLoading());
+
     final res = await _deleteCategoryUseCase.call(params: params);
 
     res.fold((failure) {
@@ -66,6 +72,8 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   }
 
   Future<void> fetchCategory({required String token}) async {
+    emit(CategoriesLoading());
+
     final res = await _getCategoriesUseCase.call(token: token);
 
     res.fold((failure) {

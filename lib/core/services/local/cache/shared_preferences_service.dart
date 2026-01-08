@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 
 class SharedPreferencesService extends CacheService {
@@ -8,28 +9,56 @@ class SharedPreferencesService extends CacheService {
 
   @override
   Future<bool> setData({required String key, required Object value}) async {
-    if (value is String) {
-      return await _prefs.setString(key, value);
-    } else if (value is bool) {
-      return await _prefs.setBool(key, value);
-    } else if (value is int) {
-      return await _prefs.setInt(key, value);
-    } else if (value is double) {
-      return await _prefs.setDouble(key, value);
-    } else {
-      throw UnsupportedError('Type not supported');
+    try {
+      if (value is String) {
+        return await _prefs.setString(key, value);
+      } else if (value is bool) {
+        return await _prefs.setBool(key, value);
+      } else if (value is int) {
+        return await _prefs.setInt(key, value);
+      } else if (value is double) {
+        return await _prefs.setDouble(key, value);
+      } else {
+        throw UnsupportedError('Type not supported');
+      }
+    } catch (e) {
+      throw CacheException(message: e.toString());
     }
   }
 
   @override
-  Object? get(String key) => _prefs.get(key);
+  Object? get(String key) {
+    try {
+      return _prefs.get(key);
+    } catch (e) {
+      throw CacheException(message: e.toString());
+    }
+  }
 
   @override
-  bool containsKey(String key) => _prefs.containsKey(key);
+  bool containsKey(String key) {
+    try {
+      return _prefs.containsKey(key);
+    } catch (e) {
+      throw CacheException(message: e.toString());
+    }
+  }
 
   @override
-  Future<bool> remove(String key) => _prefs.remove(key);
+  Future<bool> remove(String key) {
+    try {
+      return _prefs.remove(key);
+    } catch (e) {
+      throw CacheException(message: e.toString());
+    }
+  }
 
   @override
-  Future<bool> clear() => _prefs.clear();
+  Future<bool> clear() {
+    try {
+      return _prefs.clear();
+    } catch (e) {
+      throw CacheException(message: e.toString());
+    }
+  }
 }

@@ -1,5 +1,6 @@
 class RouterConsts {
   const RouterConsts._();
 
-  static String get loginPath => "/auth/login";
+  static String get loginScreenPath => "/auth/login";
+  static String get categoriesScreenPath => "/categories";
 }

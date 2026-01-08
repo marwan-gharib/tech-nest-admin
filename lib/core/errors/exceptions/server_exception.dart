@@ -5,3 +5,9 @@ class ServerException implements Exception {
 
   ServerException({required this.errModel});
 }
+
+class CacheException implements Exception {
+  final String message;
+
+  CacheException({required this.message});
+}
