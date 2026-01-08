@@ -14,8 +14,7 @@ final class AuthSuccess extends AuthState {
 }
 
 final class AuthFailed extends AuthState {
-  final int? status;
   final String message;
 
-  AuthFailed({this.status, required this.message});
+  AuthFailed({required this.message});
 }

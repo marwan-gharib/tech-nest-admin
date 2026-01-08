@@ -1,13 +1,14 @@
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
+import 'package:tech_nest_admin/features/auth/domain/entities/auth_admin_entity.dart';
 
-class AdminDataModel {
+class AdminModel {
   final int id;
   final String name;
   final String email;
   final String role;
   final String token;
 
-  AdminDataModel({
+  AdminModel({
     required this.id,
     required this.name,
     required this.email,
@@ -15,8 +16,8 @@ class AdminDataModel {
     required this.token,
   });
 
-  factory AdminDataModel.fromJson(Map<String, dynamic> json) {
-    return AdminDataModel(
+  factory AdminModel.fromJson(Map<String, dynamic> json) {
+    return AdminModel(
       id: json[ApiKeys.id],
       name: json[ApiKeys.name],
       email: json[ApiKeys.email],
@@ -33,5 +34,9 @@ class AdminDataModel {
       ApiKeys.role: role,
       ApiKeys.token: token,
     };
+  }
+
+  AuthAdminEntity toEntity() {
+    return AuthAdminEntity(id: id, name: name, email: email, token: token);
   }
 }

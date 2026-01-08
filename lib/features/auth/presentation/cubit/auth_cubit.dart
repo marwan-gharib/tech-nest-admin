@@ -17,37 +17,31 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> login({required AuthParams params}) async {
     emit(AuthLoading());
-    final result = await _authLoginUseCase.call(params: params);
+    final res = await _authLoginUseCase.call(params: params);
 
-    result.fold((l) {
-      if (l is ServerFailure) {
-        emit(
-          AuthFailed(
-            status: l.errModel.statusCode,
-            message: l.errModel.message,
-          ),
-        );
-      } else {
-        emit(AuthFailed(message: l.message ?? ""));
-      }
-    }, (r) => emit(AuthSuccess(adminEntity: r)));
+    res.fold((failure) {
+      emit(
+        AuthFailed(
+          message: failure is ServerFailure
+              ? failure.errModel.message
+              : failure.message ?? "",
+        ),
+      );
+    }, (adminData) => emit(AuthSuccess(adminEntity: adminData)));
   }
 
   Future<void> logout({required String token}) async {
     emit(AuthLoading());
-    final result = await _authLogoutUseCase.call(token: token);
+    final res = await _authLogoutUseCase.call(token: token);
 
-    result.fold((l) {
-      if (l is ServerFailure) {
-        emit(
-          AuthFailed(
-            status: l.errModel.statusCode,
-            message: l.errModel.message,
-          ),
-        );
-      } else {
-        emit(AuthFailed(message: l.message ?? ""));
-      }
-    }, (r) => emit(AuthSuccess()));
+    res.fold((failure) {
+      emit(
+        AuthFailed(
+          message: failure is ServerFailure
+              ? failure.errModel.message
+              : failure.message ?? "",
+        ),
+      );
+    }, (_) => emit(AuthSuccess()));
   }
 }

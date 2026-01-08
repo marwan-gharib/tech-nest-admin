@@ -21,7 +21,7 @@ class AuthRepoImpl extends AuthRepo {
 
       sl<CacheService>().setData(key: ApiKeys.token, value: model.data!.token);
 
-      return Right(model.toEntity());
+      return Right(model.data!.toEntity());
     } on ServerException catch (e) {
       return Left(ServerFailure(errModel: e.errModel));
     } catch (e) {

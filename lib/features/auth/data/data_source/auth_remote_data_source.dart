@@ -9,21 +9,21 @@ class AuthRemoteDataSource {
 
   AuthRemoteDataSource(this._api);
 
-  Future<AuthAdminModel> login({required AuthParams params}) async {
+  Future<AuthresponseModel> login({required AuthParams params}) async {
     final response = await _api.post(
       Endpoints.login,
       data: {ApiKeys.email: params.email, ApiKeys.pass: params.password},
     );
 
-    return AuthAdminModel.fromJson(response);
+    return AuthresponseModel.fromJson(response);
   }
 
-  Future<AuthAdminModel> logout({required String token}) async {
+  Future<AuthresponseModel> logout({required String token}) async {
     final response = await _api.post(
       Endpoints.logout,
       data: {ApiKeys.token: token},
     );
 
-    return AuthAdminModel.fromJson(response);
+    return AuthresponseModel.fromJson(response);
   }
 }
