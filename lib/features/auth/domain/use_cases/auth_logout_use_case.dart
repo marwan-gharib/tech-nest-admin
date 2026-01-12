@@ -7,7 +7,7 @@ class AuthLogoutUseCase {
 
   AuthLogoutUseCase(this._repo);
 
-  Future<Either<Failure, void>> call({required String token}) async {
-    return await _repo.logout(token);
+  Future<Either<Failure, void>> call() async {
+    return await _repo.logout();
   }
 }

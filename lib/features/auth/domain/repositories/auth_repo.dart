@@ -5,6 +5,5 @@ import 'package:tech_nest_admin/features/auth/domain/entities/auth_admin_entity.
 
 abstract class AuthRepo {
   Future<Either<Failure, AuthAdminEntity>> login(AuthParams params);
-  Future<Either<Failure, void>> logout(String token);
-  Future<Either<Failure, bool>> validateToken();
+  Future<Either<Failure, void>> logout();
 }

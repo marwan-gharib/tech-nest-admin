@@ -2,12 +2,14 @@ import 'package:dio/dio.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 import 'package:tech_nest_admin/core/errors/handling_errors/dio_exceptions.dart';
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';
+import 'package:tech_nest_admin/core/services/remote/dio_interceptor.dart';
 
 class DioConsumer extends ApiConsumer {
   final Dio dio;
 
   DioConsumer(this.dio) {
     dio.options.baseUrl = Endpoints.baseUrl;
+    dio.interceptors.add(DioInterceptor());
     dio.interceptors.add(
       LogInterceptor(
         error: true,

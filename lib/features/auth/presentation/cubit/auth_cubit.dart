@@ -5,20 +5,15 @@ import 'package:tech_nest_admin/core/params/auth_params.dart';
 import 'package:tech_nest_admin/features/auth/domain/entities/auth_admin_entity.dart';
 import 'package:tech_nest_admin/features/auth/domain/use_cases/auth_login_use_case.dart';
 import 'package:tech_nest_admin/features/auth/domain/use_cases/auth_logout_use_case.dart';
-import 'package:tech_nest_admin/features/auth/domain/use_cases/validate_token_use_case.dart';
 
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthLoginUseCase _authLoginUseCase;
   final AuthLogoutUseCase _authLogoutUseCase;
-  final ValidateTokenUseCase _validateTokenUseCase;
 
-  AuthCubit(
-    this._authLoginUseCase,
-    this._authLogoutUseCase,
-    this._validateTokenUseCase,
-  ) : super(AuthInitial());
+  AuthCubit(this._authLoginUseCase, this._authLogoutUseCase)
+    : super(AuthInitial());
 
   Future<void> login({required AuthParams params}) async {
     emit(AuthLoading());
@@ -35,9 +30,9 @@ class AuthCubit extends Cubit<AuthState> {
     }, (adminData) => emit(AuthSuccess(adminEntity: adminData)));
   }
 
-  Future<void> logout({required String token}) async {
+  Future<void> logout() async {
     emit(AuthLoading());
-    final res = await _authLogoutUseCase.call(token: token);
+    final res = await _authLogoutUseCase.call();
 
     res.fold((failure) {
       emit(
@@ -48,20 +43,5 @@ class AuthCubit extends Cubit<AuthState> {
         ),
       );
     }, (_) => emit(AuthSuccess()));
-  }
-
-  Future<void> validateToken({required String token}) async {
-    emit(AuthLoading());
-    final res = await _validateTokenUseCase.call();
-
-    res.fold((failure) {
-      emit(
-        AuthFailed(
-          message: failure is ServerFailure
-              ? failure.errModel.message
-              : failure.message ?? "",
-        ),
-      );
-    }, (isValid) => emit(isValid ? Authinticated() : UnAuthinticated()));
   }
 }

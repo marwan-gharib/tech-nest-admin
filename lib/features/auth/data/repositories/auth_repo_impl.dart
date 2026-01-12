@@ -32,28 +32,13 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   @override
-  Future<Either<Failure, void>> logout(String token) async {
+  Future<Either<Failure, void>> logout() async {
     try {
-      await _dataSource.logout(token: token);
+      await _dataSource.logout();
 
       sl<CacheService>().remove(ApiKeys.token);
 
       return const Right(null);
-    } on ServerException catch (e) {
-      return Left(ServerFailure(errModel: e.errModel));
-    } on CacheException catch (e) {
-      return Left(CacheFailure(message: e.message));
-    } catch (e) {
-      return Left(UnknownFailure(message: e.toString()));
-    }
-  }
-
-  @override
-  Future<Either<Failure, bool>> validateToken() async {
-    try {
-      final model = await _dataSource.validateToken();
-
-      return Right(model.statusCode == 200);
     } on ServerException catch (e) {
       return Left(ServerFailure(errModel: e.errModel));
     } on CacheException catch (e) {
