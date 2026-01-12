@@ -1,8 +1,6 @@
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
-import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/params/auth_params.dart';
-import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';
 import 'package:tech_nest_admin/features/auth/data/models/auth_response_model.dart';
 
@@ -15,21 +13,6 @@ class AuthRemoteDataSource {
     final response = await _api.post(
       Endpoints.login,
       data: {ApiKeys.email: params.email, ApiKeys.pass: params.password},
-    );
-
-    return AuthResponseModel.fromJson(response);
-  }
-
-  Future<AuthResponseModel> logout() async {
-    final response = await _api.post(Endpoints.logout);
-
-    return AuthResponseModel.fromJson(response);
-  }
-
-  Future<AuthResponseModel> validateToken() async {
-    final response = await _api.post(
-      Endpoints.validateToken,
-      data: {ApiKeys.token: sl<CacheService>().get(ApiKeys.token)},
     );
 
     return AuthResponseModel.fromJson(response);

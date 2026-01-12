@@ -34,4 +34,8 @@ class AppRouter {
       child: const CategoriesScreen(),
     ),
   );
+
+  static void navigateToLoginScreen() {
+    routes.go(RouterConsts.loginScreenPath);
+  }
 }

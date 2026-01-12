@@ -37,6 +37,6 @@ class AuthAdminModel {
   }
 
   AuthAdminEntity toEntity() {
-    return AuthAdminEntity(id: id, name: name, email: email, token: token);
+    return AuthAdminEntity(id: id, name: name, email: email);
   }
 }

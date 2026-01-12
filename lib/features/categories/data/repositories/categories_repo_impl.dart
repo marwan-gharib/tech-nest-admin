@@ -1,6 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 import 'package:tech_nest_admin/core/errors/failures/failure.dart';
+import 'package:tech_nest_admin/core/errors/failures/server_failure.dart';
+import 'package:tech_nest_admin/core/errors/failures/unknown_failure.dart';
 import 'package:tech_nest_admin/core/params/category_params.dart';
 import 'package:tech_nest_admin/features/categories/data/data_source/categories_remote_data_source.dart';
 import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
@@ -20,7 +22,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
       return Right(null);
     } on ServerException catch (e) {
-      return Left(ServerFailure(errModel: e.errModel));
+      return Left(ServerFailure(message: e.message));
     } catch (e) {
       return Left(UnknownFailure(message: e.toString()));
     }
@@ -35,7 +37,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
       return Right(null);
     } on ServerException catch (e) {
-      return Left(ServerFailure(errModel: e.errModel));
+      return Left(ServerFailure(message: e.message));
     } catch (e) {
       return Left(UnknownFailure(message: e.toString()));
     }
@@ -50,7 +52,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
       return Right(model.data!.map((e) => e.toEntity()).toList());
     } on ServerException catch (e) {
-      return Left(ServerFailure(errModel: e.errModel));
+      return Left(ServerFailure(message: e.message));
     } catch (e) {
       return Left(UnknownFailure(message: e.toString()));
     }
@@ -65,7 +67,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
       return Right(null);
     } on ServerException catch (e) {
-      return Left(ServerFailure(errModel: e.errModel));
+      return Left(ServerFailure(message: e.message));
     } catch (e) {
       return Left(UnknownFailure(message: e.toString()));
     }

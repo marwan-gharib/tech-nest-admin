@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
+import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/errors/handling_errors/dio_exceptions.dart';
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';
 import 'package:tech_nest_admin/core/services/remote/dio_interceptor.dart';
@@ -9,17 +12,9 @@ class DioConsumer extends ApiConsumer {
 
   DioConsumer(this.dio) {
     dio.options.baseUrl = Endpoints.baseUrl;
-    dio.interceptors.add(DioInterceptor());
-    dio.interceptors.add(
-      LogInterceptor(
-        error: true,
-        request: true,
-        requestBody: true,
-        requestHeader: true,
-        responseHeader: true,
-        responseBody: true,
-      ),
-    );
+    dio.options.responseType = ResponseType.json;
+    dio.interceptors.add(sl<DioInterceptor>());
+    dio.interceptors.add(sl<LogInterceptor>());
   }
 
   @override
@@ -37,9 +32,10 @@ class DioConsumer extends ApiConsumer {
 
       return response.data;
     } on DioException catch (e) {
-      DioExceptions.handlingDioExceptions(e);
+      DioExceptions.handle(e);
     } catch (e) {
-      throw Exception("Unknown Error from get method =>  ${e.toString()}");
+      log(e.toString());
+      throw Exception("Something went wrong. Please try again.");
     }
   }
 
@@ -59,9 +55,10 @@ class DioConsumer extends ApiConsumer {
 
       return response.data;
     } on DioException catch (e) {
-      DioExceptions.handlingDioExceptions(e);
+      DioExceptions.handle(e);
     } catch (e) {
-      throw Exception("Unknown Error from post method =>  ${e.toString()}");
+      log(e.toString());
+      throw Exception("Something went wrong. Please try again.");
     }
   }
 
@@ -81,9 +78,10 @@ class DioConsumer extends ApiConsumer {
 
       return response.data;
     } on DioException catch (e) {
-      DioExceptions.handlingDioExceptions(e);
+      DioExceptions.handle(e);
     } catch (e) {
-      throw Exception("Unknown Error from patch method =>  ${e.toString()}");
+      log(e.toString());
+      throw Exception("Something went wrong. Please try again.");
     }
   }
 
@@ -102,9 +100,10 @@ class DioConsumer extends ApiConsumer {
 
       return response.data;
     } on DioException catch (e) {
-      DioExceptions.handlingDioExceptions(e);
+      DioExceptions.handle(e);
     } catch (e) {
-      throw Exception("Unknown Error from delete method =>  ${e.toString()}");
+      log(e.toString());
+      throw Exception("Something went wrong. Please try again.");
     }
   }
 }

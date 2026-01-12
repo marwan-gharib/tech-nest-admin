@@ -1,5 +1,7 @@
+import 'dart:developer';
+
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
+import 'package:tech_nest_admin/core/errors/exceptions/cache_exception.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 
 class SharedPreferencesService extends CacheService {
@@ -19,10 +21,11 @@ class SharedPreferencesService extends CacheService {
       } else if (value is double) {
         return await _prefs.setDouble(key, value);
       } else {
-        throw UnsupportedError('Type not supported');
+        throw CacheException();
       }
     } catch (e) {
-      throw CacheException(message: e.toString());
+      log(e.toString());
+      throw CacheException();
     }
   }
 
@@ -31,7 +34,8 @@ class SharedPreferencesService extends CacheService {
     try {
       return _prefs.get(key);
     } catch (e) {
-      throw CacheException(message: e.toString());
+      log(e.toString());
+      throw CacheException();
     }
   }
 
@@ -40,7 +44,8 @@ class SharedPreferencesService extends CacheService {
     try {
       return _prefs.containsKey(key);
     } catch (e) {
-      throw CacheException(message: e.toString());
+      log(e.toString());
+      throw CacheException();
     }
   }
 
@@ -49,7 +54,8 @@ class SharedPreferencesService extends CacheService {
     try {
       return _prefs.remove(key);
     } catch (e) {
-      throw CacheException(message: e.toString());
+      log(e.toString());
+      throw CacheException();
     }
   }
 
@@ -58,7 +64,8 @@ class SharedPreferencesService extends CacheService {
     try {
       return _prefs.clear();
     } catch (e) {
-      throw CacheException(message: e.toString());
+      log(e.toString());
+      throw CacheException();
     }
   }
 }

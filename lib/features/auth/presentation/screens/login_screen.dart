@@ -1,14 +1,9 @@
-import 'dart:developer';
-
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tech_nest_admin/core/constants/api_keys.dart';
-import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/params/auth_params.dart';
 import 'package:tech_nest_admin/core/router/router_consts.dart';
-import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/features/auth/presentation/cubit/auth_cubit.dart';
@@ -55,7 +50,6 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Center(child: Text("Admin Login", style: AppTextStyles.headline)),
               SizedBox(height: 100),
-
               CustomInputField(
                 controller: _email,
                 lable: "E-mail Address",
@@ -75,36 +69,9 @@ class _LoginScreenState extends State<LoginScreen> {
               BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {
                   if (state is AuthSuccess) {
-                    log("${sl<CacheService>().get(ApiKeys.token)}");
                     context.go(RouterConsts.categoriesScreenPath);
                   } else if (state is AuthFailed) {
-                    log(state.message);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          state.message,
-                          textAlign: TextAlign.center,
-                        ),
-                        dismissDirection: DismissDirection.none,
-                        backgroundColor: AppColors.eye,
-                        padding: EdgeInsets.all(15),
-                        behavior: SnackBarBehavior.floating,
-                        margin: EdgeInsets.only(
-                          bottom: 20,
-                          left: 30,
-                          right: 30,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        duration: Duration(seconds: 1),
-                        width: null,
-                      ),
-                      snackBarAnimationStyle: AnimationStyle(
-                        duration: Duration(seconds: 1),
-                        reverseDuration: Duration(seconds: 1),
-                      ),
-                    );
+                    _snackBar(state.message);
                   }
                 },
                 builder: (context, state) {
@@ -153,5 +120,24 @@ class _LoginScreenState extends State<LoginScreen> {
       return "Password must be at least 8 characters";
     }
     return null;
+  }
+
+  ScaffoldFeatureController _snackBar(String message) {
+    return ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message, textAlign: TextAlign.center),
+        dismissDirection: DismissDirection.none,
+        backgroundColor: AppColors.eye,
+        padding: EdgeInsets.all(15),
+        behavior: SnackBarBehavior.floating,
+        margin: EdgeInsets.only(bottom: 20, left: 30, right: 30),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        duration: Duration(seconds: 3),
+      ),
+      snackBarAnimationStyle: AnimationStyle(
+        duration: Duration(seconds: 1),
+        reverseDuration: Duration(seconds: 1),
+      ),
+    );
   }
 }
