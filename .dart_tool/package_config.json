@@ -236,6 +236,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "restart_app",
+      "rootUri": "file:///C:/Users/marwa/AppData/Local/Pub/Cache/hosted/pub.dev/restart_app-1.3.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
+    },
+    {
       "name": "shared_preferences",
       "rootUri": "file:///C:/Users/marwa/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences-2.5.4",
       "packageUri": "lib/",

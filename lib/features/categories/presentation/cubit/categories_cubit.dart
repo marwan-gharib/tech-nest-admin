@@ -23,36 +23,53 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   ) : super(CategoriesInitial());
 
   Future<void> addCategory({required String categoryName}) async {
-    emit(CategoriesLoading());
+    final currentState = state;
+    if (currentState is! CategoriesLoaded) return;
 
     final res = await _addCategoryUseCase.call(categoryName: categoryName);
 
-    res.fold(
-      (failure) => emit(CategoriesFailed(message: failure.message)),
-      (_) => emit(CategoriesSuccess()),
-    );
+    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
+      newCategory,
+    ) {
+      final updatedList = List<CategoriesEntity>.from(currentState.categories)
+        ..add(newCategory);
+
+      emit(CategoriesLoaded(categories: updatedList));
+    });
   }
 
   Future<void> updateCategory({required CategoryParams params}) async {
-    emit(CategoriesLoading());
+    final currentState = state;
+    if (currentState is! CategoriesLoaded) return;
 
     final res = await _updateCategoryUseCase.call(params: params);
 
-    res.fold(
-      (failure) => emit(CategoriesFailed(message: failure.message)),
-      (_) => emit(CategoriesSuccess()),
-    );
+    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
+      updatedCategory,
+    ) {
+      final List<CategoriesEntity> updatedList = currentState.categories
+          .map((c) => c.id == params.id ? updatedCategory : c)
+          .toList();
+
+      emit(CategoriesLoaded(categories: updatedList));
+    });
   }
 
   Future<void> deleteCategory({required int categoryId}) async {
-    emit(CategoriesLoading());
+    final currentState = state;
+    if (currentState is! CategoriesLoaded) return;
 
     final res = await _deleteCategoryUseCase.call(categoryId: categoryId);
 
-    res.fold(
-      (failure) => emit(CategoriesFailed(message: failure.message)),
-      (_) => emit(CategoriesSuccess()),
-    );
+    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
+      _,
+    ) {
+      final List<CategoriesEntity> updatedList = currentState.categories
+          .where((e) => e.id != categoryId)
+          .toList();
+
+      emit(CategoriesLoaded(categories: updatedList));
+    });
   }
 
   Future<void> fetchCategory() async {

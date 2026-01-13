@@ -15,4 +15,5 @@ class AppColors {
   static const enabledBorder = Color(0xffCBD2E0);
   static const focusedBorder = Color.fromARGB(255, 137, 142, 152);
   static const checkBox = Color(0xff59CDBE);
+  static const transparent = Colors.transparent;
 }

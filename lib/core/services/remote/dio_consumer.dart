@@ -12,7 +12,6 @@ class DioConsumer extends ApiConsumer {
 
   DioConsumer(this.dio) {
     dio.options.baseUrl = Endpoints.baseUrl;
-    dio.options.responseType = ResponseType.json;
     dio.interceptors.add(sl<DioInterceptor>());
     dio.interceptors.add(sl<LogInterceptor>());
   }
@@ -22,12 +21,14 @@ class DioConsumer extends ApiConsumer {
     String path, {
     Map<String, dynamic>? data,
     Map<String, dynamic>? queryParameters,
+    Options? options,
   }) async {
     try {
       final response = await dio.get(
         path,
         data: data,
         queryParameters: queryParameters,
+        options: options,
       );
 
       return response.data;
@@ -45,12 +46,14 @@ class DioConsumer extends ApiConsumer {
     Map<String, dynamic>? data,
     bool isFormData = false,
     Map<String, dynamic>? queryParameters,
+    Options? options,
   }) async {
     try {
       final response = await dio.post(
         path,
         data: isFormData ? FormData.fromMap(data!) : data,
         queryParameters: queryParameters,
+        options: options,
       );
 
       return response.data;
@@ -68,12 +71,14 @@ class DioConsumer extends ApiConsumer {
     Map<String, dynamic>? data,
     bool isFormData = false,
     Map<String, dynamic>? queryParameters,
+    Options? options,
   }) async {
     try {
       final response = await dio.patch(
         path,
         data: isFormData ? FormData.fromMap(data!) : data,
         queryParameters: queryParameters,
+        options: options,
       );
 
       return response.data;
@@ -90,12 +95,14 @@ class DioConsumer extends ApiConsumer {
     String path, {
     Map<String, dynamic>? data,
     Map<String, dynamic>? queryParameters,
+    Options? options,
   }) async {
     try {
       final response = await dio.delete(
         path,
         data: data,
         queryParameters: queryParameters,
+        options: options,
       );
 
       return response.data;

@@ -1,4 +1,6 @@
+import 'package:dio/dio.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
+import 'package:tech_nest_admin/core/constants/app_consts.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 import 'package:tech_nest_admin/core/params/auth_params.dart';
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';
@@ -13,6 +15,7 @@ class AuthRemoteDataSource {
     final response = await _api.post(
       Endpoints.login,
       data: {ApiKeys.email: params.email, ApiKeys.pass: params.password},
+      options: Options(extra: <String, bool>{AppConsts.skipAuth: true}),
     );
 
     return AuthAdminModel.fromJson(response[ApiKeys.data] ?? {});

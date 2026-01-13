@@ -1,17 +1,14 @@
-import 'dart:ui';
+import 'dart:developer';
 import 'package:dio/dio.dart';
+import 'package:restart_app/restart_app.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
+import 'package:tech_nest_admin/core/constants/app_consts.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 
 class DioInterceptor extends Interceptor {
   final CacheService _cacheService;
-  final VoidCallback _onUnAuthorized;
 
-  DioInterceptor({
-    required CacheService cacheService,
-    required VoidCallback onUnAuthorized,
-  }) : _cacheService = cacheService,
-       _onUnAuthorized = onUnAuthorized;
+  DioInterceptor(this._cacheService);
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
@@ -21,9 +18,19 @@ class DioInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    if (err.response?.statusCode == 401) {
-      _onUnAuthorized();
+    final bool skipAuth = err.requestOptions.extra[AppConsts.skipAuth] == true
+        ? true
+        : false;
+
+    if (err.response?.statusCode == 401 && !skipAuth) {
+      log("🚨 UNAUTHORIZED DETECTED");
+      _cacheService.clear();
+      Restart.restartApp(
+        notificationTitle: "asxa",
+        notificationBody: "awsdxaswdxasiunxas",
+      );
     }
+
     super.onError(err, handler);
   }
 }

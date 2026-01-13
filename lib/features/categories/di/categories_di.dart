@@ -12,7 +12,7 @@ import 'package:tech_nest_admin/features/categories/presentation/cubit/categorie
 void initCategoriesDI(GetIt sl) {
   sl.registerLazySingleton(() => CategoriesRemoteDataSource(sl<ApiConsumer>()));
 
-  sl.registerLazySingleton(
+  sl.registerLazySingleton<CategoriesRepo>(
     () => CategoriesRepoImpl(sl<CategoriesRemoteDataSource>()),
   );
 

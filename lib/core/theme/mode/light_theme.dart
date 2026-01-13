@@ -32,4 +32,12 @@ class LightTheme {
           gapPadding: 10,
         ),
       );
+
+  static FloatingActionButtonThemeData get floatingActionButtonTheme =>
+      FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.textButton,
+        shape: CircleBorder(),
+        iconSize: 26,
+      );
 }

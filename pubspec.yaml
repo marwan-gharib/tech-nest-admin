@@ -20,6 +20,7 @@ dependencies:
   dartz:
   email_validator:
   shared_preferences:
+  restart_app:
 
 dev_dependencies:
   flutter_test:

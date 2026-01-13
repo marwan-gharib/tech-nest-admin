@@ -10,5 +10,6 @@ class AppTheme {
     appBarTheme: AppBarTheme(backgroundColor: AppColors.whiteBackground),
     elevatedButtonTheme: LightTheme.elevatedButtonTheme,
     inputDecorationTheme: LightTheme.inputDecorationTheme,
+    floatingActionButtonTheme: LightTheme.floatingActionButtonTheme,
   );
 }

@@ -14,13 +14,13 @@ class CategoriesRepoImpl extends CategoriesRepo {
   CategoriesRepoImpl(this._dataSource);
 
   @override
-  Future<Either<Failure, void>> addCategory({
+  Future<Either<Failure, CategoriesEntity>> addCategory({
     required String categoryName,
   }) async {
     try {
-      await _dataSource.add(categoryName: categoryName);
+      final model = await _dataSource.add(categoryName: categoryName);
 
-      return Right(null);
+      return Right(model.toEntity());
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -57,13 +57,13 @@ class CategoriesRepoImpl extends CategoriesRepo {
   }
 
   @override
-  Future<Either<Failure, void>> updateCategory({
+  Future<Either<Failure, CategoriesEntity>> updateCategory({
     required CategoryParams params,
   }) async {
     try {
-      await _dataSource.update(params: params);
+      final model = await _dataSource.update(params: params);
 
-      return Right(null);
+      return Right(model.toEntity());
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {

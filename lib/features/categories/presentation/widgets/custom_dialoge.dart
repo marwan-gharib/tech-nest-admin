@@ -1,34 +1,6 @@
-// import 'package:flutter/material.dart';
-
-// class CustomDialoge extends StatefulWidget {
-//   const CustomDialoge({super.key});
-
-//   @override
-//   State<CustomDialoge> createState() => _CustomDialogeState();
-// }
-
-// class _CustomDialogeState extends State<CustomDialoge> {
-//   late final TextEditingController _controller;
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     _controller = TextEditingController();
-//   }
-
-//   @override
-//   void dispose() {
-//     super.dispose();
-//     _controller.dispose();
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Dialog();
-//   }
-// }
-
 import 'package:flutter/material.dart';
+import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
+import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
 
 class CustomDialoge extends StatefulWidget {
   const CustomDialoge({super.key});
@@ -39,22 +11,34 @@ class CustomDialoge extends StatefulWidget {
 
 class _CustomDialogeState extends State<CustomDialoge>
     with SingleTickerProviderStateMixin {
-  final TextEditingController _controller = TextEditingController();
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    _controller = TextEditingController();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
       child: TweenAnimationBuilder(
-        tween: Tween<double>(begin: 0.8, end: 1),
-        duration: const Duration(milliseconds: 250),
+        tween: Tween<double>(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 700),
         curve: Curves.easeOut,
         builder: (context, value, child) {
           return Transform.scale(scale: value, child: child);
         },
         child: Container(
           padding: const EdgeInsets.all(20),
-          width: 320,
+          width: MediaQuery.of(context).size.width * 1.5,
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(16),
@@ -70,9 +54,10 @@ class _CustomDialogeState extends State<CustomDialoge>
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
-              TextField(
+              CustomInputField(
                 controller: _controller,
-                decoration: const InputDecoration(labelText: 'Category name'),
+                hint: "Category name",
+                keyboardType: TextInputType.name,
               ),
               const SizedBox(height: 20),
               Row(
@@ -90,7 +75,7 @@ class _CustomDialogeState extends State<CustomDialoge>
                         Navigator.pop(context, name);
                       }
                     },
-                    child: const Text('Add'),
+                    child: const Text('Add', style: AppTextStyles.buttonStyle),
                   ),
                 ],
               ),

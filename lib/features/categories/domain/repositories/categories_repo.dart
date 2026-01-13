@@ -4,9 +4,11 @@ import 'package:tech_nest_admin/core/params/category_params.dart';
 import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
 
 abstract class CategoriesRepo {
-  Future<Either<Failure, void>> addCategory({required String categoryName});
+  Future<Either<Failure, CategoriesEntity>> addCategory({
+    required String categoryName,
+  });
 
-  Future<Either<Failure, void>> updateCategory({
+  Future<Either<Failure, CategoriesEntity>> updateCategory({
     required CategoryParams params,
   });
 

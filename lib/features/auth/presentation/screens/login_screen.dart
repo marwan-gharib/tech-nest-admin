@@ -6,8 +6,9 @@ import 'package:tech_nest_admin/core/params/auth_params.dart';
 import 'package:tech_nest_admin/core/router/router_consts.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
+import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/features/auth/presentation/cubit/auth_cubit.dart';
-import 'package:tech_nest_admin/features/auth/presentation/widgets/custom_input_field.dart';
+import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -71,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   if (state is AuthSuccess) {
                     context.go(RouterConsts.categoriesScreenPath);
                   } else if (state is AuthFailed) {
-                    _snackBar(state.message);
+                    customSnackBar(context, message: state.message);
                   }
                 },
                 builder: (context, state) {
@@ -120,24 +121,5 @@ class _LoginScreenState extends State<LoginScreen> {
       return "Password must be at least 8 characters";
     }
     return null;
-  }
-
-  ScaffoldFeatureController _snackBar(String message) {
-    return ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message, textAlign: TextAlign.center),
-        dismissDirection: DismissDirection.none,
-        backgroundColor: AppColors.eye,
-        padding: EdgeInsets.all(15),
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.only(bottom: 20, left: 30, right: 30),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        duration: Duration(seconds: 3),
-      ),
-      snackBarAnimationStyle: AnimationStyle(
-        duration: Duration(seconds: 1),
-        reverseDuration: Duration(seconds: 1),
-      ),
-    );
   }
 }

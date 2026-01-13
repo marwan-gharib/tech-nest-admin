@@ -15,7 +15,7 @@ class CategoriesRemoteDataSource {
       data: {ApiKeys.name: categoryName},
     );
 
-    return CategoriesModel.fromJson(response);
+    return CategoriesModel.fromJson(response[ApiKeys.data]);
   }
 
   Future<CategoriesModel> update({required CategoryParams params}) async {
@@ -24,21 +24,21 @@ class CategoriesRemoteDataSource {
       data: {ApiKeys.id: params.id, ApiKeys.name: params.name},
     );
 
-    return CategoriesModel.fromJson(response);
+    return CategoriesModel.fromJson(response[ApiKeys.data]);
   }
 
-  Future<CategoriesModel> delete({required int categoryId}) async {
-    final response = await _api.delete(
+  Future<void> delete({required int categoryId}) async {
+    await _api.delete(
       Endpoints.categoriesDelete,
       data: {ApiKeys.id: categoryId},
     );
-
-    return CategoriesModel.fromJson(response);
   }
 
   Future<List<CategoriesModel>> get() async {
-    final List response = await _api.get(Endpoints.categoriesList);
+    final response = await _api.get(Endpoints.categoriesList);
 
-    return response.map((e) => CategoriesModel.fromJson(e)).toList();
+    final List list = response[ApiKeys.data] as List;
+
+    return list.map((e) => CategoriesModel.fromJson(e)).toList();
   }
 }

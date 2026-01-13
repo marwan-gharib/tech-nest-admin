@@ -6,19 +6,19 @@ class CustomInputField extends StatefulWidget {
   const CustomInputField({
     super.key,
     required this.controller,
-    required this.lable,
+    this.lable,
     required this.hint,
     required this.keyboardType,
     this.isPassword = false,
-    required this.validator,
+    this.validator,
   });
 
   final TextEditingController controller;
-  final String lable;
+  final String? lable;
   final String hint;
   final bool isPassword;
   final TextInputType keyboardType;
-  final String? Function(String? value) validator;
+  final String? Function(String? value)? validator;
 
   @override
   State<CustomInputField> createState() => _CustomInputFieldState();
@@ -46,10 +46,11 @@ class _CustomInputFieldState extends State<CustomInputField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 18),
-        Text(widget.lable, style: AppTextStyles.lable),
-        const SizedBox(height: 4),
-
+        if (widget.lable != null) ...[
+          const SizedBox(height: 18),
+          Text(widget.lable!, style: AppTextStyles.lable),
+          const SizedBox(height: 4),
+        ],
         TextFormField(
           errorBuilder: _errorBuilder,
           onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),

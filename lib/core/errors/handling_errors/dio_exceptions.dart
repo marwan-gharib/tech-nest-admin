@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 
@@ -42,6 +44,21 @@ class DioExceptions {
 
   static Never _handleHttpError(DioException e) {
     final statusCode = e.response?.statusCode;
+    final responseData = e.response?.data;
+    String? errorMessage;
+
+    if (responseData != null) {
+      if (responseData is Map<String, dynamic>) {
+        errorMessage = responseData['message'] ?? responseData['error'];
+      } else if (responseData is String) {
+        try {
+          final decoded = json.decode(responseData);
+          if (decoded is Map<String, dynamic>) {
+            errorMessage = decoded['message'] ?? decoded['error'];
+          }
+        } catch (_) {}
+      }
+    }
 
     switch (statusCode) {
       // 3xx Redirection
@@ -56,53 +73,55 @@ class DioExceptions {
       case 308:
         throw const ServerException(
           message:
-              'The resource you requested has been moved to a new location.',
+              'The requested resource has been moved. Please check the new location.',
         );
 
       // 4xx Client Errors
       case 400:
         throw const ServerException(
-          message:
-              'The request was invalid. Please check your input and try again.',
+          message: 'Invalid request. Please verify your input and try again.',
         );
 
       case 401:
-        throw const ServerException(
-          message: 'Your session has expired. Please login again to continue.',
+        throw ServerException(
+          message:
+              errorMessage ??
+              'Unauthorized access. Please login again or check your credentials.',
         );
 
       case 402:
         throw const ServerException(
-          message:
-              'Payment is required to proceed. Please complete the payment.',
+          message: 'Payment required. Please complete the payment to proceed.',
         );
 
       case 403:
-        throw const ServerException(
-          message: 'You do not have permission to perform this action.',
+        throw ServerException(
+          message:
+              errorMessage ??
+              'Access denied. You do not have the required permissions.',
         );
 
       case 404:
-        throw const ServerException(
-          message:
-              'The requested item could not be found. Please check and try again.',
+        throw ServerException(
+          message: errorMessage ?? 'The requested resource could not be found.',
         );
 
       case 405:
         throw const ServerException(
           message:
-              'This action is not allowed. Please contact support if needed.',
+              'This action is not allowed. Please contact support if you believe this is an error.',
         );
 
       case 406:
         throw const ServerException(
           message:
-              'The request format is not supported. Please modify and try again.',
+              'The requested format is not supported. Please modify your request and try again.',
         );
 
       case 407:
         throw const ServerException(
-          message: 'Authentication is required. Please check your credentials.',
+          message:
+              'Proxy authentication required. Please check your proxy settings.',
         );
 
       case 408:
@@ -113,24 +132,24 @@ class DioExceptions {
       case 409:
         throw const ServerException(
           message:
-              'There is a conflict with existing data. Please resolve it and try again.',
+              'Conflict detected. Please resolve any conflicts and try again.',
         );
 
       case 410:
         throw const ServerException(
-          message: 'This resource is no longer available.',
+          message: 'The requested resource is no longer available.',
         );
 
       case 411:
         throw const ServerException(
           message:
-              'Required information is missing. Please provide it and try again.',
+              'Missing required information. Please provide the necessary details and try again.',
         );
 
       case 412:
         throw const ServerException(
           message:
-              'The request conditions were not met. Please check and try again.',
+              'Precondition failed. Please verify the request conditions and try again.',
         );
 
       case 413:
@@ -164,45 +183,44 @@ class DioExceptions {
 
       case 418:
         throw const ServerException(
-          message: 'An unexpected error occurred. Please try again later.',
+          message: 'Unexpected error. Please try again later.',
         );
 
       case 421:
         throw const ServerException(
-          message:
-              'The request was sent to the wrong server. Please try again.',
+          message: 'The request was misdirected. Please try again.',
         );
 
       case 422:
         throw const ServerException(
-          message: 'Some provided data is invalid. Please check and try again.',
+          message: 'Invalid data provided. Please check and try again.',
         );
 
       case 423:
         throw const ServerException(
-          message: 'This resource is currently locked. Please try again later.',
+          message: 'This resource is locked. Please try again later.',
         );
 
       case 424:
         throw const ServerException(
           message:
-              'The request failed due to another related action. Please resolve it and try again.',
+              'The request failed due to a dependency. Please resolve the issue and try again.',
         );
 
       case 425:
         throw const ServerException(
-          message: 'Please wait and try again shortly.',
+          message: 'Too early. Please wait and try again shortly.',
         );
 
       case 426:
         throw const ServerException(
-          message: 'Please update the app to continue.',
+          message: 'Upgrade required. Please update the app to continue.',
         );
 
       case 428:
         throw const ServerException(
           message:
-              'Additional information is required to continue. Please provide it and try again.',
+              'Precondition required. Please provide the necessary information and try again.',
         );
 
       case 429:
@@ -213,19 +231,20 @@ class DioExceptions {
       case 431:
         throw const ServerException(
           message:
-              'Request information is too large. Please reduce it and try again.',
+              'Request header fields too large. Please reduce the size and try again.',
         );
 
       case 451:
         throw const ServerException(
           message:
-              'This content is not available in your region. Please contact support.',
+              'This content is restricted in your region. Please contact support.',
         );
 
       // 5xx Server Errors
       case 500:
-        throw const ServerException(
-          message: 'Something went wrong on our side. Please try again later.',
+        throw ServerException(
+          message:
+              errorMessage ?? 'Internal server error. Please try again later.',
         );
 
       case 501:
@@ -237,59 +256,59 @@ class DioExceptions {
       case 502:
         throw const ServerException(
           message:
-              'The server is temporarily unavailable. Please try again later.',
+              'Bad gateway. The server is temporarily unavailable. Please try again later.',
         );
 
       case 503:
-        throw const ServerException(
+        throw ServerException(
           message:
-              'The service is currently unavailable. Please try again later.',
+              errorMessage ?? 'Service unavailable. Please try again later.',
         );
 
       case 504:
         throw const ServerException(
           message:
-              'The server took too long to respond. Please try again later.',
+              'Gateway timeout. The server took too long to respond. Please try again later.',
         );
 
       case 505:
         throw const ServerException(
-          message:
-              'The server does not support this request. Please contact support.',
+          message: 'HTTP version not supported. Please contact support.',
         );
 
       case 506:
         throw const ServerException(
           message:
-              'A server configuration error occurred. Please try again later.',
+              'Variant also negotiates. A server configuration error occurred. Please try again later.',
         );
 
       case 507:
         throw const ServerException(
-          message: 'The server is out of storage. Please try again later.',
+          message: 'Insufficient storage. Please try again later.',
         );
 
       case 508:
         throw const ServerException(
           message:
-              'A server processing error occurred. Please try again later.',
+              'Loop detected. A server processing error occurred. Please try again later.',
         );
 
       case 510:
         throw const ServerException(
           message:
-              'Additional server extensions are required. Please contact support.',
+              'Not extended. Additional server extensions are required. Please contact support.',
         );
 
       case 511:
         throw const ServerException(
           message:
-              'Network authentication is required. Please check your connection.',
+              'Network authentication required. Please check your connection.',
         );
 
       default:
-        throw const ServerException(
-          message: 'Something went wrong. Please try again later.',
+        throw ServerException(
+          message:
+              errorMessage ?? 'An unexpected error occurred. Please try again.',
         );
     }
   }
