@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:tech_nest_admin/core/errors/failures/failure.dart';
-import 'package:tech_nest_admin/core/session/domain/repositories/session_repo.dart';
+import 'package:tech_nest_admin/core/app_lifecycle/domain/repositories/app_lifecycle_repo.dart';
 
 class LogoutUseCase {
-  final SessionRepo _repo;
+  final AppLifecycleRepo _repo;
 
   LogoutUseCase(this._repo);
 

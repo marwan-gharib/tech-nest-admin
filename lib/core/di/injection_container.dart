@@ -7,10 +7,10 @@ import 'package:tech_nest_admin/core/services/local/cache/shared_preferences_ser
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';
 import 'package:tech_nest_admin/core/services/remote/dio_consumer.dart';
 import 'package:tech_nest_admin/core/services/remote/dio_interceptor.dart';
-import 'package:tech_nest_admin/core/session/data/data_source/session_remote_data_source.dart';
-import 'package:tech_nest_admin/core/session/data/repositories/session_repo_impl.dart';
-import 'package:tech_nest_admin/core/session/domain/repositories/session_repo.dart';
-import 'package:tech_nest_admin/core/session/domain/use_cases/logout_use_case.dart';
+import 'package:tech_nest_admin/core/app_lifecycle/data/data_source/app_lifecycle_remote_data_source.dart';
+import 'package:tech_nest_admin/core/app_lifecycle/data/repositories/app_lifecycle_repo_impl.dart';
+import 'package:tech_nest_admin/core/app_lifecycle/domain/repositories/app_lifecycle_repo.dart';
+import 'package:tech_nest_admin/core/app_lifecycle/domain/use_cases/logout_use_case.dart';
 import 'package:tech_nest_admin/features/auth/di/auth_di.dart';
 import 'package:tech_nest_admin/features/categories/di/categories_di.dart';
 
@@ -24,13 +24,15 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(() => Dio());
   sl.registerLazySingleton<ApiConsumer>(() => DioConsumer(sl<Dio>()));
 
-  sl.registerLazySingleton(() => SessionRemoteDataSource(sl<ApiConsumer>()));
-
-  sl.registerLazySingleton<SessionRepo>(
-    () => SessionRepoImpl(sl<SessionRemoteDataSource>()),
+  sl.registerLazySingleton(
+    () => AppLifecycleRemoteDataSource(sl<ApiConsumer>()),
   );
 
-  sl.registerLazySingleton(() => LogoutUseCase(sl<SessionRepo>()));
+  sl.registerLazySingleton<AppLifecycleRepo>(
+    () => AppLifecycleRepoImpl(sl<AppLifecycleRemoteDataSource>()),
+  );
+
+  sl.registerLazySingleton(() => LogoutUseCase(sl<AppLifecycleRepo>()));
 
   sl.registerFactory(
     () => DioInterceptor(

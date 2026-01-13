@@ -7,13 +7,13 @@ import 'package:tech_nest_admin/core/errors/failures/failure.dart';
 import 'package:tech_nest_admin/core/errors/failures/server_failure.dart';
 import 'package:tech_nest_admin/core/errors/failures/unknown_failure.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
-import 'package:tech_nest_admin/core/session/data/data_source/session_remote_data_source.dart';
-import 'package:tech_nest_admin/core/session/domain/repositories/session_repo.dart';
+import 'package:tech_nest_admin/core/app_lifecycle/data/data_source/app_lifecycle_remote_data_source.dart';
+import 'package:tech_nest_admin/core/app_lifecycle/domain/repositories/app_lifecycle_repo.dart';
 
-class SessionRepoImpl extends SessionRepo {
-  final SessionRemoteDataSource _dataSource;
+class AppLifecycleRepoImpl extends AppLifecycleRepo {
+  final AppLifecycleRemoteDataSource _dataSource;
 
-  SessionRepoImpl(this._dataSource);
+  AppLifecycleRepoImpl(this._dataSource);
 
   @override
   Future<Either<Failure, void>> logout() async {
