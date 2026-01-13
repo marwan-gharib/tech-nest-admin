@@ -15,10 +15,10 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
   @override
   Future<Either<Failure, void>> addCategory({
-    required CategoryParams params,
+    required String categoryName,
   }) async {
     try {
-      await _dataSource.add(params: params);
+      await _dataSource.add(categoryName: categoryName);
 
       return Right(null);
     } on ServerException catch (e) {
@@ -30,10 +30,10 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
   @override
   Future<Either<Failure, void>> deleteCategory({
-    required CategoryParams params,
+    required int categoryId,
   }) async {
     try {
-      await _dataSource.delete(params: params);
+      await _dataSource.delete(categoryId: categoryId);
 
       return Right(null);
     } on ServerException catch (e) {
@@ -44,13 +44,11 @@ class CategoriesRepoImpl extends CategoriesRepo {
   }
 
   @override
-  Future<Either<Failure, List<CategoriesEntity>>> getCategories({
-    required String token,
-  }) async {
+  Future<Either<Failure, List<CategoriesEntity>>> getCategories() async {
     try {
-      final model = await _dataSource.get(token);
+      final model = await _dataSource.get();
 
-      return Right(model.data!.map((e) => e.toEntity()).toList());
+      return Right(model.map((e) => e.toEntity()).toList());
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {

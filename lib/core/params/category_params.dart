@@ -1,7 +1,6 @@
 class CategoryParams {
-  final int? id;
-  final String? name;
-  final String token;
+  final int id;
+  final String name;
 
-  CategoryParams({required this.token, this.name, this.id});
+  CategoryParams({required this.id, required this.name});
 }

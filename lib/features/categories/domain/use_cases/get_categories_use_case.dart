@@ -8,9 +8,7 @@ class GetCategoriesUseCase {
 
   GetCategoriesUseCase(this._repo);
 
-  Future<Either<Failure, List<CategoriesEntity>>> call({
-    required String token,
-  }) async {
-    return await _repo.getCategories(token: token);
+  Future<Either<Failure, List<CategoriesEntity>>> call() async {
+    return await _repo.getCategories();
   }
 }
