@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:tech_nest_admin/core/auth/auth_notifire.dart';
+import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/constants/app_consts.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';

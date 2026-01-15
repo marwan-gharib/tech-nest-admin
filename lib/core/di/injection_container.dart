@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tech_nest_admin/core/auth/auth_notifire.dart';
+import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/services/local/cache/shared_preferences_service.dart';
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';

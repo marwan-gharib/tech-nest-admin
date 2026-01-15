@@ -1,11 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
+import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/router/app_router.dart';
+import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initDependencies();
+
+  final cache = sl<CacheService>();
+  final authNotifier = sl<AuthNotifire>();
+
+  if (cache.containsKey(ApiKeys.token)) {
+    authNotifier.login();
+  } else {
+    authNotifier.logout();
+  }
+
   runApp(const MyApp());
 }
 

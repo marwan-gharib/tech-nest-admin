@@ -13,6 +13,7 @@ class CategoriesRemoteDataSource {
     final response = await _api.post(
       Endpoints.categoriesAdd,
       data: {ApiKeys.name: categoryName},
+      isFormData: true,
     );
 
     return CategoriesModel.fromJson(response[ApiKeys.data]);
@@ -22,6 +23,7 @@ class CategoriesRemoteDataSource {
     final response = await _api.patch(
       Endpoints.categoriesUpdate,
       data: {ApiKeys.id: params.id, ApiKeys.name: params.name},
+      isFormData: true,
     );
 
     return CategoriesModel.fromJson(response[ApiKeys.data]);

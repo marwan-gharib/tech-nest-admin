@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tech_nest_admin/core/auth/auth_notifire.dart';
+import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/router/router_consts.dart';

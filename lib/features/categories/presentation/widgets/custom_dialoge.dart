@@ -28,6 +28,7 @@ class _CustomDialogeState extends State<CustomDialoge>
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16),
       backgroundColor: Colors.transparent,
       child: TweenAnimationBuilder(
         tween: Tween<double>(begin: 0, end: 1),
@@ -38,7 +39,7 @@ class _CustomDialogeState extends State<CustomDialoge>
         },
         child: Container(
           padding: const EdgeInsets.all(20),
-          width: MediaQuery.of(context).size.width * 1.5,
+          width: MediaQuery.of(context).size.width * 0.9,
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(16),
@@ -63,10 +64,6 @@ class _CustomDialogeState extends State<CustomDialoge>
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
-                  ),
                   const SizedBox(width: 8),
                   ElevatedButton(
                     onPressed: () {

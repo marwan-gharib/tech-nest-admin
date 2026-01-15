@@ -61,7 +61,10 @@ class CategoriesScreen extends StatelessWidget {
             final String? name = await showDialog<String>(
               context: context,
               useRootNavigator: true,
-              builder: (context) => const CustomDialoge(),
+              builder: (context) => BlocProvider<CategoriesCubit>.value(
+                value: cubit,
+                child: const CustomDialoge(),
+              ),
             );
 
             if (name != null) {

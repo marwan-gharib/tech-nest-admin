@@ -21,6 +21,8 @@ dependencies:
   email_validator:
   shared_preferences:
   restart_app:
+  equatable:
+  image_picker:
 
 dev_dependencies:
   flutter_test:
