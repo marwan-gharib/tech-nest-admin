@@ -1,9 +1,9 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import 'package:tech_nest_admin/core/auth/auth_notifire.dart';
+import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/params/auth_params.dart';
-import 'package:tech_nest_admin/core/router/router_consts.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
@@ -70,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
               BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {
                   if (state is AuthSuccess) {
-                    context.go(RouterConsts.categoriesScreenPath);
+                    sl<AuthNotifire>().login();
                   } else if (state is AuthFailed) {
                     customSnackBar(context, message: state.message);
                   }

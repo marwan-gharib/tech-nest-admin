@@ -1,14 +1,14 @@
-import 'dart:developer';
 import 'package:dio/dio.dart';
-import 'package:restart_app/restart_app.dart';
+import 'package:tech_nest_admin/core/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/constants/app_consts.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 
 class DioInterceptor extends Interceptor {
   final CacheService _cacheService;
+  final AuthNotifire _authNotifire;
 
-  DioInterceptor(this._cacheService);
+  DioInterceptor(this._cacheService, this._authNotifire);
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
@@ -23,12 +23,8 @@ class DioInterceptor extends Interceptor {
         : false;
 
     if (err.response?.statusCode == 401 && !skipAuth) {
-      log("🚨 UNAUTHORIZED DETECTED");
       _cacheService.clear();
-      Restart.restartApp(
-        notificationTitle: "asxa",
-        notificationBody: "awsdxaswdxasiunxas",
-      );
+      _authNotifire.logout();
     }
 
     super.onError(err, handler);

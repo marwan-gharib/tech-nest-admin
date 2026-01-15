@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:tech_nest_admin/core/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/router/router_consts.dart';
@@ -13,13 +14,28 @@ import 'package:tech_nest_admin/features/categories/presentation/screens/categor
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
 class AppRouter {
-  const AppRouter._();
+  static final AuthNotifire _authNotifire = sl<AuthNotifire>();
+
+  AppRouter._();
 
   static GoRouter get routes => GoRouter(
     initialLocation: sl<CacheService>().containsKey(ApiKeys.token)
         ? RouterConsts.categoriesScreenPath
         : RouterConsts.loginScreenPath,
     routes: [authRoutes, categoriesRoutes],
+    redirect: (context, state) {
+      final bool isAuth = _authNotifire.isAuth;
+      final bool isLoggedIn =
+          state.matchedLocation == RouterConsts.loginScreenPath;
+
+      if (!isAuth && !isLoggedIn) {
+        return RouterConsts.loginScreenPath;
+      } else if (isAuth && isLoggedIn) {
+        return RouterConsts.categoriesScreenPath;
+      }
+      return null;
+    },
+    refreshListenable: _authNotifire,
   );
 
   static GoRoute get authRoutes => GoRoute(
@@ -37,11 +53,4 @@ class AppRouter {
       child: const CategoriesScreen(),
     ),
   );
-
-  static void navigateToLoginScreen() {
-    rootNavigatorKey.currentState?.pushNamedAndRemoveUntil(
-      RouterConsts.loginScreenPath,
-      (route) => false,
-    );
-  }
 }
