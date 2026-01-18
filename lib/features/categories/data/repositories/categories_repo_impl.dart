@@ -15,10 +15,10 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
   @override
   Future<Either<Failure, CategoriesEntity>> addCategory({
-    required String categoryName,
+    required CategoryParams params,
   }) async {
     try {
-      final model = await _dataSource.add(categoryName: categoryName);
+      final model = await _dataSource.add(params: params);
 
       return Right(model.toEntity());
     } on ServerException catch (e) {

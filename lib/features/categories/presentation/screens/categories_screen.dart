@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tech_nest_admin/core/params/category_params.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
@@ -55,25 +56,29 @@ class CategoriesScreen extends StatelessWidget {
           },
         ),
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () async {
-            final cubit = context.read<CategoriesCubit>();
-
-            final String? name = await showDialog<String>(
-              context: context,
-              useRootNavigator: true,
-              builder: (context) => BlocProvider<CategoriesCubit>.value(
-                value: cubit,
-                child: const CustomDialoge(),
-              ),
-            );
-
-            if (name != null) {
-              cubit.addCategory(categoryName: name);
-            }
-          },
+          onPressed: () => _onFabPressed(context),
           label: Icon(Icons.add),
         ),
       ),
     );
+  }
+
+  void _onFabPressed(BuildContext context) async {
+    final cubit = context.read<CategoriesCubit>();
+
+    final String? name = await showDialog<String>(
+      context: context,
+      useRootNavigator: true,
+      builder: (context) => BlocProvider<CategoriesCubit>.value(
+        value: cubit,
+        child: const CustomDialoge(),
+      ),
+    );
+
+    if (name != null) {
+      cubit.addCategory(
+        params: CategoryParams(name: name, img: cubit.categoryPicture),
+      );
+    }
   }
 }

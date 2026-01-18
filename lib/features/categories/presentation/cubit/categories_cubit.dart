@@ -17,9 +17,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   final DeleteCategoryUseCase _deleteCategoryUseCase;
   final GetCategoriesUseCase _getCategoriesUseCase;
 
-  XFile? _categoryPicture;
-
-  XFile? get categoryPicture => _categoryPicture;
+  XFile? categoryPicture;
 
   CategoriesCubit(
     this._addCategoryUseCase,
@@ -28,11 +26,11 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     this._getCategoriesUseCase,
   ) : super(CategoriesInitial());
 
-  Future<void> addCategory({required String categoryName}) async {
+  Future<void> addCategory({required CategoryParams params}) async {
     final currentState = state;
     if (currentState is! CategoriesLoaded) return;
 
-    final res = await _addCategoryUseCase.call(categoryName: categoryName);
+    final res = await _addCategoryUseCase.call(params: params);
 
     res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
       newCategory,
@@ -87,15 +85,5 @@ class CategoriesCubit extends Cubit<CategoriesState> {
       (failure) => emit(CategoriesFailed(message: failure.message)),
       (categories) => emit(CategoriesLoaded(categories: categories)),
     );
-  }
-
-  Future<void> pickCategoryPicture() async {
-    emit(CategoriesLoading());
-    final img = await ImagePicker().pickImage(source: ImageSource.gallery);
-
-    if (img != null) {
-      _categoryPicture = img;
-      emit(CategoriesImagePicked(img));
-    }
   }
 }

@@ -5,5 +5,5 @@ class CategoryParams {
   final String? name;
   final XFile? img;
 
-  CategoryParams({required this.id, required this.name, required this.img});
+  CategoryParams({this.id, this.name, this.img});
 }

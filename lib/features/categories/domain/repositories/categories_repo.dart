@@ -5,7 +5,7 @@ import 'package:tech_nest_admin/features/categories/domain/entities/categories_e
 
 abstract class CategoriesRepo {
   Future<Either<Failure, CategoriesEntity>> addCategory({
-    required String categoryName,
+    required CategoryParams params,
   });
 
   Future<Either<Failure, CategoriesEntity>> updateCategory({

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
+import 'package:tech_nest_admin/features/categories/presentation/widgets/pick_image_widget.dart';
 
 class CustomDialoge extends StatefulWidget {
   const CustomDialoge({super.key});
@@ -76,6 +78,7 @@ class _CustomDialogeState extends State<CustomDialoge>
                   ),
                 ],
               ),
+              ProviderScope(child: PickImageWidget()),
             ],
           ),
         ),

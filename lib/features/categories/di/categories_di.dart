@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';
 import 'package:tech_nest_admin/features/categories/data/data_source/categories_remote_data_source.dart';
 import 'package:tech_nest_admin/features/categories/data/repositories/categories_repo_impl.dart';
@@ -29,4 +30,6 @@ void initCategoriesDI(GetIt sl) {
       sl<GetCategoriesUseCase>(),
     ),
   );
+
+  sl.registerLazySingleton(() => ImagePicker());
 }

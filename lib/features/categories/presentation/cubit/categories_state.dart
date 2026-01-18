@@ -41,12 +41,3 @@ final class CategoriesFailed extends CategoriesState {
   @override
   List<Object?> get props => [message];
 }
-
-final class CategoriesImagePicked extends CategoriesState {
-  final XFile img;
-
-  const CategoriesImagePicked(this.img);
-
-  @override
-  List<Object?> get props => [img.path];
-}

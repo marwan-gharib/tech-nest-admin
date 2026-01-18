@@ -23,6 +23,7 @@ dependencies:
   restart_app:
   equatable:
   image_picker:
+  flutter_riverpod:
 
 dev_dependencies:
   flutter_test:
