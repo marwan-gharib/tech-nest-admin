@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,11 +28,14 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     this._getCategoriesUseCase,
   ) : super(CategoriesInitial());
 
-  Future<void> addCategory({required CategoryParams params}) async {
+  Future<void> addCategory({required String categoryName}) async {
     final currentState = state;
     if (currentState is! CategoriesLoaded) return;
 
-    final res = await _addCategoryUseCase.call(params: params);
+    final res = await _addCategoryUseCase.call(
+      categoryName: categoryName,
+      categoryImg: File(categoryPicture!.path),
+    );
 
     res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
       newCategory,
@@ -46,7 +51,10 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     final currentState = state;
     if (currentState is! CategoriesLoaded) return;
 
-    final res = await _updateCategoryUseCase.call(params: params);
+    final res = await _updateCategoryUseCase.call(
+      params: params,
+      categoryImg: File(categoryPicture!.path),
+    );
 
     res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
       updatedCategory,

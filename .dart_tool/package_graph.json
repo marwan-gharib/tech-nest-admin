@@ -19,7 +19,8 @@
         "go_router",
         "image_picker",
         "restart_app",
-        "shared_preferences"
+        "shared_preferences",
+        "skeletonizer"
       ],
       "devDependencies": [
         "flutter_lints",
@@ -49,6 +50,13 @@
         "stream_channel",
         "test_api",
         "vector_math"
+      ]
+    },
+    {
+      "name": "skeletonizer",
+      "version": "2.1.2",
+      "dependencies": [
+        "flutter"
       ]
     },
     {

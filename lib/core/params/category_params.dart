@@ -1,9 +1,6 @@
-import 'package:image_picker/image_picker.dart';
-
 class CategoryParams {
-  final int? id;
-  final String? name;
-  final XFile? img;
+  final int id;
+  final String name;
 
-  CategoryParams({this.id, this.name, this.img});
+  CategoryParams({required this.id, required this.name});
 }

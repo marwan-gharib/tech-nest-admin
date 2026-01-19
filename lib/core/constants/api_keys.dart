@@ -16,4 +16,5 @@ class ApiKeys {
   static String get image => "image";
   static String get quantity => "quantity";
   static String get token => "token";
+  static String get imgUrl => "image_url";
 }

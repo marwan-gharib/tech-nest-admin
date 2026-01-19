@@ -4,11 +4,16 @@ import 'package:tech_nest_admin/features/categories/domain/entities/categories_e
 class CategoriesModel {
   final int id;
   final String name;
+  final String imgUrl;
 
-  CategoriesModel({required this.id, required this.name});
+  CategoriesModel({required this.id, required this.name, required this.imgUrl});
 
   factory CategoriesModel.fromJson(Map<String, dynamic> json) {
-    return CategoriesModel(id: json[ApiKeys.id], name: json[ApiKeys.name]);
+    return CategoriesModel(
+      id: json[ApiKeys.id],
+      name: json[ApiKeys.name],
+      imgUrl: json[ApiKeys.imgUrl],
+    );
   }
 
   Map<String, dynamic> toJson() {
@@ -16,6 +21,6 @@ class CategoriesModel {
   }
 
   CategoriesEntity toEntity() {
-    return CategoriesEntity(id: id, name: name);
+    return CategoriesEntity(id: id, name: name, imgUrl: imgUrl);
   }
 }

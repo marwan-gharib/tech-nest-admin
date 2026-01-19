@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tech_nest_admin/core/params/category_params.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
-import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
+import 'package:tech_nest_admin/features/categories/presentation/widgets/category_card.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/custom_dialoge.dart';
+import 'package:tech_nest_admin/features/categories/presentation/widgets/skeleton_card.dart';
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
@@ -21,38 +22,35 @@ class CategoriesScreen extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            if (state is CategoriesLoading || state is CategoriesFailed) {
-              return Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
-              );
-            } else if (state is CategoriesLoaded) {
-              return BlocSelector<
-                CategoriesCubit,
-                CategoriesState,
-                List<CategoriesEntity>
-              >(
-                selector: (state) {
-                  if (state is CategoriesLoaded) {
-                    return state.categories;
-                  }
-                  return [];
-                },
-                builder: (context, categories) {
-                  return ListView.builder(
-                    itemCount: categories.length,
-                    itemBuilder: (context, i) {
-                      final category = categories[i];
-                      return Card(
-                        key: ValueKey(category.id),
-                        child: Text(category.name),
-                      );
-                    },
+            if (state is CategoriesLoading || state is CategoriesLoaded) {
+              final isLoading = state is CategoriesLoading;
+              final categories = !isLoading
+                  ? (state as CategoriesLoaded).categories
+                  : [];
+
+              return GridView.builder(
+                physics: BouncingScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                ),
+                itemCount: isLoading ? 12 : categories.length,
+                itemBuilder: (context, i) {
+                  final category = !isLoading ? categories[i] : null;
+
+                  return Skeletonizer(
+                    enabled: isLoading,
+                    child: isLoading
+                        ? SkeletonCard()
+                        : CategoryCard(category: category),
                   );
                 },
               );
-            } else {
-              return Container(color: Colors.grey, margin: EdgeInsets.all(30));
             }
+            return Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            );
           },
         ),
         floatingActionButton: FloatingActionButton.extended(
@@ -76,9 +74,7 @@ class CategoriesScreen extends StatelessWidget {
     );
 
     if (name != null) {
-      cubit.addCategory(
-        params: CategoryParams(name: name, img: cubit.categoryPicture),
-      );
+      cubit.addCategory(categoryName: name);
     }
   }
 }

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
+import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
+import 'package:tech_nest_admin/features/categories/presentation/riverpod/category_image_notifire.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/pick_image_widget.dart';
 
 class CustomDialoge extends StatefulWidget {
@@ -63,22 +66,37 @@ class _CustomDialogeState extends State<CustomDialoge>
                 keyboardType: TextInputType.name,
               ),
               const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  const SizedBox(width: 8),
-                  ElevatedButton(
-                    onPressed: () {
-                      final name = _controller.text.trim();
-                      if (name.isNotEmpty) {
-                        Navigator.pop(context, name);
-                      }
-                    },
-                    child: const Text('Add', style: AppTextStyles.buttonStyle),
-                  ),
-                ],
+              Consumer(
+                builder: (_, ref, child) {
+                  final img = ref.watch(categoryImageProvider);
+
+                  context.read<CategoriesCubit>().categoryPicture = img;
+
+                  return Row(
+                    mainAxisAlignment: img == null
+                        ? MainAxisAlignment.end
+                        : MainAxisAlignment.spaceBetween,
+                    children: [
+                      child!,
+                      img != null
+                          ? ElevatedButton(
+                              onPressed: () {
+                                final name = _controller.text.trim();
+                                if (name.isNotEmpty) {
+                                  Navigator.pop(context, name);
+                                }
+                              },
+                              child: Text(
+                                'Add',
+                                style: AppTextStyles.buttonStyle,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                    ],
+                  );
+                },
+                child: const PickImageWidget(),
               ),
-              ProviderScope(child: PickImageWidget()),
             ],
           ),
         ),

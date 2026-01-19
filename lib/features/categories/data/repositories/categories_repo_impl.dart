@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 import 'package:tech_nest_admin/core/errors/failures/failure.dart';
@@ -15,10 +16,14 @@ class CategoriesRepoImpl extends CategoriesRepo {
 
   @override
   Future<Either<Failure, CategoriesEntity>> addCategory({
-    required CategoryParams params,
+    required String categoryName,
+    required File categoryImg,
   }) async {
     try {
-      final model = await _dataSource.add(params: params);
+      final model = await _dataSource.add(
+        categoryName: categoryName,
+        categoryImg: categoryImg,
+      );
 
       return Right(model.toEntity());
     } on ServerException catch (e) {
@@ -59,9 +64,13 @@ class CategoriesRepoImpl extends CategoriesRepo {
   @override
   Future<Either<Failure, CategoriesEntity>> updateCategory({
     required CategoryParams params,
+    required File categoryImg,
   }) async {
     try {
-      final model = await _dataSource.update(params: params);
+      final model = await _dataSource.update(
+        params: params,
+        categoryImg: categoryImg,
+      );
 
       return Right(model.toEntity());
     } on ServerException catch (e) {

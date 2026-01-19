@@ -13,19 +13,19 @@ class PickImageWidget extends ConsumerWidget {
     final notifire = ref.read(categoryImageProvider.notifier);
 
     return SizedBox(
-      width: 48,
-      height: 48,
+      width: 60,
+      height: 60,
       child: img != null
           ? GestureDetector(
               onTap: () => notifire.clear(),
               child: CircleAvatar(
-                radius: 24,
+                radius: 30,
                 backgroundImage: FileImage(File(img.path)),
               ),
             )
           : GestureDetector(
               onTap: () async => await notifire.pickImage(),
-              child: const Icon(
+              child: Icon(
                 Icons.camera_alt_sharp,
                 color: AppColors.eye,
                 size: 28,

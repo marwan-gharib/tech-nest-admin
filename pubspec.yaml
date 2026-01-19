@@ -24,6 +24,7 @@ dependencies:
   equatable:
   image_picker:
   flutter_riverpod:
+  skeletonizer:
 
 dev_dependencies:
   flutter_test:
@@ -35,3 +36,6 @@ dev_dependencies:
 flutter:
 
   uses-material-design: true
+
+  assets:
+    - assets/

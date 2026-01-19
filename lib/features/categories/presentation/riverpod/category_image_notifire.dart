@@ -21,6 +21,7 @@ class CategoryImageNotifire extends StateNotifier<XFile?> {
 }
 
 final StateNotifierProvider<CategoryImageNotifire, XFile?>
-categoryImageProvider = StateNotifierProvider<CategoryImageNotifire, XFile?>(
-  (ref) => CategoryImageNotifire(sl<ImagePicker>()),
-);
+categoryImageProvider =
+    StateNotifierProvider.autoDispose<CategoryImageNotifire, XFile?>(
+      (ref) => CategoryImageNotifire(sl<ImagePicker>()),
+    );

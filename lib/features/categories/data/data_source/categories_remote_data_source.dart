@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 import 'package:tech_nest_admin/core/params/category_params.dart';
@@ -10,27 +11,33 @@ class CategoriesRemoteDataSource {
 
   CategoriesRemoteDataSource(this._api);
 
-  Future<CategoriesModel> add({required CategoryParams params}) async {
+  Future<CategoriesModel> add({
+    required String categoryName,
+    required File categoryImg,
+  }) async {
     final response = await _api.post(
       Endpoints.categoriesAdd,
       isFormData: true,
       data: {
-        ApiKeys.name: params.name,
-        ApiKeys.image: await uploadImageToAPI(params.img!),
+        ApiKeys.name: categoryName,
+        ApiKeys.image: await uploadImageToAPI(categoryImg),
       },
     );
 
     return CategoriesModel.fromJson(response[ApiKeys.data]);
   }
 
-  Future<CategoriesModel> update({required CategoryParams params}) async {
+  Future<CategoriesModel> update({
+    required CategoryParams params,
+    required File categoryImg,
+  }) async {
     final response = await _api.patch(
       Endpoints.categoriesUpdate,
       isFormData: true,
       data: {
         ApiKeys.id: params.id,
         ApiKeys.name: params.name,
-        ApiKeys.image: await uploadImageToAPI(params.img!),
+        ApiKeys.image: await uploadImageToAPI(categoryImg),
       },
     );
 

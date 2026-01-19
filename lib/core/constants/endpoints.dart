@@ -1,8 +1,7 @@
 class Endpoints {
   const Endpoints._();
 
-  static String get baseUrl =>
-      "http://192.168.1.13/tech-nest-backend/api/admin/";
+  static String get baseUrl => "http://192.168.1.13/tech-nest-backend/";
 
   static String get login => "auth/login.php";
   static String get logout => "auth/logout.php";

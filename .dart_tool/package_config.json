@@ -506,6 +506,12 @@
       "languageVersion": "3.5"
     },
     {
+      "name": "skeletonizer",
+      "rootUri": "file:///C:/Users/marwa/AppData/Local/Pub/Cache/hosted/pub.dev/skeletonizer-2.1.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
       "name": "sky_engine",
       "rootUri": "file:///C:/Users/marwa/Downloads/flutter_windows_3.32.7-stable/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
