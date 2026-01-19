@@ -12,7 +12,7 @@ class UpdateCategoryUseCase {
 
   Future<Either<Failure, CategoriesEntity>> call({
     required CategoryParams params,
-    required File categoryImg,
+    required File? categoryImg,
   }) async {
     return await _repo.updateCategory(params: params, categoryImg: categoryImg);
   }

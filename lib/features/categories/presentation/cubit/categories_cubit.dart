@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -53,7 +52,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
 
     final res = await _updateCategoryUseCase.call(
       params: params,
-      categoryImg: File(categoryPicture!.path),
+      categoryImg: categoryPicture != null ? File(categoryPicture!.path) : null,
     );
 
     res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (

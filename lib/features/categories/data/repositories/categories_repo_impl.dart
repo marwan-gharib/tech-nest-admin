@@ -64,7 +64,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
   @override
   Future<Either<Failure, CategoriesEntity>> updateCategory({
     required CategoryParams params,
-    required File categoryImg,
+    required File? categoryImg,
   }) async {
     try {
       final model = await _dataSource.update(

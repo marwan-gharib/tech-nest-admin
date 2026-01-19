@@ -29,7 +29,7 @@ class CategoriesRemoteDataSource {
 
   Future<CategoriesModel> update({
     required CategoryParams params,
-    required File categoryImg,
+    required File? categoryImg,
   }) async {
     final response = await _api.patch(
       Endpoints.categoriesUpdate,
@@ -37,7 +37,9 @@ class CategoriesRemoteDataSource {
       data: {
         ApiKeys.id: params.id,
         ApiKeys.name: params.name,
-        ApiKeys.image: await uploadImageToAPI(categoryImg),
+        ApiKeys.image: categoryImg != null
+            ? await uploadImageToAPI(categoryImg)
+            : null,
       },
     );
 

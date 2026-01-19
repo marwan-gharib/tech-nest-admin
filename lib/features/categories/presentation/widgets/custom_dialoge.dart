@@ -4,31 +4,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
+import 'package:tech_nest_admin/features/categories/presentation/enums/dialoge_enum.dart';
 import 'package:tech_nest_admin/features/categories/presentation/riverpod/category_image_notifire.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/pick_image_widget.dart';
 
-class CustomDialoge extends StatefulWidget {
-  const CustomDialoge({super.key});
+class CustomDialoge extends StatelessWidget {
+  final TextEditingController _controller;
+  final DialogeType _dialogeType;
 
-  @override
-  State<CustomDialoge> createState() => _CustomDialogeState();
-}
-
-class _CustomDialogeState extends State<CustomDialoge>
-    with SingleTickerProviderStateMixin {
-  late final TextEditingController _controller;
-
-  @override
-  void initState() {
-    _controller = TextEditingController();
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  CustomDialoge(
+    this._dialogeType, {
+    super.key,
+    TextEditingController? controller,
+  }) : _controller = controller ?? TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +43,14 @@ class _CustomDialogeState extends State<CustomDialoge>
             children: [
               const Icon(Icons.category, size: 48),
               const SizedBox(height: 12),
-              const Text(
-                'Add Category',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                _dialogeType == DialogeType.add
+                    ? "Add Category"
+                    : "Update Category",
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
               CustomInputField(
@@ -70,15 +63,18 @@ class _CustomDialogeState extends State<CustomDialoge>
                 builder: (_, ref, child) {
                   final img = ref.watch(categoryImageProvider);
 
-                  context.read<CategoriesCubit>().categoryPicture = img;
+                  if (img != null) {
+                    context.read<CategoriesCubit>().categoryPicture = img;
+                  }
 
                   return Row(
-                    mainAxisAlignment: img == null
-                        ? MainAxisAlignment.end
-                        : MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment:
+                        img != null || _dialogeType == DialogeType.update
+                        ? MainAxisAlignment.spaceBetween
+                        : MainAxisAlignment.end,
                     children: [
                       child!,
-                      img != null
+                      img != null || _dialogeType == DialogeType.update
                           ? ElevatedButton(
                               onPressed: () {
                                 final name = _controller.text.trim();
@@ -87,7 +83,9 @@ class _CustomDialogeState extends State<CustomDialoge>
                                 }
                               },
                               child: Text(
-                                'Add',
+                                _dialogeType == DialogeType.add
+                                    ? 'Add'
+                                    : 'Update',
                                 style: AppTextStyles.buttonStyle,
                               ),
                             )

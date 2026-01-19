@@ -6,6 +6,7 @@ import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
+import 'package:tech_nest_admin/features/categories/presentation/enums/dialoge_enum.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/category_card.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/custom_dialoge.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/skeleton_card.dart';
@@ -61,7 +62,9 @@ class CategoriesScreen extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
+        childAspectRatio: 0.85,
       ),
+      padding: EdgeInsets.only(top: 20, bottom: 80, left: 10, right: 10),
       itemCount: isLoading ? 12 : categories.length,
       itemBuilder: (context, i) {
         final category = !isLoading ? categories[i] : null;
@@ -82,12 +85,12 @@ class CategoriesScreen extends StatelessWidget {
       useRootNavigator: true,
       builder: (context) => BlocProvider<CategoriesCubit>.value(
         value: cubit,
-        child: const CustomDialoge(),
+        child: CustomDialoge(DialogeType.add),
       ),
     );
 
     if (name != null) {
-      cubit.addCategory(categoryName: name);
+      await cubit.addCategory(categoryName: name);
     }
   }
 }
