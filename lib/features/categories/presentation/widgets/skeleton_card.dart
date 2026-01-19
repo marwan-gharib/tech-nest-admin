@@ -22,7 +22,7 @@ class SkeletonCard extends StatelessWidget {
             Container(
               height: 20,
               width: MediaQuery.of(context).size.width * 0.3,
-              color: AppColors.eye,
+              color: AppColors.hintText,
             ),
           ],
         ),

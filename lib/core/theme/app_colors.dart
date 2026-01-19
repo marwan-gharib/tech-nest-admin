@@ -17,4 +17,5 @@ class AppColors {
   static Color get checkBox => Color(0xff59CDBE);
   static Color get transparent => Colors.transparent;
   static Color get cardBackground => Color(0xffF8F7F7);
+  static Color get screenBackground => Color(0xffE8E8E8);
 }

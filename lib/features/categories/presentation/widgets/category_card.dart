@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
@@ -30,7 +30,9 @@ class CategoryCard extends StatelessWidget {
                         ? child
                         : Center(
                             child: RepaintBoundary(
-                              child: CircularProgressIndicator(),
+                              child: SpinKitWaveSpinner(
+                                color: AppColors.primary,
+                              ),
                             ),
                           );
                   },
