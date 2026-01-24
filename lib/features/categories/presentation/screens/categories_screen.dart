@@ -21,12 +21,53 @@ class CategoriesScreen extends StatelessWidget {
         appBar: AppBar(title: Text("Categories")),
         body: BlocConsumer<CategoriesCubit, CategoriesState>(
           listener: (context, state) {
-            if (state is CategoriesFailed) {
-              customSnackBar(context, message: state.message);
+            final String message = state is CategoriesFailed
+                ? state.message
+                : "Deleting Successfully";
+
+            if (state is CategoriesDeletingSuccess ||
+                state is CategoriesFailed) {
+              customSnackBar(context, message: message);
             }
           },
           builder: (context, state) {
             if (state is CategoriesLoading || state is CategoriesLoaded) {
+              if (state is CategoriesLoaded && state.categories.isEmpty) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.category_outlined,
+                          size: 96,
+                          color: Colors.grey.shade400,
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'No categories yet',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Start by adding your first category',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey.shade600,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
+                  ),
+                );
+              }
+
               final isLoading = state is CategoriesLoading;
               final List<CategoriesEntity> categories = !isLoading
                   ? (state as CategoriesLoaded).categories

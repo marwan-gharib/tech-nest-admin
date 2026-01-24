@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:tech_nest_admin/core/errors/failures/failure.dart';
 import 'package:tech_nest_admin/core/params/category_params.dart';
@@ -12,8 +11,7 @@ class UpdateCategoryUseCase {
 
   Future<Either<Failure, CategoriesEntity>> call({
     required CategoryParams params,
-    required File? categoryImg,
   }) async {
-    return await _repo.updateCategory(params: params, categoryImg: categoryImg);
+    return await _repo.updateCategory(params: params);
   }
 }

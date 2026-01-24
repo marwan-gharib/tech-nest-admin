@@ -13,7 +13,7 @@ class Endpoints {
   static String get productsDelete => "products/delete.php";
 
   static String get categoriesAdd => "categories/add.php";
-  static String get categoriesUpdate => "categories/upgate.php";
+  static String get categoriesUpdate => "categories/update.php";
   static String get categoriesList => "categories/list.php";
   static String get categoriesDelete => "categories/delete.php";
 }

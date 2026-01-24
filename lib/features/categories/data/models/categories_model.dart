@@ -4,7 +4,7 @@ import 'package:tech_nest_admin/features/categories/domain/entities/categories_e
 class CategoriesModel {
   final int id;
   final String name;
-  final String imgUrl;
+  final String? imgUrl;
 
   CategoriesModel({required this.id, required this.name, required this.imgUrl});
 

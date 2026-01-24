@@ -1,7 +1,7 @@
 class CategoriesEntity {
   final int id;
   final String name;
-  final String imgUrl;
+  final String? imgUrl;
 
   CategoriesEntity({
     required this.id,

@@ -1,8 +1,9 @@
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
-import 'package:tech_nest_admin/core/params/category_params.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
@@ -39,6 +40,7 @@ class CategoryCard extends StatelessWidget {
                       children: [
                         Text(category.name),
                         InkWell(
+                          onTap: () => _onDeletePressed(context),
                           child: Icon(
                             Icons.delete,
                             size: 24,
@@ -74,19 +76,21 @@ class CategoryCard extends StatelessWidget {
       width: MediaQuery.of(context).size.width * 0.5,
       child: ClipRRect(
         borderRadius: BorderRadiusGeometry.circular(15),
-        child: Image.network(
-          "${Endpoints.baseUrl}${category.imgUrl}",
-          loadingBuilder: (context, child, loadingProgress) {
-            return loadingProgress == null
-                ? child
-                : Center(
-                    child: RepaintBoundary(
-                      child: SpinKitWaveSpinner(color: AppColors.primary),
-                    ),
-                  );
-          },
-          fit: BoxFit.cover,
-        ),
+        child: category.imgUrl != null
+            ? Image.network(
+                "${Endpoints.baseUrl}${category.imgUrl}",
+                loadingBuilder: (context, child, loadingProgress) {
+                  return loadingProgress == null
+                      ? child
+                      : Center(
+                          child: RepaintBoundary(
+                            child: SpinKitWaveSpinner(color: AppColors.primary),
+                          ),
+                        );
+                },
+                fit: BoxFit.cover,
+              )
+            : Image.asset("assets/images/broken_image_100.png"),
       ),
     );
   }
@@ -108,9 +112,49 @@ class CategoryCard extends StatelessWidget {
     );
 
     if (name != null) {
-      await cubit.updateCategory(
-        params: CategoryParams(id: category.id, name: name),
-      );
+      await cubit.updateCategory(id: category.id, name: name);
     }
+  }
+
+  void _onDeletePressed(BuildContext context) async {
+    AwesomeDialog(
+      context: context,
+      animType: AnimType.scale,
+      autoDismiss: true,
+      dismissOnBackKeyPress: true,
+      dismissOnTouchOutside: true,
+      dialogType: DialogType.question,
+      body: Text('Delete "${category.name}" category?'),
+      btnCancelOnPress: () => context.pop(),
+      btnCancelText: 'Cancle',
+      btnOkOnPress: () async {
+        final cubit = context.read<CategoriesCubit>();
+
+        _showLoadingDialog(context);
+
+        await cubit.deleteCategory(categoryId: category.id);
+        if (context.mounted) {
+          context.pop();
+        }
+      },
+      btnOkText: 'Ok',
+    ).show();
+  }
+
+  void _showLoadingDialog(BuildContext context) {
+    AwesomeDialog(
+      context: context,
+      dismissOnBackKeyPress: false,
+      dismissOnTouchOutside: false,
+      dialogType: DialogType.noHeader,
+      body: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SpinKitWaveSpinner(color: AppColors.primary),
+          const SizedBox(height: 12),
+          const Text('Deleting...'),
+        ],
+      ),
+    ).show();
   }
 }

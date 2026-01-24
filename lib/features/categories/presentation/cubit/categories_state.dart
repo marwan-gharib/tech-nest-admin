@@ -41,3 +41,7 @@ final class CategoriesFailed extends CategoriesState {
   @override
   List<Object?> get props => [message];
 }
+
+final class CategoriesDeletingSuccess extends CategoriesState {
+  const CategoriesDeletingSuccess();
+}

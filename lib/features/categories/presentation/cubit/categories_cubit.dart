@@ -46,14 +46,15 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     });
   }
 
-  Future<void> updateCategory({required CategoryParams params}) async {
+  Future<void> updateCategory({required int id, required String name}) async {
     final currentState = state;
     if (currentState is! CategoriesLoaded) return;
 
-    final res = await _updateCategoryUseCase.call(
-      params: params,
-      categoryImg: categoryPicture != null ? File(categoryPicture!.path) : null,
-    );
+    final img = categoryPicture != null ? File(categoryPicture!.path) : null;
+
+    final params = CategoryParams(id: id, name: name, img: img);
+
+    final res = await _updateCategoryUseCase.call(params: params);
 
     res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
       updatedCategory,
@@ -79,6 +80,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
           .where((e) => e.id != categoryId)
           .toList();
 
+      emit(CategoriesDeletingSuccess());
       emit(CategoriesLoaded(categories: updatedList));
     });
   }

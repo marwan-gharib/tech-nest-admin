@@ -7,6 +7,7 @@
       "name": "tech_nest_admin",
       "version": "1.0.0+1",
       "dependencies": [
+        "awesome_dialog",
         "cupertino_icons",
         "dartz",
         "dio",
@@ -51,6 +52,14 @@
         "stream_channel",
         "test_api",
         "vector_math"
+      ]
+    },
+    {
+      "name": "awesome_dialog",
+      "version": "3.3.0",
+      "dependencies": [
+        "flutter",
+        "rive"
       ]
     },
     {
@@ -280,6 +289,16 @@
         "stream_channel",
         "string_scanner",
         "term_glyph"
+      ]
+    },
+    {
+      "name": "rive",
+      "version": "0.14.1",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "meta",
+        "rive_native"
       ]
     },
     {
@@ -567,6 +586,23 @@
       ]
     },
     {
+      "name": "rive_native",
+      "version": "0.1.1",
+      "dependencies": [
+        "args",
+        "ffi",
+        "flutter",
+        "flutter_web_plugins",
+        "graphs",
+        "http",
+        "meta",
+        "path",
+        "plugin_platform_interface",
+        "vector_math",
+        "web"
+      ]
+    },
+    {
       "name": "test",
       "version": "1.28.0",
       "dependencies": [
@@ -714,6 +750,23 @@
     {
       "name": "vm_service",
       "version": "15.0.2",
+      "dependencies": []
+    },
+    {
+      "name": "args",
+      "version": "2.7.0",
+      "dependencies": []
+    },
+    {
+      "name": "graphs",
+      "version": "2.3.2",
+      "dependencies": [
+        "collection"
+      ]
+    },
+    {
+      "name": "ffi",
+      "version": "2.1.5",
       "dependencies": []
     },
     {
@@ -883,11 +936,6 @@
       ]
     },
     {
-      "name": "ffi",
-      "version": "2.1.5",
-      "dependencies": []
-    },
-    {
       "name": "platform",
       "version": "3.1.6",
       "dependencies": []
@@ -948,11 +996,6 @@
         "async",
         "path"
       ]
-    },
-    {
-      "name": "args",
-      "version": "2.7.0",
-      "dependencies": []
     },
     {
       "name": "convert",

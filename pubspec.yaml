@@ -26,6 +26,7 @@ dependencies:
   flutter_riverpod:
   skeletonizer:
   flutter_spinkit:
+  awesome_dialog:
 
 dev_dependencies:
   flutter_test:
@@ -39,4 +40,4 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/
+    - assets/images/
