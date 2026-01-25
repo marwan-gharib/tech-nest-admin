@@ -16,6 +16,9 @@ class AppColors {
   static Color get focusedBorder => Color.fromARGB(255, 137, 142, 152);
   static Color get checkBox => Color(0xff59CDBE);
   static Color get transparent => Colors.transparent;
+  static Color get white => Colors.white;
+  static Color get black => Colors.black;
   static Color get cardBackground => Color(0xffF8F7F7);
   static Color get screenBackground => Color(0xffE8E8E8);
+  static Color get grey => Color(0xffC5C5C1);
 }

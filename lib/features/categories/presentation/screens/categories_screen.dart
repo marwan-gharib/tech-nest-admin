@@ -9,6 +9,7 @@ import 'package:tech_nest_admin/features/categories/presentation/cubit/categorie
 import 'package:tech_nest_admin/features/categories/presentation/enums/dialoge_enum.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/category_card.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/custom_dialoge.dart';
+import 'package:tech_nest_admin/features/categories/presentation/widgets/empty_categories_widget.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/skeleton_card.dart';
 
 class CategoriesScreen extends StatelessWidget {
@@ -33,39 +34,7 @@ class CategoriesScreen extends StatelessWidget {
           builder: (context, state) {
             if (state is CategoriesLoading || state is CategoriesLoaded) {
               if (state is CategoriesLoaded && state.categories.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.category_outlined,
-                          size: 96,
-                          color: Colors.grey.shade400,
-                        ),
-                        const SizedBox(height: 16),
-                        const Text(
-                          'No categories yet',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Start by adding your first category',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey.shade600,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 20),
-                      ],
-                    ),
-                  ),
-                );
+                return EmptyCategoriesWidget();
               }
 
               final isLoading = state is CategoriesLoading;
@@ -105,7 +74,7 @@ class CategoriesScreen extends StatelessWidget {
         mainAxisSpacing: 10,
         childAspectRatio: 0.85,
       ),
-      padding: EdgeInsets.only(top: 20, bottom: 80, left: 10, right: 10),
+      padding: EdgeInsets.only(top: 20, bottom: 110, left: 10, right: 10),
       itemCount: isLoading ? 12 : categories.length,
       itemBuilder: (context, i) {
         final category = !isLoading ? categories[i] : null;

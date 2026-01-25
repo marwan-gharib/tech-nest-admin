@@ -61,6 +61,7 @@ class CategoryCard extends StatelessWidget {
           child: InkWell(
             onTap: () => _onEditPressed(context),
             child: CircleAvatar(
+              backgroundColor: AppColors.grey,
               radius: 16,
               child: Icon(Icons.edit_outlined, size: 18, color: AppColors.eye),
             ),
@@ -117,7 +118,9 @@ class CategoryCard extends StatelessWidget {
   }
 
   void _onDeletePressed(BuildContext context) async {
-    AwesomeDialog(
+    bool shouldDelete = false;
+
+    await AwesomeDialog(
       context: context,
       animType: AnimType.scale,
       autoDismiss: true,
@@ -125,20 +128,26 @@ class CategoryCard extends StatelessWidget {
       dismissOnTouchOutside: true,
       dialogType: DialogType.question,
       body: Text('Delete "${category.name}" category?'),
-      btnCancelOnPress: () => context.pop(),
-      btnCancelText: 'Cancle',
       btnOkOnPress: () async {
-        final cubit = context.read<CategoriesCubit>();
-
-        _showLoadingDialog(context);
-
-        await cubit.deleteCategory(categoryId: category.id);
-        if (context.mounted) {
-          context.pop();
-        }
+        shouldDelete = true;
       },
       btnOkText: 'Ok',
     ).show();
+
+    if (shouldDelete && context.mounted) {
+      final cubit = context.read<CategoriesCubit>();
+
+      await Future.delayed(Duration(milliseconds: 200));
+      if (context.mounted) {
+        _showLoadingDialog(context);
+        await Future.delayed(Duration(milliseconds: 500));
+      }
+      await cubit.deleteCategory(categoryId: category.id);
+
+      if (context.mounted) {
+        context.pop();
+      }
+    }
   }
 
   void _showLoadingDialog(BuildContext context) {

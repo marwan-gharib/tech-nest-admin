@@ -92,12 +92,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
       children: [
         Icon(Icons.error_outline, size: 16, color: AppColors.error),
         const SizedBox(width: 6),
-        Expanded(
-          child: Text(
-            errorText,
-            style: TextStyle(color: AppColors.error, fontSize: 12),
-          ),
-        ),
+        Expanded(child: Text(errorText, style: AppTextStyles.errorStyle)),
       ],
     );
   }
