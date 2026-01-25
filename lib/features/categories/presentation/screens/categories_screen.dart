@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
+import 'package:tech_nest_admin/core/widgets/custom_grid_widget.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
 import 'package:tech_nest_admin/features/categories/presentation/enums/dialoge_enum.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/category_card.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/custom_dialoge.dart';
-import 'package:tech_nest_admin/features/categories/presentation/widgets/empty_categories_widget.dart';
-import 'package:tech_nest_admin/features/categories/presentation/widgets/skeleton_card.dart';
+import 'package:tech_nest_admin/core/widgets/empty_screen_widget.dart';
+import 'package:tech_nest_admin/core/widgets/skeleton_card.dart';
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
@@ -34,7 +34,10 @@ class CategoriesScreen extends StatelessWidget {
           builder: (context, state) {
             if (state is CategoriesLoading || state is CategoriesLoaded) {
               if (state is CategoriesLoaded && state.categories.isEmpty) {
-                return EmptyCategoriesWidget();
+                return EmptyScreenWidget(
+                  icon: Icons.category,
+                  label: "category",
+                );
               }
 
               final isLoading = state is CategoriesLoading;
@@ -42,9 +45,11 @@ class CategoriesScreen extends StatelessWidget {
                   ? (state as CategoriesLoaded).categories
                   : [];
 
-              return _categoriesGrid(
+              return CustomGridWidget<CategoriesEntity>(
                 isLoading: isLoading,
-                categories: categories,
+                items: categories,
+                skeltonWidget: SkeletonCard(),
+                itemBuilder: (category) => CategoryCard(category: category),
               );
             }
             return Center(
@@ -59,31 +64,6 @@ class CategoriesScreen extends StatelessWidget {
           label: Icon(Icons.add),
         ),
       ),
-    );
-  }
-
-  GridView _categoriesGrid({
-    required bool isLoading,
-    required List<CategoriesEntity> categories,
-  }) {
-    return GridView.builder(
-      physics: BouncingScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 10,
-        mainAxisSpacing: 10,
-        childAspectRatio: 0.85,
-      ),
-      padding: EdgeInsets.only(top: 20, bottom: 110, left: 10, right: 10),
-      itemCount: isLoading ? 12 : categories.length,
-      itemBuilder: (context, i) {
-        final category = !isLoading ? categories[i] : null;
-
-        return Skeletonizer(
-          enabled: isLoading,
-          child: isLoading ? SkeletonCard() : CategoryCard(category: category!),
-        );
-      },
     );
   }
 

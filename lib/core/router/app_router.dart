@@ -10,6 +10,8 @@ import 'package:tech_nest_admin/features/auth/presentation/cubit/auth_cubit.dart
 import 'package:tech_nest_admin/features/auth/presentation/screens/login_screen.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
 import 'package:tech_nest_admin/features/categories/presentation/screens/categories_screen.dart';
+import 'package:tech_nest_admin/features/products/presentation/cubit/products_cubit.dart';
+import 'package:tech_nest_admin/features/products/presentation/screens/products_screen.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -20,9 +22,9 @@ class AppRouter {
 
   static GoRouter get routes => GoRouter(
     initialLocation: sl<CacheService>().containsKey(ApiKeys.token)
-        ? RouterConsts.categoriesScreenPath
+        ? RouterConsts.productsScreenPath
         : RouterConsts.loginScreenPath,
-    routes: [authRoutes, categoriesRoutes],
+    routes: [authRoutes, categoriesRoutes, productssRoutes],
     redirect: (context, state) {
       final bool isAuth = _authNotifire.isAuth;
       final bool isLoggedIn =
@@ -51,6 +53,14 @@ class AppRouter {
     builder: (context, state) => BlocProvider(
       create: (context) => sl<CategoriesCubit>()..fetchCategory(),
       child: const CategoriesScreen(),
+    ),
+  );
+
+  static GoRoute get productssRoutes => GoRoute(
+    path: RouterConsts.productsScreenPath,
+    builder: (context, state) => BlocProvider(
+      create: (context) => sl<ProductsCubit>()..fetchProduct(),
+      child: const ProductsScreen(),
     ),
   );
 }

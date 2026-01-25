@@ -3,4 +3,5 @@ class RouterConsts {
 
   static String get loginScreenPath => "/auth/login";
   static String get categoriesScreenPath => "/categories";
+  static String get productsScreenPath => "/products";
 }

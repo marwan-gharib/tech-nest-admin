@@ -12,6 +12,7 @@ import 'package:tech_nest_admin/core/app_lifecycle/data/repositories/app_lifecyc
 import 'package:tech_nest_admin/core/app_lifecycle/domain/repositories/app_lifecycle_repo.dart';
 import 'package:tech_nest_admin/features/auth/di/auth_di.dart';
 import 'package:tech_nest_admin/features/categories/di/categories_di.dart';
+import 'package:tech_nest_admin/features/products/di/products_di.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -49,4 +50,5 @@ Future<void> initDependencies() async {
 
   initAuthDI(sl);
   initCategoriesDI(sl);
+  initProductsDI(sl);
 }
