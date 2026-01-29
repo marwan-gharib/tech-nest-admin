@@ -18,6 +18,7 @@ class CustomGridWidget<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
+      itemCount: isLoading ? 12 : items.length,
       physics: BouncingScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
@@ -26,7 +27,6 @@ class CustomGridWidget<T> extends StatelessWidget {
         childAspectRatio: 0.85,
       ),
       padding: EdgeInsets.only(top: 20, bottom: 110, left: 10, right: 10),
-      itemCount: isLoading ? 12 : items.length,
       itemBuilder: (context, i) {
         final item = !isLoading ? items[i] : null;
 

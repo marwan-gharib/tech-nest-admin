@@ -24,7 +24,7 @@ class AppRouter {
     initialLocation: sl<CacheService>().containsKey(ApiKeys.token)
         ? RouterConsts.productsScreenPath
         : RouterConsts.loginScreenPath,
-    routes: [authRoutes, categoriesRoutes, productssRoutes],
+    routes: [authRoutes, categoriesRoutes, productsRoutes],
     redirect: (context, state) {
       final bool isAuth = _authNotifire.isAuth;
       final bool isLoggedIn =
@@ -33,7 +33,7 @@ class AppRouter {
       if (!isAuth && !isLoggedIn) {
         return RouterConsts.loginScreenPath;
       } else if (isAuth && isLoggedIn) {
-        return RouterConsts.categoriesScreenPath;
+        return RouterConsts.productsScreenPath;
       }
       return null;
     },
@@ -51,16 +51,18 @@ class AppRouter {
   static GoRoute get categoriesRoutes => GoRoute(
     path: RouterConsts.categoriesScreenPath,
     builder: (context, state) => BlocProvider(
-      create: (context) => sl<CategoriesCubit>()..fetchCategory(),
+      create: (context) => sl<CategoriesCubit>()..fetchCategories(),
       child: const CategoriesScreen(),
     ),
   );
 
-  static GoRoute get productssRoutes => GoRoute(
+  static GoRoute get productsRoutes => GoRoute(
     path: RouterConsts.productsScreenPath,
-    builder: (context, state) => BlocProvider(
-      create: (context) => sl<ProductsCubit>()..fetchProduct(),
-      child: const ProductsScreen(),
-    ),
+    builder: (context, state) {
+      return BlocProvider(
+        create: (context) => sl<ProductsCubit>()..fetchProduct(),
+        child: const ProductsScreen(),
+      );
+    },
   );
 }

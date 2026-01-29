@@ -15,7 +15,7 @@ dependencies:
   cupertino_icons:
   go_router:
   get_it:
-  dio:
+  dio: ^5.9.1
   flutter_bloc:
   dartz:
   email_validator:
@@ -27,6 +27,8 @@ dependencies:
   skeletonizer:
   flutter_spinkit:
   awesome_dialog:
+  count_stepper:
+  dropdown_textfield:
 
 dev_dependencies:
   flutter_test:

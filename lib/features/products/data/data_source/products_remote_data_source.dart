@@ -24,7 +24,7 @@ class ProductsRemoteDataSource {
       },
     );
 
-    return ProductModel.fromJson(response);
+    return ProductModel.fromJson(response[ApiKeys.data]);
   }
 
   Future<ProductModel> update({required ProductParams params}) async {
@@ -47,7 +47,7 @@ class ProductsRemoteDataSource {
       data: data,
     );
 
-    return ProductModel.fromJson(response);
+    return ProductModel.fromJson(response[ApiKeys.data]);
   }
 
   Future<void> delete({required int productId}) async {
@@ -55,11 +55,13 @@ class ProductsRemoteDataSource {
   }
 
   Future<List<ProductModel>> get({int? categoryId}) async {
-    final List<Map<String, dynamic>> response = await _api.get(
-      Endpoints.productsAdd,
+    final response = await _api.get(
+      Endpoints.productsList,
       data: categoryId != null ? {ApiKeys.categoryID: categoryId} : null,
     );
 
-    return response.map((product) => ProductModel.fromJson(product)).toList();
+    final list = response[ApiKeys.data] as List;
+
+    return list.map((product) => ProductModel.fromJson(product)).toList();
   }
 }

@@ -1,13 +1,12 @@
 import 'dart:io';
-import 'package:equatable/equatable.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
 import 'package:tech_nest_admin/core/params/category_params.dart';
-import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
+import 'package:tech_nest_admin/core/domain/entities/categories_entity.dart';
 import 'package:tech_nest_admin/features/categories/domain/use_cases/add_category_use_case.dart';
 import 'package:tech_nest_admin/features/categories/domain/use_cases/delete_category_use_case.dart';
-import 'package:tech_nest_admin/features/categories/domain/use_cases/get_categories_use_case.dart';
+import 'package:tech_nest_admin/core/domain/usecases/get_categories_use_case.dart';
 import 'package:tech_nest_admin/features/categories/domain/use_cases/update_category_use_case.dart';
 
 part 'categories_state.dart';
@@ -85,7 +84,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     });
   }
 
-  Future<void> fetchCategory() async {
+  Future<void> fetchCategories() async {
     emit(CategoriesLoading());
 
     final res = await _getCategoriesUseCase.call();

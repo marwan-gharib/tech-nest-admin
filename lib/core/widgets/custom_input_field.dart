@@ -6,7 +6,7 @@ class CustomInputField extends StatefulWidget {
   const CustomInputField({
     super.key,
     required this.controller,
-    this.lable,
+    required this.lable,
     required this.hint,
     required this.keyboardType,
     this.isPassword = false,
@@ -46,11 +46,6 @@ class _CustomInputFieldState extends State<CustomInputField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.lable != null) ...[
-          const SizedBox(height: 18),
-          Text(widget.lable!, style: AppTextStyles.lable),
-          const SizedBox(height: 4),
-        ],
         TextFormField(
           errorBuilder: _errorBuilder,
           onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
@@ -58,8 +53,11 @@ class _CustomInputFieldState extends State<CustomInputField> {
           cursorColor: AppColors.primary,
           cursorErrorColor: AppColors.primary,
           keyboardType: widget.keyboardType,
+          maxLines: null,
           obscureText: widget.isPassword ? _isObscure : false,
           decoration: InputDecoration(
+            labelText: widget.lable,
+            labelStyle: AppTextStyles.lable,
             hintText: widget.hint,
             hintStyle: AppTextStyles.hintStyle,
             suffixIcon: widget.isPassword && _hasText

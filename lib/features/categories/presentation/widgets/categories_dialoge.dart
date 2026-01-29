@@ -2,27 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:tech_nest_admin/core/state/image/image_provider.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
-import 'package:tech_nest_admin/features/categories/presentation/enums/dialoge_enum.dart';
-import 'package:tech_nest_admin/features/categories/presentation/riverpod/category_image_notifire.dart';
-import 'package:tech_nest_admin/features/categories/presentation/widgets/pick_image_widget.dart';
+import 'package:tech_nest_admin/core/enums/enums.dart';
+import 'package:tech_nest_admin/core/widgets/pick_image_widget.dart';
 
-class CustomDialoge extends ConsumerWidget {
-  final TextEditingController _controller;
+class CategoriesDialoge extends ConsumerStatefulWidget {
   final DialogeType _dialogeType;
+  final String? initialName;
 
-  CustomDialoge(
-    this._dialogeType, {
-    super.key,
-    TextEditingController? controller,
-  }) : _controller = controller ?? TextEditingController();
+  const CategoriesDialoge(this._dialogeType, {super.key, this.initialName});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen<XFile?>(categoryImageProvider, (previous, next) {
+  ConsumerState<CategoriesDialoge> createState() => _CategoriesDialogeState();
+}
+
+class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    _controller = TextEditingController(text: widget.initialName);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen<XFile?>(imageProvider, (previous, next) {
       context.read<CategoriesCubit>().categoryPicture = next;
     });
 
@@ -52,7 +67,7 @@ class CustomDialoge extends ConsumerWidget {
               const Icon(Icons.category, size: 48),
               const SizedBox(height: 12),
               Text(
-                _dialogeType == DialogeType.add
+                widget._dialogeType == DialogeType.add
                     ? "Add Category"
                     : "Update Category",
                 style: AppTextStyles.labelLarg,
@@ -61,6 +76,7 @@ class CustomDialoge extends ConsumerWidget {
               CustomInputField(
                 controller: _controller,
                 hint: "Category name",
+                lable: "Name",
                 keyboardType: TextInputType.name,
               ),
               const SizedBox(height: 20),
@@ -75,15 +91,16 @@ class CustomDialoge extends ConsumerWidget {
   Consumer _dialogeActionButtons(BuildContext context) {
     return Consumer(
       builder: (_, ref, child) {
-        final img = ref.watch(categoryImageProvider);
+        final img = ref.watch(imageProvider);
 
         return Row(
-          mainAxisAlignment: img != null || _dialogeType == DialogeType.update
+          mainAxisAlignment:
+              img != null || widget._dialogeType == DialogeType.update
               ? MainAxisAlignment.spaceBetween
               : MainAxisAlignment.end,
           children: [
             child!,
-            img != null || _dialogeType == DialogeType.update
+            img != null || widget._dialogeType == DialogeType.update
                 ? _dialogeButton(context)
                 : const SizedBox.shrink(),
           ],
@@ -98,11 +115,11 @@ class CustomDialoge extends ConsumerWidget {
       onPressed: () {
         final name = _controller.text.trim();
         if (name.isNotEmpty) {
-          Navigator.pop(context, name);
+          Navigator.pop<String>(context, name);
         }
       },
       child: Text(
-        _dialogeType == DialogeType.add ? 'Add' : 'Update',
+        widget._dialogeType == DialogeType.add ? 'Add' : 'Update',
         style: AppTextStyles.buttonStyle,
       ),
     );

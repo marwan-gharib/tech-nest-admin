@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
+import 'package:tech_nest_admin/core/domain/repositories/categories_repo.dart';
+import 'package:tech_nest_admin/core/domain/usecases/get_categories_use_case.dart';
 import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/services/local/cache/shared_preferences_service.dart';
@@ -47,6 +50,10 @@ Future<void> initDependencies() async {
       responseBody: true,
     ),
   );
+
+  sl.registerLazySingleton(() => GetCategoriesUseCase(sl<CategoriesRepo>()));
+
+  sl.registerFactory(() => FetchCategoriesCubit(sl<GetCategoriesUseCase>()));
 
   initAuthDI(sl);
   initCategoriesDI(sl);

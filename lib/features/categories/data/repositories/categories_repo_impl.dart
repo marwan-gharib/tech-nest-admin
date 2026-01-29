@@ -6,8 +6,8 @@ import 'package:tech_nest_admin/core/errors/failures/server_failure.dart';
 import 'package:tech_nest_admin/core/errors/failures/unknown_failure.dart';
 import 'package:tech_nest_admin/core/params/category_params.dart';
 import 'package:tech_nest_admin/features/categories/data/data_source/categories_remote_data_source.dart';
-import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
-import 'package:tech_nest_admin/features/categories/domain/repositories/categories_repo.dart';
+import 'package:tech_nest_admin/core/domain/entities/categories_entity.dart';
+import 'package:tech_nest_admin/core/domain/repositories/categories_repo.dart';
 
 class CategoriesRepoImpl extends CategoriesRepo {
   final CategoriesRemoteDataSource _dataSource;

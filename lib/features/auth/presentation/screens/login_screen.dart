@@ -50,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: EdgeInsets.symmetric(horizontal: 17, vertical: 20),
             children: [
               Center(child: Text("Admin Login", style: AppTextStyles.headline)),
-              SizedBox(height: 100),
+              const SizedBox(height: 100),
               CustomInputField(
                 controller: _email,
                 lable: "E-mail Address",
@@ -58,6 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.emailAddress,
                 validator: _emailValditor,
               ),
+              const SizedBox(height: 22),
               CustomInputField(
                 controller: _password,
                 lable: "Password",

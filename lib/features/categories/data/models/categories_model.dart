@@ -1,5 +1,5 @@
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
-import 'package:tech_nest_admin/features/categories/domain/entities/categories_entity.dart';
+import 'package:tech_nest_admin/core/domain/entities/categories_entity.dart';
 
 class CategoriesModel {
   final int id;

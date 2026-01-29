@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:tech_nest_admin/core/params/product_params.dart';
 import 'package:tech_nest_admin/features/products/domain/entities/product_entity.dart';
 import 'package:tech_nest_admin/features/products/domain/use_cases/add_product_use_case.dart';
@@ -15,6 +18,8 @@ class ProductsCubit extends Cubit<ProductsState> {
   final DeleteProductUseCase _deleteProductUseCase;
   final GetProductsUseCase _getProductsUseCase;
 
+  XFile? productPicture;
+
   ProductsCubit(
     this._addProductUseCase,
     this._updateProductUseCase,
@@ -22,11 +27,26 @@ class ProductsCubit extends Cubit<ProductsState> {
     this._getProductsUseCase,
   ) : super(ProductsInitial());
 
-  Future<void> addProduct({required ProductParams params}) async {
+  Future<void> addProduct({
+    required String name,
+    required String description,
+    required double price,
+    required int stock,
+    required int categoryId,
+  }) async {
     final currentState = state;
     if (currentState is! ProductsLoaded) return;
 
-    final res = await _addProductUseCase.call(params: params);
+    final res = await _addProductUseCase.call(
+      params: ProductParams(
+        name: name,
+        description: description,
+        price: price,
+        stock: stock,
+        categoryId: categoryId,
+        image: File(productPicture!.path),
+      ),
+    );
 
     res.fold((failure) => emit(ProductsFailed(message: failure.message)), (
       newProduct,
@@ -38,11 +58,28 @@ class ProductsCubit extends Cubit<ProductsState> {
     });
   }
 
-  Future<void> updateProduct({required ProductParams params}) async {
+  Future<void> updateProduct({
+    required int id,
+    required String name,
+    required String description,
+    required double price,
+    required int stock,
+    required int categoryId,
+  }) async {
     final currentState = state;
     if (currentState is! ProductsLoaded) return;
 
-    final res = await _updateProductUseCase.call(params: params);
+    final res = await _updateProductUseCase.call(
+      params: ProductParams(
+        id: id,
+        name: name,
+        description: description,
+        price: price,
+        stock: stock,
+        categoryId: categoryId,
+        image: File(productPicture!.path),
+      ),
+    );
 
     res.fold((failure) => emit(ProductsFailed(message: failure.message)), (
       newProduct,

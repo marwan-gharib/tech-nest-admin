@@ -1,16 +1,16 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tech_nest_admin/core/state/image/image_provider.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
-import 'package:tech_nest_admin/features/categories/presentation/riverpod/category_image_notifire.dart';
 
 class PickImageWidget extends ConsumerWidget {
   const PickImageWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final img = ref.watch(categoryImageProvider);
-    final notifire = ref.read(categoryImageProvider.notifier);
+    final img = ref.watch(imageProvider);
+    final notifire = ref.read(imageProvider.notifier);
 
     return SizedBox(
       width: 60,

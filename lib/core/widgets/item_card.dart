@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:tech_nest_admin/core/constants/assets.dart';
+import 'package:tech_nest_admin/core/constants/endpoints.dart';
+import 'package:tech_nest_admin/core/theme/app_colors.dart';
+import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
+
+class ItemCard extends StatelessWidget {
+  final String name;
+  final String? imgUrl;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+  final double? price;
+
+  const ItemCard({
+    super.key,
+    required this.name,
+    required this.imgUrl,
+    required this.onEdit,
+    required this.onDelete,
+    this.price,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Card(
+            color: AppColors.cardBackground,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                children: [
+                  _imgWidget(context),
+                  SizedBox(height: 16),
+                  _lablesAndDeleteButton(),
+                ],
+              ),
+            ),
+          ),
+        ),
+        _editButton(),
+      ],
+    );
+  }
+
+  SizedBox _imgWidget(BuildContext context) {
+    return SizedBox(
+      height: 120,
+      width: MediaQuery.of(context).size.width * 0.5,
+      child: ClipRRect(
+        borderRadius: BorderRadiusGeometry.circular(15),
+        child: imgUrl != null
+            ? Image.network(
+                "${Endpoints.baseUrl}$imgUrl",
+                loadingBuilder: (context, child, loadingProgress) {
+                  return loadingProgress == null
+                      ? child
+                      : Center(
+                          child: RepaintBoundary(
+                            child: SpinKitWaveSpinner(color: AppColors.primary),
+                          ),
+                        );
+                },
+                fit: BoxFit.cover,
+              )
+            : Image.asset(Assets.brokenImage),
+      ),
+    );
+  }
+
+  Padding _lablesAndDeleteButton() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 12, right: 5),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            children: [
+              Text(name),
+              if (price != null) Text("$price \$", style: AppTextStyles.lable),
+            ],
+          ),
+          InkWell(
+            onTap: onDelete,
+            child: Icon(Icons.delete, size: 24, color: AppColors.special),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Positioned _editButton() {
+    return Positioned(
+      top: 0,
+      right: 10,
+      child: InkWell(
+        onTap: onEdit,
+        child: CircleAvatar(
+          backgroundColor: AppColors.grey,
+          radius: 16,
+          child: Icon(Icons.edit_outlined, size: 18, color: AppColors.eye),
+        ),
+      ),
+    );
+  }
+}
