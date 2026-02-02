@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:dartz/dartz.dart';
 import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 import 'package:tech_nest_admin/core/errors/failures/failure.dart';
@@ -24,6 +25,7 @@ class ProductsRepoImpl extends ProductsRepo {
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
+      log("Add Product Error: $e");
       return Left(UnknownFailure());
     }
   }
@@ -39,6 +41,7 @@ class ProductsRepoImpl extends ProductsRepo {
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
+      log("Get Products Error: $e");
       return Left(UnknownFailure());
     }
   }

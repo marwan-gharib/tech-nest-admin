@@ -25,7 +25,7 @@ class ProductModel {
       id: json[ApiKeys.id],
       name: json[ApiKeys.name],
       description: json[ApiKeys.description],
-      price: json[ApiKeys.price],
+      price: (json[ApiKeys.price] as num).toDouble(),
       stock: json[ApiKeys.stock],
       categoryId: json[ApiKeys.categoryID],
       imgUrl: json[ApiKeys.imgUrl],
@@ -34,6 +34,7 @@ class ProductModel {
 
   Map<String, dynamic> toJson() {
     return {
+      ApiKeys.id: id,
       ApiKeys.name: name,
       ApiKeys.description: description,
       ApiKeys.price: price,

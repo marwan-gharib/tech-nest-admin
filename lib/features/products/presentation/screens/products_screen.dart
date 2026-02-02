@@ -96,7 +96,7 @@ class ProductsScreen extends StatelessWidget {
     );
 
     if (product != null) {
-      productsCubit.addProduct(
+      await productsCubit.addProduct(
         name: product.name,
         description: product.description,
         price: product.price,

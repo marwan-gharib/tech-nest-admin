@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:count_stepper/count_stepper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,6 +48,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
 
   @override
   void initState() {
+    context.read<ProductsCubit>().productPicture = null;
     _nameController = TextEditingController(text: widget.initialName);
     _descriptionController = TextEditingController(
       text: widget.initialDescription,
@@ -79,8 +78,6 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
     ref.listen<XFile?>(imageProvider, (previous, next) {
       context.read<ProductsCubit>().productPicture = next;
     });
-
-    context.read<ProductsCubit>().productPicture = null;
 
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -175,7 +172,6 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
                                 .toList(),
                             onChanged: (value) {
                               _selectedCategoryId.value = value;
-                              log("$value");
                             },
                             hint: const Text("Choose Category"),
                             icon: const Icon(Icons.category_outlined),
@@ -231,17 +227,22 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
         final name = _nameController.text.trim();
         final description = _descriptionController.text.trim();
         final price = _priceController.text.trim();
-        if (name.isNotEmpty) {
+        if (name.isNotEmpty &&
+            description.isNotEmpty &&
+            price.isNotEmpty &&
+            _selectedCategoryId.value != null) {
           Navigator.pop<ProductForm>(
             context,
             ProductForm(
               name: name,
               description: description,
-              price: double.parse(price),
-              stock: 12,
-              categoryId: 89,
+              price: double.tryParse(price) ?? 0.0,
+              stock: _stepperController.currentValue,
+              categoryId: _selectedCategoryId.value!,
             ),
           );
+        } else {
+          customSnackBar(context, message: "Please fill all fields");
         }
       },
       child: Text(

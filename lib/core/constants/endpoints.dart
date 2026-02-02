@@ -8,7 +8,7 @@ class Endpoints {
   static String get validateToken => "auth/validate_token.php";
 
   static String get productsAdd => "products/add.php";
-  static String get productsUpdate => "products/upgate.php";
+  static String get productsUpdate => "products/update.php";
   static String get productsList => "products/list.php";
   static String get productsDelete => "products/delete.php";
 

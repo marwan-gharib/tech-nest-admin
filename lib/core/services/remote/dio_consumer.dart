@@ -1,8 +1,7 @@
-import 'dart:developer';
-
 import 'package:dio/dio.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
+import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 import 'package:tech_nest_admin/core/errors/handling_errors/dio_exceptions.dart';
 import 'package:tech_nest_admin/core/services/remote/api_consumer.dart';
 import 'package:tech_nest_admin/core/services/remote/dio_interceptor.dart';
@@ -34,8 +33,9 @@ class DioConsumer extends ApiConsumer {
       return response.data;
     } on DioException catch (e) {
       DioExceptions.handle(e);
+    } on ServerException {
+      rethrow;
     } catch (e) {
-      log(e.toString());
       throw Exception("Something went wrong. Please try again.");
     }
   }
@@ -60,7 +60,6 @@ class DioConsumer extends ApiConsumer {
     } on DioException catch (e) {
       DioExceptions.handle(e);
     } catch (e) {
-      log(e.toString());
       throw Exception("Something went wrong. Please try again.");
     }
   }
@@ -85,7 +84,6 @@ class DioConsumer extends ApiConsumer {
     } on DioException catch (e) {
       DioExceptions.handle(e);
     } catch (e) {
-      log(e.toString());
       throw Exception("Something went wrong. Please try again.");
     }
   }
@@ -109,7 +107,6 @@ class DioConsumer extends ApiConsumer {
     } on DioException catch (e) {
       DioExceptions.handle(e);
     } catch (e) {
-      log(e.toString());
       throw Exception("Something went wrong. Please try again.");
     }
   }

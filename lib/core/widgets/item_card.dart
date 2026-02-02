@@ -80,11 +80,34 @@ class ItemCard extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            children: [
-              Text(name),
-              if (price != null) Text("$price \$", style: AppTextStyles.lable),
-            ],
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                if (price != null)
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '$price ',
+                          style: AppTextStyles.lable.copyWith(
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        TextSpan(
+                          text: '\$',
+                          style: AppTextStyles.lable.copyWith(
+                            color: AppColors.checkBox,
+                          ),
+                        ),
+                      ],
+                    ),
+                    style: AppTextStyles.lable,
+                  ),
+              ],
+            ),
           ),
           InkWell(
             onTap: onDelete,

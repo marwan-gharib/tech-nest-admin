@@ -53,7 +53,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
           cursorColor: AppColors.primary,
           cursorErrorColor: AppColors.primary,
           keyboardType: widget.keyboardType,
-          maxLines: null,
+          maxLines: widget.isPassword ? 1 : null,
           obscureText: widget.isPassword ? _isObscure : false,
           decoration: InputDecoration(
             labelText: widget.lable,

@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -36,6 +35,12 @@ class ProductsCubit extends Cubit<ProductsState> {
   }) async {
     final currentState = state;
     if (currentState is! ProductsLoaded) return;
+
+    if (productPicture == null) {
+      emit(ProductsFailed(message: "Please select an image"));
+      emit(ProductsLoaded(products: currentState.products));
+      return;
+    }
 
     final res = await _addProductUseCase.call(
       params: ProductParams(
@@ -77,7 +82,7 @@ class ProductsCubit extends Cubit<ProductsState> {
         price: price,
         stock: stock,
         categoryId: categoryId,
-        image: File(productPicture!.path),
+        image: productPicture != null ? File(productPicture!.path) : null,
       ),
     );
 
