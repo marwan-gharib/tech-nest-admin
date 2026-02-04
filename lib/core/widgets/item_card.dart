@@ -27,7 +27,6 @@ class ItemCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 16),
           child: Card(
-            color: Theme.of(context).colorScheme.secondary,
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),

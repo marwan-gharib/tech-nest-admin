@@ -8,7 +8,7 @@ ScaffoldFeatureController customSnackBar(
     SnackBar(
       content: Text(message, textAlign: TextAlign.center),
       dismissDirection: DismissDirection.horizontal,
-      backgroundColor: Theme.of(context).colorScheme.surfaceVariant,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
       padding: EdgeInsets.all(15),
       behavior: SnackBarBehavior.floating,
       margin: EdgeInsets.only(bottom: 20, left: 30, right: 30),

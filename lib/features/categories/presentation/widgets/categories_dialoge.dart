@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tech_nest_admin/core/state/image/image_provider.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
 import 'package:tech_nest_admin/core/enums/enums.dart';
@@ -44,10 +43,10 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
 
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16),
-      // backgroundColor: AppColors.transparent,
+      backgroundColor: Colors.transparent,
       child: TweenAnimationBuilder(
         tween: Tween<double>(begin: 0, end: 1),
-        duration: const Duration(milliseconds: 700),
+        duration: const Duration(milliseconds: 1300),
         curve: Curves.easeOut,
         builder: (context, value, child) {
           return Transform.scale(scale: value, child: child);
@@ -58,7 +57,9 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [BoxShadow(blurRadius: 20, color: AppColors.black)],
+            boxShadow: [
+              BoxShadow(blurRadius: 20, color: Theme.of(context).shadowColor),
+            ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

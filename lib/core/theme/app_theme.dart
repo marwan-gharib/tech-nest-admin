@@ -1,3 +1,4 @@
+import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/theme/mode/light_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -15,5 +16,7 @@ class AppTheme {
     inputDecorationTheme: LightTheme.inputDecorationTheme,
     floatingActionButtonTheme: LightTheme.floatingActionButtonTheme,
     cardTheme: LightTheme.cardTheme,
+    shadowColor: AppColors.black,
+    hintColor: LightTheme.colorScheme.onSurface.withValues(alpha: 0.3),
   );
 }

@@ -26,8 +26,6 @@ class _CustomInputFieldState extends State<CustomInputField> {
   bool _isObscure = true;
   bool _hasText = false;
 
-  late final ThemeData theme;
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +37,6 @@ class _CustomInputFieldState extends State<CustomInputField> {
         setState(() {});
       }
     });
-    theme = Theme.of(context);
   }
 
   @override
@@ -51,19 +48,19 @@ class _CustomInputFieldState extends State<CustomInputField> {
           errorBuilder: _errorBuilder,
           onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
           controller: widget.controller,
-          cursorColor: theme.colorScheme.primary,
-          cursorErrorColor: theme.colorScheme.primary,
+          cursorColor: Theme.of(context).colorScheme.primary,
+          cursorErrorColor: Theme.of(context).colorScheme.primary,
           keyboardType: widget.keyboardType,
           maxLines: widget.isPassword ? 1 : null,
           obscureText: widget.isPassword ? _isObscure : false,
           decoration: InputDecoration(
             labelText: widget.lable,
-            labelStyle: theme.textTheme.bodyMedium!.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            labelStyle: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
             hintText: widget.hint,
-            hintStyle: theme.textTheme.bodyMedium!.copyWith(
-              color: theme.colorScheme.onSecondary.withValues(alpha: 0.5),
+            hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: Theme.of(context).hintColor,
             ),
             suffixIcon: widget.isPassword && _hasText
                 ? _passwordVisibility()
@@ -83,7 +80,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
       },
       icon: Icon(
         _isObscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-        color: theme.colorScheme.onSurfaceVariant,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     );
   }
@@ -93,13 +90,17 @@ class _CustomInputFieldState extends State<CustomInputField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Icon(Icons.error_outline, size: 16, color: theme.colorScheme.error),
+        Icon(
+          Icons.error_outline,
+          size: 16,
+          color: Theme.of(context).colorScheme.error,
+        ),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
             errorText,
-            style: theme.textTheme.bodyMedium!.copyWith(
-              color: theme.colorScheme.error,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: Theme.of(context).colorScheme.error,
             ),
           ),
         ),

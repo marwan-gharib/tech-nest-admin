@@ -20,7 +20,7 @@ class LightTheme {
     surface: AppColors.gray50,
     onSurface: AppColors.gray900,
 
-    surfaceVariant: AppColors.white,
+    surfaceContainerHighest: AppColors.white,
     onSurfaceVariant: AppColors.gray800,
 
     error: AppColors.red500,
@@ -98,8 +98,8 @@ class LightTheme {
   );
 
   static final CardThemeData cardTheme = CardThemeData(
-    color: colorScheme.surfaceVariant,
-    shadowColor: Colors.black12,
+    color: colorScheme.surfaceContainerHighest,
+    shadowColor: colorScheme.onSurfaceVariant,
     elevation: 2,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
   );
