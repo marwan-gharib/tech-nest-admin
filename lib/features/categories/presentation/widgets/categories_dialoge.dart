@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tech_nest_admin/core/state/image/image_provider.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
-import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
 import 'package:tech_nest_admin/core/enums/enums.dart';
@@ -45,7 +44,7 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
 
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16),
-      backgroundColor: AppColors.transparent,
+      // backgroundColor: AppColors.transparent,
       child: TweenAnimationBuilder(
         tween: Tween<double>(begin: 0, end: 1),
         duration: const Duration(milliseconds: 700),
@@ -57,7 +56,7 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
           padding: const EdgeInsets.all(20),
           width: MediaQuery.of(context).size.width * 0.9,
           decoration: BoxDecoration(
-            color: AppColors.whiteBackground,
+            color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [BoxShadow(blurRadius: 20, color: AppColors.black)],
           ),
@@ -70,7 +69,7 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
                 widget._dialogeType == DialogeType.add
                     ? "Add Category"
                     : "Update Category",
-                style: AppTextStyles.labelLarg,
+                style: Theme.of(context).textTheme.labelLarge,
               ),
               const SizedBox(height: 16),
               CustomInputField(
@@ -120,7 +119,9 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
       },
       child: Text(
         widget._dialogeType == DialogeType.add ? 'Add' : 'Update',
-        style: AppTextStyles.buttonStyle,
+        style: Theme.of(context).textTheme.labelLarge!.copyWith(
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
       ),
     );
   }

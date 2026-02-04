@@ -4,8 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/params/auth_params.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
-import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:tech_nest_admin/core/widgets/custom_input_field.dart';
@@ -43,13 +41,17 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: AppColors.whiteBackground,
         body: Form(
           key: _formKey,
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: 17, vertical: 20),
             children: [
-              Center(child: Text("Admin Login", style: AppTextStyles.headline)),
+              Center(
+                child: Text(
+                  "Admin Login",
+                  style: Theme.of(context).textTheme.headlineLarge,
+                ),
+              ),
               const SizedBox(height: 100),
               CustomInputField(
                 controller: _email,
@@ -80,13 +82,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   if (state is AuthLoading) {
                     return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primary,
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                     );
                   }
                   return ElevatedButton(
                     onPressed: _onPressedSignUp,
-                    child: Text("Login", style: AppTextStyles.buttonStyle),
+                    child: Text(
+                      "Login",
+                      style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                      ),
+                    ),
                   );
                 },
               ),

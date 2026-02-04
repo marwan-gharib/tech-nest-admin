@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
-import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 
 class EmptyScreenWidget extends StatelessWidget {
   final IconData icon;
@@ -16,16 +14,22 @@ class EmptyScreenWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, size: 96, color: AppColors.enabledBorder),
+          Icon(icon, size: 96, color: Theme.of(context).colorScheme.outline),
           const SizedBox(height: 16),
           Text(
             'No $label yet',
-            style: AppTextStyles.lable.copyWith(fontSize: 18),
+            style: Theme.of(context).textTheme.labelLarge!.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             'Start by adding your first $label',
-            style: AppTextStyles.hintStyle,
+            style: Theme.of(context).textTheme.labelSmall!.copyWith(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSecondary.withValues(alpha: 0.5),
+            ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 100),

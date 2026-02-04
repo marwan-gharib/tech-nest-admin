@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/enums/enums.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/widgets/custom_grid_widget.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/core/widgets/empty_screen_widget.dart';
@@ -66,7 +65,9 @@ class ProductsScreen extends StatelessWidget {
 
             return Center(
               child: RepaintBoundary(
-                child: SpinKitFadingCircle(color: AppColors.primary),
+                child: SpinKitFadingCircle(
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
             );
           },

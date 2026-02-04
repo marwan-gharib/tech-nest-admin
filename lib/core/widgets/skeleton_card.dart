@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
 
 class SkeletonCard extends StatelessWidget {
   const SkeletonCard({super.key});
@@ -14,7 +13,7 @@ class SkeletonCard extends StatelessWidget {
             Container(
               height: 120,
               decoration: BoxDecoration(
-                color: AppColors.enabledBorder,
+                color: Theme.of(context).colorScheme.surfaceVariant,
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
@@ -22,7 +21,9 @@ class SkeletonCard extends StatelessWidget {
             Container(
               height: 20,
               width: MediaQuery.of(context).size.width * 0.3,
-              color: AppColors.hintText,
+              color: Theme.of(
+                context,
+              ).colorScheme.secondary.withValues(alpha: 0.5),
             ),
           ],
         ),

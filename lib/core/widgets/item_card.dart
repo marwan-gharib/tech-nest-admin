@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tech_nest_admin/core/constants/assets.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
-import 'package:tech_nest_admin/core/theme/app_text_styles.dart';
 
 class ItemCard extends StatelessWidget {
   final String name;
@@ -29,7 +27,7 @@ class ItemCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 16),
           child: Card(
-            color: AppColors.cardBackground,
+            color: Theme.of(context).colorScheme.secondary,
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
@@ -38,13 +36,13 @@ class ItemCard extends StatelessWidget {
                 children: [
                   _imgWidget(context),
                   SizedBox(height: 16),
-                  _lablesAndDeleteButton(),
+                  _lablesAndDeleteButton(context),
                 ],
               ),
             ),
           ),
         ),
-        _editButton(),
+        _editButton(context),
       ],
     );
   }
@@ -63,7 +61,9 @@ class ItemCard extends StatelessWidget {
                       ? child
                       : Center(
                           child: RepaintBoundary(
-                            child: SpinKitWaveSpinner(color: AppColors.primary),
+                            child: SpinKitWaveSpinner(
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
                           ),
                         );
                 },
@@ -74,7 +74,7 @@ class ItemCard extends StatelessWidget {
     );
   }
 
-  Padding _lablesAndDeleteButton() {
+  Padding _lablesAndDeleteButton(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 12, right: 5),
       child: Row(
@@ -92,42 +92,52 @@ class ItemCard extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: '$price ',
-                          style: AppTextStyles.lable.copyWith(
-                            color: AppColors.primary,
-                          ),
+                          style: Theme.of(context).textTheme.labelMedium!
+                              .copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
                         ),
                         TextSpan(
                           text: '\$',
-                          style: AppTextStyles.lable.copyWith(
-                            color: AppColors.checkBox,
-                          ),
+                          style: Theme.of(context).textTheme.labelMedium!
+                              .copyWith(
+                                color: Theme.of(context).colorScheme.tertiary,
+                              ),
                         ),
                       ],
                     ),
-                    style: AppTextStyles.lable,
+                    style: Theme.of(context).textTheme.labelMedium!,
                   ),
               ],
             ),
           ),
           InkWell(
             onTap: onDelete,
-            child: Icon(Icons.delete, size: 24, color: AppColors.special),
+            child: Icon(
+              Icons.delete,
+              size: 24,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
           ),
         ],
       ),
     );
   }
 
-  Positioned _editButton() {
+  Positioned _editButton(BuildContext context) {
     return Positioned(
       top: 0,
       right: 10,
       child: InkWell(
         onTap: onEdit,
         child: CircleAvatar(
-          backgroundColor: AppColors.grey,
+          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
           radius: 16,
-          child: Icon(Icons.edit_outlined, size: 18, color: AppColors.eye),
+          child: Icon(
+            Icons.edit_outlined,
+            size: 18,
+            color: Theme.of(context).colorScheme.secondary,
+          ),
         ),
       ),
     );

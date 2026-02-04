@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
 import 'package:tech_nest_admin/core/widgets/custom_grid_widget.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/core/domain/entities/categories_entity.dart';
@@ -63,7 +62,9 @@ class CategoriesScreen extends StatelessWidget {
             }
             return Center(
               child: RepaintBoundary(
-                child: SpinKitFadingCircle(color: AppColors.primary),
+                child: SpinKitFadingCircle(
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
             );
           },

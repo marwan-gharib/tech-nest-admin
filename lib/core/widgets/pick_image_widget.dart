@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tech_nest_admin/core/state/image/image_provider.dart';
-import 'package:tech_nest_admin/core/theme/app_colors.dart';
 
 class PickImageWidget extends ConsumerWidget {
   const PickImageWidget({super.key});
@@ -27,7 +26,7 @@ class PickImageWidget extends ConsumerWidget {
               onTap: () async => await notifire.pickImage(),
               child: Icon(
                 Icons.camera_alt_sharp,
-                color: AppColors.eye,
+                color: Theme.of(context).colorScheme.secondary,
                 size: 28,
               ),
             ),
