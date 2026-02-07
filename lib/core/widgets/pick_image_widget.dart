@@ -20,6 +20,7 @@ class PickImageWidget extends ConsumerWidget {
               child: CircleAvatar(
                 radius: 30,
                 backgroundImage: FileImage(File(img.path)),
+                backgroundColor: Theme.of(context).colorScheme.onSecondary,
               ),
             )
           : GestureDetector(

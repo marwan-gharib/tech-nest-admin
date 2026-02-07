@@ -29,6 +29,7 @@ dependencies:
   awesome_dialog:
   count_stepper:
   dropdown_textfield:
+  cached_network_image:
 
 dev_dependencies:
   flutter_test:

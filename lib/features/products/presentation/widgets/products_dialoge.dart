@@ -44,6 +44,8 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
 
   late final ValueNotifier<int?> _selectedCategoryId;
 
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     context.read<ProductsCubit>().productPicture = null;
@@ -82,7 +84,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
       backgroundColor: Colors.transparent,
       child: TweenAnimationBuilder(
         tween: Tween<double>(begin: 0, end: 1),
-        duration: const Duration(milliseconds: 1300),
+        duration: const Duration(milliseconds: 900),
         curve: Curves.easeOut,
         builder: (context, value, child) {
           return Transform.scale(scale: value, child: child);
@@ -97,106 +99,130 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
               BoxShadow(blurRadius: 20, color: Theme.of(context).shadowColor),
             ],
           ),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.store, size: 48),
-                const SizedBox(height: 12),
-                Text(
-                  widget._dialogeType == DialogeType.add
-                      ? "Add Product"
-                      : "Update Product",
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-                const SizedBox(height: 16),
-                CustomInputField(
-                  controller: _nameController,
-                  hint: "Product name",
-                  lable: "Name",
-                  keyboardType: TextInputType.name,
-                ),
-                const SizedBox(height: 16),
-                CustomInputField(
-                  controller: _descriptionController,
-                  hint: "Product description",
-                  lable: "Description",
-                  keyboardType: TextInputType.multiline,
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: CustomInputField(
-                        controller: _priceController,
-                        hint: "Product price",
-                        lable: "Price",
-                        keyboardType: TextInputType.phone,
+          child: Form(
+            key: _formKey,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.store, size: 48),
+                  const SizedBox(height: 12),
+                  Text(
+                    widget._dialogeType == DialogeType.add
+                        ? "Add Product"
+                        : "Update Product",
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 16),
+                  CustomInputField(
+                    controller: _nameController,
+                    hint: "Product name",
+                    lable: "Name",
+                    keyboardType: TextInputType.name,
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return "Product name is required.";
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  CustomInputField(
+                    controller: _descriptionController,
+                    hint: "Product description",
+                    lable: "Description",
+                    keyboardType: TextInputType.multiline,
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return "Product description is required.";
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: CustomInputField(
+                          controller: _priceController,
+                          hint: "Product price",
+                          lable: "Price",
+                          keyboardType: TextInputType.phone,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return "Product price is required.";
+                            }
+                            if (double.tryParse(value) == null) {
+                              return "Product price must be a floating number.";
+                            }
+                            return null;
+                          },
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 20),
-                    Column(
-                      children: [
-                        Text(
-                          "Stock",
-                          style: Theme.of(context).textTheme.labelMedium,
+                      const SizedBox(width: 20),
+                      Column(
+                        children: [
+                          Text(
+                            "Stock",
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                          CountStepper(
+                            controller: _stepperController,
+                            defaultValue: widget.initialStock ?? 1,
+                            iconColor: Theme.of(context).colorScheme.primary,
+                            min: 1,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 30),
+                  BlocConsumer<FetchCategoriesCubit, CategoriesState>(
+                    listener: (context, state) {
+                      if (state is CategoriesFailed) {
+                        customSnackBar(context, message: state.message);
+                      }
+                    },
+                    builder: (context, state) {
+                      if (state is CategoriesLoaded) {
+                        return ValueListenableBuilder(
+                          valueListenable: _selectedCategoryId,
+                          builder: (context, value, child) {
+                            return DropdownButton<int>(
+                              value: value,
+                              items: state.categories
+                                  .map(
+                                    (category) => DropdownMenuItem<int>(
+                                      value: category.id,
+                                      child: Text(category.name),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (value) {
+                                _selectedCategoryId.value = value;
+                              },
+                              hint: const Text("Choose Category"),
+                              icon: const Icon(Icons.category_outlined),
+                              isExpanded: true,
+                              borderRadius: BorderRadius.circular(20),
+                              alignment: AlignmentGeometry.topCenter,
+                            );
+                          },
+                        );
+                      }
+                      return Center(
+                        child: RepaintBoundary(
+                          child: SpinKitFadingCircle(
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                         ),
-                        CountStepper(
-                          controller: _stepperController,
-                          defaultValue: widget.initialStock ?? 1,
-                          iconColor: Theme.of(context).colorScheme.primary,
-                          min: 1,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 30),
-                BlocConsumer<FetchCategoriesCubit, CategoriesState>(
-                  listener: (context, state) {
-                    if (state is CategoriesFailed) {
-                      customSnackBar(context, message: state.message);
-                    }
-                  },
-                  builder: (context, state) {
-                    if (state is CategoriesLoaded) {
-                      return ValueListenableBuilder(
-                        valueListenable: _selectedCategoryId,
-                        builder: (context, value, child) {
-                          return DropdownButton<int>(
-                            value: value,
-                            items: state.categories
-                                .map(
-                                  (category) => DropdownMenuItem<int>(
-                                    value: category.id,
-                                    child: Text(category.name),
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (value) {
-                              _selectedCategoryId.value = value;
-                            },
-                            hint: const Text("Choose Category"),
-                            icon: const Icon(Icons.category_outlined),
-                            isExpanded: true,
-                            borderRadius: BorderRadius.circular(20),
-                            alignment: AlignmentGeometry.topCenter,
-                          );
-                        },
                       );
-                    }
-                    return Center(
-                      child: RepaintBoundary(
-                        child: SpinKitFadingCircle(
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 20),
-                _dialogeActionButtons(context),
-              ],
+                    },
+                  ),
+                  const SizedBox(height: 20),
+                  _dialogeActionButtons(context),
+                ],
+              ),
             ),
           ),
         ),
@@ -232,7 +258,8 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
         final name = _nameController.text.trim();
         final description = _descriptionController.text.trim();
         final price = _priceController.text.trim();
-        if (name.isNotEmpty &&
+        if (_formKey.currentState!.validate() &&
+            name.isNotEmpty &&
             description.isNotEmpty &&
             price.isNotEmpty &&
             _selectedCategoryId.value != null) {

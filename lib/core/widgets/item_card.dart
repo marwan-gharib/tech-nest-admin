@@ -1,13 +1,15 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tech_nest_admin/core/constants/assets.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 
-class ItemCard extends StatelessWidget {
+class ItemCard extends StatefulWidget {
   final String name;
   final String? imgUrl;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+  final VoidCallback? onTap;
   final double? price;
 
   const ItemCard({
@@ -16,33 +18,48 @@ class ItemCard extends StatelessWidget {
     required this.imgUrl,
     required this.onEdit,
     required this.onDelete,
+    this.onTap,
     this.price,
   });
 
   @override
+  State<ItemCard> createState() => _ItemCardState();
+}
+
+class _ItemCardState extends State<ItemCard>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: Card(
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                children: [
-                  _imgWidget(context),
-                  SizedBox(height: 16),
-                  _lablesAndDeleteButton(context),
-                ],
+    super.build(context);
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: widget.onTap,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Card(
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  children: [
+                    _imgWidget(context),
+                    SizedBox(height: 16),
+                    _lablesAndDeleteButton(context),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-        _editButton(context),
-      ],
+          _editButton(context),
+        ],
+      ),
     );
   }
 
@@ -52,23 +69,17 @@ class ItemCard extends StatelessWidget {
       width: MediaQuery.of(context).size.width * 0.5,
       child: ClipRRect(
         borderRadius: BorderRadiusGeometry.circular(15),
-        child: imgUrl != null
-            ? Image.network(
-                "${Endpoints.baseUrl}$imgUrl",
-                loadingBuilder: (context, child, loadingProgress) {
-                  return loadingProgress == null
-                      ? child
-                      : Center(
-                          child: RepaintBoundary(
-                            child: SpinKitWaveSpinner(
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                          ),
-                        );
-                },
-                fit: BoxFit.cover,
-              )
-            : Image.asset(Assets.brokenImage),
+        child: CachedNetworkImage(
+          imageUrl: "${Endpoints.baseUrl}${widget.imgUrl}",
+          imageBuilder: (context, imageProvider) =>
+              Image(image: imageProvider, fit: BoxFit.cover),
+          placeholder: (context, url) => Center(
+            child: SpinKitWaveSpinner(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+          errorWidget: (context, url, error) => Image.asset(Assets.brokenImage),
+        ),
       ),
     );
   }
@@ -81,16 +92,15 @@ class ItemCard extends StatelessWidget {
         children: [
           Expanded(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
-                if (price != null)
+                Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                if (widget.price != null)
                   Text.rich(
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: '$price ',
+                          text: '${widget.price} ',
                           style: Theme.of(context).textTheme.labelMedium!
                               .copyWith(
                                 color: Theme.of(context).colorScheme.primary,
@@ -111,7 +121,7 @@ class ItemCard extends StatelessWidget {
             ),
           ),
           InkWell(
-            onTap: onDelete,
+            onTap: widget.onDelete,
             child: Icon(
               Icons.delete,
               size: 24,
@@ -128,7 +138,7 @@ class ItemCard extends StatelessWidget {
       top: 0,
       right: 10,
       child: InkWell(
-        onTap: onEdit,
+        onTap: widget.onEdit,
         child: CircleAvatar(
           backgroundColor: Theme.of(context).colorScheme.outlineVariant,
           radius: 16,

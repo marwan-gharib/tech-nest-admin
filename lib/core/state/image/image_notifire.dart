@@ -7,7 +7,12 @@ class ImageNotifire extends StateNotifier<XFile?> {
   ImageNotifire(this._picker) : super(null);
 
   Future<void> pickImage() async {
-    final img = await _picker.pickImage(source: ImageSource.gallery);
+    final img = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 80,
+    );
 
     if (img != null) {
       state = img;

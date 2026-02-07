@@ -1,4 +1,4 @@
-import 'dart:ui';
+import 'package:flutter/material.dart';
 
 class AppColors {
   const AppColors._();
@@ -18,4 +18,6 @@ class AppColors {
   static const Color gray50 = Color(0xffE8E8E8);
   static const Color white = Color(0xffFFFFFF);
   static const Color black = Color(0xff000000);
+  static const Color black87 = Colors.black87;
+  static const Color transparent = Colors.transparent;
 }

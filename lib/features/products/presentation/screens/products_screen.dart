@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/enums/enums.dart';
+import 'package:tech_nest_admin/core/router/router_consts.dart';
 import 'package:tech_nest_admin/core/widgets/custom_grid_widget.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/core/widgets/empty_screen_widget.dart';
@@ -49,16 +50,35 @@ class ProductsScreen extends StatelessWidget {
                 isLoading: isLoading,
                 items: products,
                 skeltonWidget: SkeletonCard(),
-                itemBuilder: (product) => ItemCard(
-                  name: product.name,
-                  imgUrl: product.imgUrl,
-                  onEdit: () => _onEditPressed(context, product: product),
-                  onDelete: () => _onDeletePressed(
-                    context,
-                    productId: product.id,
-                    productName: product.name,
+                itemBuilder: (product) => Hero(
+                  tag: product.id,
+                  child: Material(
+                    borderRadius: BorderRadius.circular(12),
+                    type: MaterialType.transparency,
+                    child: ItemCard(
+                      name: product.name,
+                      imgUrl: product.imgUrl,
+                      onEdit: () => _onEditPressed(context, product: product),
+                      onDelete: () => _onDeletePressed(
+                        context,
+                        productId: product.id,
+                        productName: product.name,
+                      ),
+                      onTap: () => context.push(
+                        "${RouterConsts.productsScreenPath}/${RouterConsts.productDetailsScreenPath}",
+                        extra: {
+                          "cubit": context.read<ProductsCubit>(),
+                          "product": product,
+                          "onDelete": () async => await _onDeletePressed(
+                            context,
+                            productName: product.name,
+                            productId: product.id,
+                          ),
+                        },
+                      ),
+                      price: product.price,
+                    ),
                   ),
-                  price: product.price,
                 ),
               );
             }
@@ -145,7 +165,7 @@ class ProductsScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _onDeletePressed(
+  Future<bool> _onDeletePressed(
     BuildContext context, {
     required String productName,
     required int productId,
@@ -177,8 +197,10 @@ class ProductsScreen extends StatelessWidget {
       await cubit.deleteProduct(productId: productId);
 
       if (context.mounted) {
-        context.pop();
+        Navigator.of(context, rootNavigator: true).pop();
       }
     }
+
+    return shouldDelete;
   }
 }

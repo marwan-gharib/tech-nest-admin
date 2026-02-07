@@ -78,6 +78,12 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
                 hint: "Category name",
                 lable: "Name",
                 keyboardType: TextInputType.name,
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return "Category name is required.";
+                  }
+                  return null;
+                },
               ),
               const SizedBox(height: 20),
               _dialogeActionButtons(context),

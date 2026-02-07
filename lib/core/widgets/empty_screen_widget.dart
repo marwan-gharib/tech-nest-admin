@@ -14,21 +14,21 @@ class EmptyScreenWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, size: 96, color: Theme.of(context).colorScheme.outline),
+          Icon(icon, size: 96, color: Theme.of(context).colorScheme.secondary),
           const SizedBox(height: 16),
           Text(
             'No $label yet',
-            style: Theme.of(context).textTheme.labelLarge!.copyWith(
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             'Start by adding your first $label',
-            style: Theme.of(context).textTheme.labelSmall!.copyWith(
+            style: Theme.of(context).textTheme.labelMedium!.copyWith(
               color: Theme.of(
                 context,
-              ).colorScheme.onSecondary.withValues(alpha: 0.5),
+              ).colorScheme.onSurface.withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
           ),

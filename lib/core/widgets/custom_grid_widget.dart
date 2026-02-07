@@ -24,7 +24,7 @@ class CustomGridWidget<T> extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
-        childAspectRatio: 0.84,
+        childAspectRatio: 0.8,
       ),
       padding: EdgeInsets.only(top: 20, bottom: 110, left: 10, right: 10),
       itemBuilder: (context, i) {

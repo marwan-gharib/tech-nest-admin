@@ -7,6 +7,7 @@ class AppTheme {
 
   static ThemeData get lightTheme => ThemeData(
     brightness: Brightness.light,
+    primaryColor: LightTheme.colorScheme.primary,
     scaffoldBackgroundColor: LightTheme.colorScheme.surface,
     colorScheme: LightTheme.colorScheme,
     appBarTheme: LightTheme.appBarTheme,
