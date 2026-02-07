@@ -13,6 +13,7 @@ import 'package:tech_nest_admin/features/categories/presentation/screens/categor
 import 'package:tech_nest_admin/features/products/presentation/cubit/products_cubit.dart';
 import 'package:tech_nest_admin/features/products/presentation/screens/product_details_screen.dart';
 import 'package:tech_nest_admin/features/products/presentation/screens/products_screen.dart';
+import 'package:tech_nest_admin/presentation/shell/app_shell.dart';
 
 class AppRouter {
   static final AuthNotifire _authNotifire = sl<AuthNotifire>();
@@ -21,9 +22,20 @@ class AppRouter {
 
   static GoRouter get routes => GoRouter(
     initialLocation: sl<CacheService>().containsKey(ApiKeys.token)
-        ? RouterConsts.productsScreenPath
+        ? RouterConsts.categoriesScreenPath
         : RouterConsts.loginScreenPath,
-    routes: [authRoutes, categoriesRoutes, productsRoutes],
+    routes: [
+      authRoutes,
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return AppShell(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(routes: [categoriesRoutes]),
+          StatefulShellBranch(routes: [productsRoutes]),
+        ],
+      ),
+    ],
     redirect: (context, state) {
       final bool isAuth = _authNotifire.isAuth;
       final bool isLoggedIn =
@@ -32,7 +44,7 @@ class AppRouter {
       if (!isAuth && !isLoggedIn) {
         return RouterConsts.loginScreenPath;
       } else if (isAuth && isLoggedIn) {
-        return RouterConsts.productsScreenPath;
+        return RouterConsts.categoriesScreenPath;
       }
       return null;
     },
@@ -49,23 +61,27 @@ class AppRouter {
 
   static GoRoute get categoriesRoutes => GoRoute(
     path: RouterConsts.categoriesScreenPath,
-    builder: (context, state) => BlocProvider(
-      create: (context) => sl<CategoriesCubit>()..fetchCategories(),
-      child: const CategoriesScreen(),
+    pageBuilder: (context, state) => NoTransitionPage(
+      child: BlocProvider(
+        create: (context) => sl<CategoriesCubit>()..fetchCategories(),
+        child: const CategoriesScreen(),
+      ),
     ),
   );
 
   static GoRoute get productsRoutes => GoRoute(
     path: RouterConsts.productsScreenPath,
-    builder: (context, state) {
-      return BlocProvider(
-        create: (context) => sl<ProductsCubit>()
-          ..fetchProduct(
-            categoryId: int.tryParse(
-              state.uri.queryParameters["categoryId"] ?? "",
+    pageBuilder: (context, state) {
+      return NoTransitionPage(
+        child: BlocProvider(
+          create: (context) => sl<ProductsCubit>()
+            ..fetchProduct(
+              categoryId: int.tryParse(
+                state.uri.queryParameters["categoryId"] ?? "",
+              ),
             ),
-          ),
-        child: const ProductsScreen(),
+          child: const ProductsScreen(),
+        ),
       );
     },
     routes: [
