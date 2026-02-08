@@ -46,7 +46,7 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
       backgroundColor: Colors.transparent,
       child: TweenAnimationBuilder(
         tween: Tween<double>(begin: 0, end: 1),
-        duration: const Duration(milliseconds: 1300),
+        duration: const Duration(milliseconds: 900),
         curve: Curves.easeOut,
         builder: (context, value, child) {
           return Transform.scale(scale: value, child: child);
@@ -57,9 +57,7 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(blurRadius: 20, color: Theme.of(context).shadowColor),
-            ],
+            boxShadow: [BoxShadow(blurRadius: 20, color: Theme.of(context).shadowColor)],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -67,9 +65,7 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
               const Icon(Icons.category, size: 48),
               const SizedBox(height: 12),
               Text(
-                widget._dialogeType == DialogeType.add
-                    ? "Add Category"
-                    : "Update Category",
+                widget._dialogeType == DialogeType.add ? "Add Category" : "Update Category",
                 style: Theme.of(context).textTheme.labelLarge,
               ),
               const SizedBox(height: 16),
@@ -100,8 +96,7 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
         final img = ref.watch(imageProvider);
 
         return Row(
-          mainAxisAlignment:
-              img != null || widget._dialogeType == DialogeType.update
+          mainAxisAlignment: img != null || widget._dialogeType == DialogeType.update
               ? MainAxisAlignment.spaceBetween
               : MainAxisAlignment.end,
           children: [
@@ -126,9 +121,9 @@ class _CategoriesDialogeState extends ConsumerState<CategoriesDialoge> {
       },
       child: Text(
         widget._dialogeType == DialogeType.add ? 'Add' : 'Update',
-        style: Theme.of(context).textTheme.labelLarge!.copyWith(
-          color: Theme.of(context).colorScheme.onPrimary,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.onPrimary),
       ),
     );
   }

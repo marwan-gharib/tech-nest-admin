@@ -9,9 +9,7 @@ class AuthLoginUseCase {
 
   AuthLoginUseCase(this._repo);
 
-  Future<Either<Failure, AuthAdminEntity>> call({
-    required AuthParams params,
-  }) async {
+  Future<Either<Failure, AuthAdminEntity>> call({required AuthParams params}) async {
     return await _repo.login(params);
   }
 }

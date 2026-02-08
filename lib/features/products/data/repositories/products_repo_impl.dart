@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:dartz/dartz.dart';
 import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 import 'package:tech_nest_admin/core/errors/failures/failure.dart';
@@ -15,9 +14,7 @@ class ProductsRepoImpl extends ProductsRepo {
   ProductsRepoImpl(this._dataSource);
 
   @override
-  Future<Either<Failure, ProductEntity>> addProduct({
-    required ProductParams params,
-  }) async {
+  Future<Either<Failure, ProductEntity>> addProduct({required ProductParams params}) async {
     try {
       final model = await _dataSource.add(params: params);
 
@@ -25,15 +22,12 @@ class ProductsRepoImpl extends ProductsRepo {
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
-      log("Add Product Error: $e");
       return Left(UnknownFailure());
     }
   }
 
   @override
-  Future<Either<Failure, ProductEntity>> updateProduct({
-    required ProductParams params,
-  }) async {
+  Future<Either<Failure, ProductEntity>> updateProduct({required ProductParams params}) async {
     try {
       final model = await _dataSource.update(params: params);
 
@@ -41,7 +35,6 @@ class ProductsRepoImpl extends ProductsRepo {
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
-      log("Get Products Error: $e");
       return Left(UnknownFailure());
     }
   }
@@ -51,7 +44,7 @@ class ProductsRepoImpl extends ProductsRepo {
     try {
       await _dataSource.delete(productId: productId);
 
-      return Right(null);
+      return const Right(null);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -60,9 +53,7 @@ class ProductsRepoImpl extends ProductsRepo {
   }
 
   @override
-  Future<Either<Failure, List<ProductEntity>>> getProducts({
-    int? categoryId,
-  }) async {
+  Future<Either<Failure, List<ProductEntity>>> getProducts({int? categoryId}) async {
     try {
       final models = await _dataSource.get(categoryId: categoryId);
 

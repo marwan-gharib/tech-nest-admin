@@ -11,17 +11,11 @@ class CategoriesRemoteDataSource {
 
   CategoriesRemoteDataSource(this._api);
 
-  Future<CategoriesModel> add({
-    required String categoryName,
-    required File categoryImg,
-  }) async {
+  Future<CategoriesModel> add({required String categoryName, required File categoryImg}) async {
     final response = await _api.post(
       Endpoints.categoriesAdd,
       isFormData: true,
-      data: {
-        ApiKeys.name: categoryName,
-        ApiKeys.image: await uploadImageToAPI(categoryImg),
-      },
+      data: {ApiKeys.name: categoryName, ApiKeys.image: await uploadImageToAPI(categoryImg)},
     );
 
     return CategoriesModel.fromJson(response[ApiKeys.data]);
@@ -34,20 +28,13 @@ class CategoriesRemoteDataSource {
       data[ApiKeys.image] = await uploadImageToAPI(params.img!);
     }
 
-    final response = await _api.post(
-      Endpoints.categoriesUpdate,
-      isFormData: true,
-      data: data,
-    );
+    final response = await _api.post(Endpoints.categoriesUpdate, isFormData: true, data: data);
 
     return CategoriesModel.fromJson(response[ApiKeys.data]);
   }
 
   Future<void> delete({required int categoryId}) async {
-    await _api.delete(
-      Endpoints.categoriesDelete,
-      data: {ApiKeys.id: categoryId},
-    );
+    await _api.delete(Endpoints.categoriesDelete, data: {ApiKeys.id: categoryId});
   }
 
   Future<List<CategoriesModel>> get() async {

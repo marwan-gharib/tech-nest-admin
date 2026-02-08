@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:tech_nest_admin/core/errors/exceptions/server_exception.dart';
 
@@ -12,25 +11,19 @@ class DioExceptions {
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
         throw const ServerException(
-          message:
-              'The connection timed out. Please check your internet and try again.',
+          message: 'The connection timed out. Please check your internet and try again.',
         );
 
       case DioExceptionType.connectionError:
         throw const ServerException(
-          message:
-              'No internet connection. Please check your network settings.',
+          message: 'No internet connection. Please check your network settings.',
         );
 
       case DioExceptionType.cancel:
-        throw const ServerException(
-          message: 'The request was cancelled. Please try again.',
-        );
+        throw const ServerException(message: 'The request was cancelled. Please try again.');
 
       case DioExceptionType.badCertificate:
-        throw const ServerException(
-          message: 'A security issue occurred. Please contact support.',
-        );
+        throw const ServerException(message: 'A security issue occurred. Please contact support.');
 
       case DioExceptionType.badResponse:
         _handleHttpError(e);
@@ -60,8 +53,6 @@ class DioExceptions {
       }
     }
 
-    log("$statusCode");
-
     switch (statusCode) {
       // 3xx Redirection
       case 300:
@@ -74,8 +65,7 @@ class DioExceptions {
       case 307:
       case 308:
         throw const ServerException(
-          message:
-              'The requested resource has been moved. Please check the new location.',
+          message: 'The requested resource has been moved. Please check the new location.',
         );
 
       // 4xx Client Errors
@@ -87,8 +77,7 @@ class DioExceptions {
       case 401:
         throw ServerException(
           message:
-              errorMessage ??
-              'Unauthorized access. Please login again or check your credentials.',
+              errorMessage ?? 'Unauthorized access. Please login again or check your credentials.',
         );
 
       case 402:
@@ -98,9 +87,7 @@ class DioExceptions {
 
       case 403:
         throw ServerException(
-          message:
-              errorMessage ??
-              'Access denied. You do not have the required permissions.',
+          message: errorMessage ?? 'Access denied. You do not have the required permissions.',
         );
 
       case 404:
@@ -122,25 +109,19 @@ class DioExceptions {
 
       case 407:
         throw const ServerException(
-          message:
-              'Proxy authentication required. Please check your proxy settings.',
+          message: 'Proxy authentication required. Please check your proxy settings.',
         );
 
       case 408:
-        throw const ServerException(
-          message: 'The request timed out. Please try again later.',
-        );
+        throw const ServerException(message: 'The request timed out. Please try again later.');
 
       case 409:
         throw const ServerException(
-          message:
-              'Conflict detected. Please resolve any conflicts and try again.',
+          message: 'Conflict detected. Please resolve any conflicts and try again.',
         );
 
       case 410:
-        throw const ServerException(
-          message: 'The requested resource is no longer available.',
-        );
+        throw const ServerException(message: 'The requested resource is no longer available.');
 
       case 411:
         throw const ServerException(
@@ -150,32 +131,27 @@ class DioExceptions {
 
       case 412:
         throw const ServerException(
-          message:
-              'Precondition failed. Please verify the request conditions and try again.',
+          message: 'Precondition failed. Please verify the request conditions and try again.',
         );
 
       case 413:
         throw const ServerException(
-          message:
-              'The uploaded data is too large. Please reduce the size and try again.',
+          message: 'The uploaded data is too large. Please reduce the size and try again.',
         );
 
       case 414:
         throw const ServerException(
-          message:
-              'The request URL is too long. Please shorten it and try again.',
+          message: 'The request URL is too long. Please shorten it and try again.',
         );
 
       case 415:
         throw const ServerException(
-          message:
-              'Unsupported file or content type. Please check and try again.',
+          message: 'Unsupported file or content type. Please check and try again.',
         );
 
       case 416:
         throw const ServerException(
-          message:
-              'The requested data range is not available. Please adjust and try again.',
+          message: 'The requested data range is not available. Please adjust and try again.',
         );
 
       case 417:
@@ -184,24 +160,16 @@ class DioExceptions {
         );
 
       case 418:
-        throw const ServerException(
-          message: 'Unexpected error. Please try again later.',
-        );
+        throw const ServerException(message: 'Unexpected error. Please try again later.');
 
       case 421:
-        throw const ServerException(
-          message: 'The request was misdirected. Please try again.',
-        );
+        throw const ServerException(message: 'The request was misdirected. Please try again.');
 
       case 422:
-        throw const ServerException(
-          message: 'Invalid data provided. Please check and try again.',
-        );
+        throw const ServerException(message: 'Invalid data provided. Please check and try again.');
 
       case 423:
-        throw const ServerException(
-          message: 'This resource is locked. Please try again later.',
-        );
+        throw const ServerException(message: 'This resource is locked. Please try again later.');
 
       case 424:
         throw const ServerException(
@@ -210,9 +178,7 @@ class DioExceptions {
         );
 
       case 425:
-        throw const ServerException(
-          message: 'Too early. Please wait and try again shortly.',
-        );
+        throw const ServerException(message: 'Too early. Please wait and try again shortly.');
 
       case 426:
         throw const ServerException(
@@ -221,62 +187,50 @@ class DioExceptions {
 
       case 428:
         throw const ServerException(
-          message:
-              'Precondition required. Please provide the necessary information and try again.',
+          message: 'Precondition required. Please provide the necessary information and try again.',
         );
 
       case 429:
-        throw const ServerException(
-          message: 'Too many requests. Please wait and try again later.',
-        );
+        throw const ServerException(message: 'Too many requests. Please wait and try again later.');
 
       case 431:
         throw const ServerException(
-          message:
-              'Request header fields too large. Please reduce the size and try again.',
+          message: 'Request header fields too large. Please reduce the size and try again.',
         );
 
       case 451:
         throw const ServerException(
-          message:
-              'This content is restricted in your region. Please contact support.',
+          message: 'This content is restricted in your region. Please contact support.',
         );
 
       // 5xx Server Errors
       case 500:
         throw ServerException(
-          message:
-              errorMessage ?? 'Internal server error. Please try again later.',
+          message: errorMessage ?? 'Internal server error. Please try again later.',
         );
 
       case 501:
         throw const ServerException(
-          message:
-              'This feature is not supported yet. Please check back later.',
+          message: 'This feature is not supported yet. Please check back later.',
         );
 
       case 502:
         throw const ServerException(
-          message:
-              'Bad gateway. The server is temporarily unavailable. Please try again later.',
+          message: 'Bad gateway. The server is temporarily unavailable. Please try again later.',
         );
 
       case 503:
         throw ServerException(
-          message:
-              errorMessage ?? 'Service unavailable. Please try again later.',
+          message: errorMessage ?? 'Service unavailable. Please try again later.',
         );
 
       case 504:
         throw const ServerException(
-          message:
-              'Gateway timeout. The server took too long to respond. Please try again later.',
+          message: 'Gateway timeout. The server took too long to respond. Please try again later.',
         );
 
       case 505:
-        throw const ServerException(
-          message: 'HTTP version not supported. Please contact support.',
-        );
+        throw const ServerException(message: 'HTTP version not supported. Please contact support.');
 
       case 506:
         throw const ServerException(
@@ -285,14 +239,11 @@ class DioExceptions {
         );
 
       case 507:
-        throw const ServerException(
-          message: 'Insufficient storage. Please try again later.',
-        );
+        throw const ServerException(message: 'Insufficient storage. Please try again later.');
 
       case 508:
         throw const ServerException(
-          message:
-              'Loop detected. A server processing error occurred. Please try again later.',
+          message: 'Loop detected. A server processing error occurred. Please try again later.',
         );
 
       case 510:
@@ -303,14 +254,12 @@ class DioExceptions {
 
       case 511:
         throw const ServerException(
-          message:
-              'Network authentication required. Please check your connection.',
+          message: 'Network authentication required. Please check your connection.',
         );
 
       default:
         throw ServerException(
-          message:
-              errorMessage ?? 'An unexpected error occurred. Please try again.',
+          message: errorMessage ?? 'An unexpected error occurred. Please try again.',
         );
     }
   }

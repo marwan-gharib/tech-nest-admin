@@ -20,10 +20,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
     required File categoryImg,
   }) async {
     try {
-      final model = await _dataSource.add(
-        categoryName: categoryName,
-        categoryImg: categoryImg,
-      );
+      final model = await _dataSource.add(categoryName: categoryName, categoryImg: categoryImg);
 
       return Right(model.toEntity());
     } on ServerException catch (e) {
@@ -34,13 +31,11 @@ class CategoriesRepoImpl extends CategoriesRepo {
   }
 
   @override
-  Future<Either<Failure, void>> deleteCategory({
-    required int categoryId,
-  }) async {
+  Future<Either<Failure, void>> deleteCategory({required int categoryId}) async {
     try {
       await _dataSource.delete(categoryId: categoryId);
 
-      return Right(null);
+      return const Right(null);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -62,9 +57,7 @@ class CategoriesRepoImpl extends CategoriesRepo {
   }
 
   @override
-  Future<Either<Failure, CategoriesEntity>> updateCategory({
-    required CategoryParams params,
-  }) async {
+  Future<Either<Failure, CategoriesEntity>> updateCategory({required CategoryParams params}) async {
     try {
       final model = await _dataSource.update(params: params);
 

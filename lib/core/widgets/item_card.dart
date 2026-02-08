@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tech_nest_admin/core/constants/assets.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 
@@ -26,8 +25,7 @@ class ItemCard extends StatefulWidget {
   State<ItemCard> createState() => _ItemCardState();
 }
 
-class _ItemCardState extends State<ItemCard>
-    with AutomaticKeepAliveClientMixin {
+class _ItemCardState extends State<ItemCard> with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -44,13 +42,11 @@ class _ItemCardState extends State<ItemCard>
             padding: const EdgeInsets.only(top: 16),
             child: Card(
               child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
                 child: Column(
                   children: [
                     _imgWidget(context),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     _lablesAndDeleteButton(context),
                   ],
                 ),
@@ -71,13 +67,7 @@ class _ItemCardState extends State<ItemCard>
         borderRadius: BorderRadiusGeometry.circular(15),
         child: CachedNetworkImage(
           imageUrl: "${Endpoints.baseUrl}${widget.imgUrl}",
-          imageBuilder: (context, imageProvider) =>
-              Image(image: imageProvider, fit: BoxFit.cover),
-          placeholder: (context, url) => Center(
-            child: SpinKitWaveSpinner(
-              color: Theme.of(context).colorScheme.primary,
-            ),
-          ),
+          imageBuilder: (context, imageProvider) => Image(image: imageProvider, fit: BoxFit.cover),
           errorWidget: (context, url, error) => Image.asset(Assets.brokenImage),
         ),
       ),
@@ -101,17 +91,15 @@ class _ItemCardState extends State<ItemCard>
                       children: [
                         TextSpan(
                           text: '${widget.price} ',
-                          style: Theme.of(context).textTheme.labelMedium!
-                              .copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
+                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                         ),
                         TextSpan(
                           text: '\$',
-                          style: Theme.of(context).textTheme.labelMedium!
-                              .copyWith(
-                                color: Theme.of(context).colorScheme.tertiary,
-                              ),
+                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                            color: Theme.of(context).colorScheme.tertiary,
+                          ),
                         ),
                       ],
                     ),
@@ -122,11 +110,7 @@ class _ItemCardState extends State<ItemCard>
           ),
           InkWell(
             onTap: widget.onDelete,
-            child: Icon(
-              Icons.delete,
-              size: 24,
-              color: Theme.of(context).colorScheme.secondary,
-            ),
+            child: Icon(Icons.delete, size: 24, color: Theme.of(context).colorScheme.secondary),
           ),
         ],
       ),
@@ -140,12 +124,12 @@ class _ItemCardState extends State<ItemCard>
       child: InkWell(
         onTap: widget.onEdit,
         child: CircleAvatar(
-          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+          backgroundColor: Theme.of(context).colorScheme.secondary,
           radius: 16,
           child: Icon(
             Icons.edit_outlined,
             size: 18,
-            color: Theme.of(context).colorScheme.secondary,
+            color: Theme.of(context).colorScheme.onSecondary,
           ),
         ),
       ),

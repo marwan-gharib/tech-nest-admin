@@ -24,7 +24,7 @@ class ProductsCubit extends Cubit<ProductsState> {
     this._updateProductUseCase,
     this._deleteProductUseCase,
     this._getProductsUseCase,
-  ) : super(ProductsInitial());
+  ) : super(const ProductsInitial());
 
   Future<void> addProduct({
     required String name,
@@ -37,7 +37,7 @@ class ProductsCubit extends Cubit<ProductsState> {
     if (currentState is! ProductsLoaded) return;
 
     if (productPicture == null) {
-      emit(ProductsFailed(message: "Please select an image"));
+      emit(const ProductsFailed(message: "Please select an image"));
       emit(ProductsLoaded(products: currentState.products));
       return;
     }
@@ -53,11 +53,8 @@ class ProductsCubit extends Cubit<ProductsState> {
       ),
     );
 
-    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (
-      newProduct,
-    ) {
-      final updatedList = List<ProductEntity>.from(currentState.products)
-        ..add(newProduct);
+    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (newProduct) {
+      final updatedList = List<ProductEntity>.from(currentState.products)..add(newProduct);
 
       emit(ProductsLoaded(products: updatedList));
     });
@@ -86,9 +83,7 @@ class ProductsCubit extends Cubit<ProductsState> {
       ),
     );
 
-    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (
-      newProduct,
-    ) {
+    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (newProduct) {
       final updatedList = currentState.products
           .map((product) => product.id == newProduct.id ? newProduct : product)
           .toList();
@@ -108,13 +103,13 @@ class ProductsCubit extends Cubit<ProductsState> {
           .where((product) => product.id != productId)
           .toList();
 
-      emit(DeletingProductSuccess());
+      emit(const DeletingProductSuccess());
       emit(ProductsLoaded(products: updatedList));
     });
   }
 
   Future<void> fetchProduct({int? categoryId}) async {
-    emit(ProductsLoading());
+    emit(const ProductsLoading());
     final res = await _getProductsUseCase.call(categoryId: categoryId);
 
     res.fold(

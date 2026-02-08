@@ -12,9 +12,7 @@ import 'package:tech_nest_admin/features/products/presentation/cubit/products_cu
 void initProductsDI(GetIt sl) {
   sl.registerLazySingleton(() => ProductsRemoteDataSource(sl<ApiConsumer>()));
 
-  sl.registerLazySingleton<ProductsRepo>(
-    () => ProductsRepoImpl(sl<ProductsRemoteDataSource>()),
-  );
+  sl.registerLazySingleton<ProductsRepo>(() => ProductsRepoImpl(sl<ProductsRemoteDataSource>()));
 
   sl.registerLazySingleton(() => AddProductUseCase(sl<ProductsRepo>()));
   sl.registerLazySingleton(() => UpdateProductUseCase(sl<ProductsRepo>()));

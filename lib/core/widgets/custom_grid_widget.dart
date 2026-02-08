@@ -19,14 +19,14 @@ class CustomGridWidget<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return GridView.builder(
       itemCount: isLoading ? 12 : items.length,
-      physics: BouncingScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+      physics: const BouncingScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
         childAspectRatio: 0.8,
       ),
-      padding: EdgeInsets.only(top: 20, bottom: 110, left: 10, right: 10),
+      padding: const EdgeInsets.only(top: 20, bottom: 110, left: 10, right: 10),
       itemBuilder: (context, i) {
         final item = !isLoading ? items[i] : null;
 

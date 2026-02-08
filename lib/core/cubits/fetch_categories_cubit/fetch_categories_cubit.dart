@@ -9,10 +9,10 @@ part 'categories_state.dart';
 class FetchCategoriesCubit extends Cubit<CategoriesState> {
   final GetCategoriesUseCase _getCategoriesUseCase;
 
-  FetchCategoriesCubit(this._getCategoriesUseCase) : super(CategoriesInitial());
+  FetchCategoriesCubit(this._getCategoriesUseCase) : super(const CategoriesInitial());
 
   Future<void> fetchCategories() async {
-    emit(CategoriesLoading());
+    emit(const CategoriesLoading());
 
     final res = await _getCategoriesUseCase.call();
 

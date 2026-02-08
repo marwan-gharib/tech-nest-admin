@@ -9,9 +9,7 @@ class UpdateCategoryUseCase {
 
   UpdateCategoryUseCase(this._repo);
 
-  Future<Either<Failure, CategoriesEntity>> call({
-    required CategoryParams params,
-  }) async {
+  Future<Either<Failure, CategoriesEntity>> call({required CategoryParams params}) async {
     return await _repo.updateCategory(params: params);
   }
 }

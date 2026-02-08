@@ -44,14 +44,9 @@ class _LoginScreenState extends State<LoginScreen> {
         body: Form(
           key: _formKey,
           child: ListView(
-            padding: EdgeInsets.symmetric(horizontal: 17, vertical: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 20),
             children: [
-              Center(
-                child: Text(
-                  "Admin Login",
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-              ),
+              Center(child: Text("Admin Login", style: Theme.of(context).textTheme.headlineLarge)),
               const SizedBox(height: 100),
               CustomInputField(
                 controller: _email,
@@ -69,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 isPassword: true,
                 validator: _passwordValditor,
               ),
-              SizedBox(height: 45),
+              const SizedBox(height: 45),
               BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {
                   if (state is AuthSuccess) {
@@ -87,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
                   }
                   return ElevatedButton(
-                    onPressed: _onPressedSignUp,
+                    onPressed: _onPressedLogin,
                     child: Text(
                       "Login",
                       style: Theme.of(context).textTheme.labelMedium!.copyWith(
@@ -97,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   );
                 },
               ),
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
             ],
           ),
         ),
@@ -105,9 +100,9 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _onPressedSignUp() {
+  Future<void> _onPressedLogin() async {
     if (_formKey.currentState!.validate()) {
-      context.read<AuthCubit>().login(
+      await context.read<AuthCubit>().login(
         params: AuthParams(email: _email.text, password: _password.text),
       );
     }

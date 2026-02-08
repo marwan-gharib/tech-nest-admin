@@ -12,11 +12,7 @@ class ProductDetailsScreen extends StatelessWidget {
   final ProductEntity product;
   final Future<bool> Function() onDelete;
 
-  const ProductDetailsScreen({
-    super.key,
-    required this.product,
-    required this.onDelete,
-  });
+  const ProductDetailsScreen({super.key, required this.product, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +24,8 @@ class ProductDetailsScreen extends StatelessWidget {
             SliverList(
               delegate: SliverChildListDelegate([
                 Container(
-                  margin: EdgeInsets.all(10),
-                  padding: EdgeInsets.all(10),
+                  margin: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,18 +40,15 @@ class ProductDetailsScreen extends StatelessWidget {
                               Navigator.of(context, rootNavigator: true).pop();
                             }
                           },
-                          style: Theme.of(context).elevatedButtonTheme.style!
-                              .copyWith(
-                                backgroundColor: WidgetStateProperty.all(
-                                  Theme.of(context).colorScheme.error,
-                                ),
-                              ),
-                          child: Text("Delete"),
+                          style: Theme.of(context).elevatedButtonTheme.style!.copyWith(
+                            backgroundColor: WidgetStateProperty.all(
+                              Theme.of(context).colorScheme.error,
+                            ),
+                          ),
+                          child: const Text("Delete"),
                         ),
                       ),
-                      SizedBox(
-                        height: MediaQuery.of(context).size.height * 0.3,
-                      ),
+                      SizedBox(height: MediaQuery.of(context).size.height * 0.3),
                     ],
                   ),
                 ),
@@ -72,11 +65,9 @@ class ProductDetailsScreen extends StatelessWidget {
       expandedHeight: MediaQuery.of(context).size.height * 0.7,
       pinned: true,
       stretch: true,
-      iconTheme: IconThemeData(
-        color: Theme.of(context).colorScheme.onSecondary,
-      ),
+      iconTheme: IconThemeData(color: Theme.of(context).colorScheme.onSecondary),
       flexibleSpace: ClipRRect(
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(20.0)),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20.0)),
         child: FlexibleSpaceBar(
           background: Stack(
             fit: StackFit.expand,
@@ -94,7 +85,7 @@ class ProductDetailsScreen extends StatelessWidget {
                     begin: AlignmentGeometry.topStart,
                     end: AlignmentGeometry.bottomCenter,
                     colors: [
-                      AppColors.black87,
+                      Theme.of(context).shadowColor,
                       AppColors.transparent,
                       AppColors.transparent,
                       AppColors.transparent,
@@ -109,11 +100,7 @@ class ProductDetailsScreen extends StatelessWidget {
     );
   }
 
-  Column _descriptionInfo(
-    BuildContext context, {
-    required String label,
-    required String value,
-  }) {
+  Column _descriptionInfo(BuildContext context, {required String label, required String value}) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,9 +121,7 @@ class ProductDetailsScreen extends StatelessWidget {
         Row(
           children: [
             const SizedBox(width: 20),
-            Expanded(
-              child: Text(value, style: Theme.of(context).textTheme.bodyMedium),
-            ),
+            Expanded(child: Text(value, style: Theme.of(context).textTheme.bodyMedium)),
           ],
         ),
         const SizedBox(height: 15),
@@ -148,15 +133,9 @@ class ProductDetailsScreen extends StatelessWidget {
     return [
       Text(product.name, style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: 6),
-      Text(
-        "Price: \$${product.price}",
-        style: Theme.of(context).textTheme.bodyLarge,
-      ),
+      Text("Price: \$${product.price}", style: Theme.of(context).textTheme.bodyLarge),
       const SizedBox(height: 6),
-      Text(
-        "Stock: ${product.stock}",
-        style: Theme.of(context).textTheme.bodyLarge,
-      ),
+      Text("Stock: ${product.stock}", style: Theme.of(context).textTheme.bodyLarge),
       const SizedBox(height: 6),
       BlocConsumer<FetchCategoriesCubit, CategoriesState>(
         listener: (context, state) {
@@ -169,26 +148,17 @@ class ProductDetailsScreen extends StatelessWidget {
             final String categoryName = state.categories
                 .firstWhere((category) => category.id == product.categoryId)
                 .name;
-            return Text(
-              "Category: $categoryName",
-              style: Theme.of(context).textTheme.bodyLarge,
-            );
+            return Text("Category: $categoryName", style: Theme.of(context).textTheme.bodyLarge);
           }
           return Center(
             child: RepaintBoundary(
-              child: SpinKitFadingCircle(
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              child: SpinKitFadingCircle(color: Theme.of(context).colorScheme.primary),
             ),
           );
         },
       ),
       const SizedBox(height: 16),
-      _descriptionInfo(
-        context,
-        label: "Description",
-        value: product.description,
-      ),
+      _descriptionInfo(context, label: "Description", value: product.description),
     ];
   }
 }

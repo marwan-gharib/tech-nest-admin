@@ -10,9 +10,7 @@ abstract class CategoriesRepo {
     required File categoryImg,
   });
 
-  Future<Either<Failure, CategoriesEntity>> updateCategory({
-    required CategoryParams params,
-  });
+  Future<Either<Failure, CategoriesEntity>> updateCategory({required CategoryParams params});
 
   Future<Either<Failure, void>> deleteCategory({required int categoryId});
 

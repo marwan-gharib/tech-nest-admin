@@ -24,7 +24,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     this._updateCategoryUseCase,
     this._deleteCategoryUseCase,
     this._getCategoriesUseCase,
-  ) : super(CategoriesInitial());
+  ) : super(const CategoriesInitial());
 
   Future<void> addCategory({required String categoryName}) async {
     final currentState = state;
@@ -35,11 +35,8 @@ class CategoriesCubit extends Cubit<CategoriesState> {
       categoryImg: File(categoryPicture!.path),
     );
 
-    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
-      newCategory,
-    ) {
-      final updatedList = List<CategoriesEntity>.from(currentState.categories)
-        ..add(newCategory);
+    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (newCategory) {
+      final updatedList = List<CategoriesEntity>.from(currentState.categories)..add(newCategory);
 
       emit(CategoriesLoaded(categories: updatedList));
     });
@@ -55,9 +52,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
 
     final res = await _updateCategoryUseCase.call(params: params);
 
-    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
-      updatedCategory,
-    ) {
+    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (updatedCategory) {
       final List<CategoriesEntity> updatedList = currentState.categories
           .map((c) => c.id == params.id ? updatedCategory : c)
           .toList();
@@ -72,20 +67,18 @@ class CategoriesCubit extends Cubit<CategoriesState> {
 
     final res = await _deleteCategoryUseCase.call(categoryId: categoryId);
 
-    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (
-      _,
-    ) {
+    res.fold((failure) => emit(CategoriesFailed(message: failure.message)), (_) {
       final List<CategoriesEntity> updatedList = currentState.categories
           .where((e) => e.id != categoryId)
           .toList();
 
-      emit(CategoriesDeletingSuccess());
+      emit(const CategoriesDeletingSuccess());
       emit(CategoriesLoaded(categories: updatedList));
     });
   }
 
   Future<void> fetchCategories() async {
-    emit(CategoriesLoading());
+    emit(const CategoriesLoading());
 
     final res = await _getCategoriesUseCase.call();
 

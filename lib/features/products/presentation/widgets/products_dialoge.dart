@@ -50,12 +50,8 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
   void initState() {
     context.read<ProductsCubit>().productPicture = null;
     _nameController = TextEditingController(text: widget.initialName);
-    _descriptionController = TextEditingController(
-      text: widget.initialDescription,
-    );
-    _priceController = TextEditingController(
-      text: widget.initialprice?.toString(),
-    );
+    _descriptionController = TextEditingController(text: widget.initialDescription);
+    _priceController = TextEditingController(text: widget.initialprice?.toString());
 
     _stepperController = StepperController();
 
@@ -85,7 +81,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
       child: TweenAnimationBuilder(
         tween: Tween<double>(begin: 0, end: 1),
         duration: const Duration(milliseconds: 900),
-        curve: Curves.easeOut,
+        curve: Curves.easeInExpo,
         builder: (context, value, child) {
           return Transform.scale(scale: value, child: child);
         },
@@ -95,9 +91,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(blurRadius: 20, color: Theme.of(context).shadowColor),
-            ],
+            boxShadow: [BoxShadow(blurRadius: 20, color: Theme.of(context).shadowColor)],
           ),
           child: Form(
             key: _formKey,
@@ -108,9 +102,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
                   const Icon(Icons.store, size: 48),
                   const SizedBox(height: 12),
                   Text(
-                    widget._dialogeType == DialogeType.add
-                        ? "Add Product"
-                        : "Update Product",
+                    widget._dialogeType == DialogeType.add ? "Add Product" : "Update Product",
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                   const SizedBox(height: 16),
@@ -162,10 +154,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
                       const SizedBox(width: 20),
                       Column(
                         children: [
-                          Text(
-                            "Stock",
-                            style: Theme.of(context).textTheme.labelMedium,
-                          ),
+                          Text("Stock", style: Theme.of(context).textTheme.labelMedium),
                           CountStepper(
                             controller: _stepperController,
                             defaultValue: widget.initialStock ?? 1,
@@ -212,9 +201,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
                       }
                       return Center(
                         child: RepaintBoundary(
-                          child: SpinKitFadingCircle(
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
+                          child: SpinKitFadingCircle(color: Theme.of(context).colorScheme.primary),
                         ),
                       );
                     },
@@ -236,8 +223,7 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
         final img = ref.watch(imageProvider);
 
         return Row(
-          mainAxisAlignment:
-              img != null || widget._dialogeType == DialogeType.update
+          mainAxisAlignment: img != null || widget._dialogeType == DialogeType.update
               ? MainAxisAlignment.spaceBetween
               : MainAxisAlignment.end,
           children: [
@@ -279,9 +265,9 @@ class _ProductsDialogeState extends ConsumerState<ProductsDialoge> {
       },
       child: Text(
         widget._dialogeType == DialogeType.add ? 'Add' : 'Update',
-        style: Theme.of(context).textTheme.labelLarge!.copyWith(
-          color: Theme.of(context).colorScheme.onPrimary,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.onPrimary),
       ),
     );
   }

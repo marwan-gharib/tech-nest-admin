@@ -13,9 +13,6 @@ class AddCategoryUseCase {
     required String categoryName,
     required File categoryImg,
   }) async {
-    return await _repo.addCategory(
-      categoryName: categoryName,
-      categoryImg: categoryImg,
-    );
+    return await _repo.addCategory(categoryName: categoryName, categoryImg: categoryImg);
   }
 }

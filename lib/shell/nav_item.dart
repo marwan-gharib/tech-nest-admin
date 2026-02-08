@@ -44,13 +44,13 @@ class NavItem extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 8),
                       child: Text(
                         label,
-                        style: TextStyle(
+                        style: Theme.of(context).textTheme.labelMedium!.copyWith(
                           color: Theme.of(context).colorScheme.primary,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     )
-                  : const SizedBox(),
+                  : const SizedBox.shrink(),
             ),
           ],
         ),

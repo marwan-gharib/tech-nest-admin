@@ -19,13 +19,15 @@ import 'package:tech_nest_admin/features/products/presentation/models/product_fo
 import 'package:tech_nest_admin/features/products/presentation/widgets/products_dialoge.dart';
 
 class ProductsScreen extends StatelessWidget {
-  const ProductsScreen({super.key});
+  final String? appBarTitle;
+
+  const ProductsScreen({super.key, this.appBarTitle});
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(title: Text("Products")),
+        appBar: AppBar(title: Text(appBarTitle ?? "Products")),
         body: BlocConsumer<ProductsCubit, ProductsState>(
           listener: (context, state) {
             final String message = state is ProductsFailed
@@ -39,17 +41,15 @@ class ProductsScreen extends StatelessWidget {
           builder: (context, state) {
             if (state is ProductsLoaded || state is ProductsLoading) {
               if (state is ProductsLoaded && state.products.isEmpty) {
-                return EmptyScreenWidget(icon: Icons.store, label: "product");
+                return const EmptyScreenWidget(icon: Icons.store, label: "product");
               }
               final bool isLoading = state is ProductsLoading;
-              final products = state is ProductsLoaded
-                  ? state.products
-                  : <ProductEntity>[];
+              final products = state is ProductsLoaded ? state.products : <ProductEntity>[];
 
               return CustomGridWidget(
                 isLoading: isLoading,
                 items: products,
-                skeltonWidget: SkeletonCard(),
+                skeltonWidget: const SkeletonCard(),
                 itemBuilder: (product) => Hero(
                   tag: product.id,
                   child: Material(
@@ -85,16 +85,15 @@ class ProductsScreen extends StatelessWidget {
 
             return Center(
               child: RepaintBoundary(
-                child: SpinKitFadingCircle(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                child: SpinKitFadingCircle(color: Theme.of(context).colorScheme.primary),
               ),
             );
           },
         ),
         floatingActionButton: FloatingActionButton.extended(
+          heroTag: null,
           onPressed: () => _onAddPressed(context),
-          label: Icon(Icons.add),
+          label: const Icon(Icons.add),
         ),
       ),
     );
@@ -108,11 +107,9 @@ class ProductsScreen extends StatelessWidget {
       builder: (context) => MultiBlocProvider(
         providers: [
           BlocProvider.value(value: productsCubit),
-          BlocProvider(
-            create: (context) => sl<FetchCategoriesCubit>()..fetchCategories(),
-          ),
+          BlocProvider(create: (context) => sl<FetchCategoriesCubit>()..fetchCategories()),
         ],
-        child: ProductsDialoge(DialogeType.add),
+        child: const ProductsDialoge(DialogeType.add),
       ),
     );
 
@@ -127,10 +124,7 @@ class ProductsScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _onEditPressed(
-    BuildContext context, {
-    required ProductEntity product,
-  }) async {
+  Future<void> _onEditPressed(BuildContext context, {required ProductEntity product}) async {
     final productsCubit = context.read<ProductsCubit>();
 
     final productForm = await showDialog<ProductForm>(
@@ -138,9 +132,7 @@ class ProductsScreen extends StatelessWidget {
       builder: (context) => MultiBlocProvider(
         providers: [
           BlocProvider.value(value: productsCubit),
-          BlocProvider(
-            create: (context) => sl<FetchCategoriesCubit>()..fetchCategories(),
-          ),
+          BlocProvider(create: (context) => sl<FetchCategoriesCubit>()..fetchCategories()),
         ],
         child: ProductsDialoge(
           DialogeType.update,
@@ -189,10 +181,10 @@ class ProductsScreen extends StatelessWidget {
     if (shouldDelete && context.mounted) {
       final cubit = context.read<ProductsCubit>();
 
-      await Future.delayed(Duration(milliseconds: 200));
+      await Future.delayed(const Duration(milliseconds: 200));
       if (context.mounted) {
         showLoadingDialog(context);
-        await Future.delayed(Duration(milliseconds: 600));
+        await Future.delayed(const Duration(milliseconds: 600));
       }
       await cubit.deleteProduct(productId: productId);
 

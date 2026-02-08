@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 import 'package:tech_nest_admin/core/params/product_params.dart';
@@ -12,8 +11,6 @@ class ProductsRemoteDataSource {
   ProductsRemoteDataSource(this._api);
 
   Future<ProductModel> add({required ProductParams params}) async {
-    log(params.image!.path);
-
     final Map<String, dynamic> response = await _api.post(
       Endpoints.productsAdd,
       isFormData: true,
@@ -23,12 +20,9 @@ class ProductsRemoteDataSource {
         ApiKeys.price: params.price,
         ApiKeys.stock: params.stock,
         ApiKeys.categoryID: params.categoryId,
-        if (params.image != null)
-          ApiKeys.image: await uploadImageToAPI(params.image!),
+        if (params.image != null) ApiKeys.image: await uploadImageToAPI(params.image!),
       },
     );
-
-    log(response.toString());
 
     return ProductModel.fromJson(response[ApiKeys.data]);
   }

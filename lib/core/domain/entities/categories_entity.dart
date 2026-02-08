@@ -3,9 +3,5 @@ class CategoriesEntity {
   final String name;
   final String? imgUrl;
 
-  CategoriesEntity({
-    required this.id,
-    required this.name,
-    required this.imgUrl,
-  });
+  CategoriesEntity({required this.id, required this.name, required this.imgUrl});
 }

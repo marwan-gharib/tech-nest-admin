@@ -15,12 +15,11 @@ dependencies:
   cupertino_icons:
   go_router:
   get_it:
-  dio: ^5.9.1
+  dio:
   flutter_bloc:
   dartz:
   email_validator:
   shared_preferences:
-  restart_app:
   equatable:
   image_picker:
   flutter_riverpod:
@@ -28,7 +27,6 @@ dependencies:
   flutter_spinkit:
   awesome_dialog:
   count_stepper:
-  dropdown_textfield:
   cached_network_image:
 
 dev_dependencies:

@@ -1,4 +1,5 @@
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
+import 'package:tech_nest_admin/core/theme/mode/dark_theme.dart';
 import 'package:tech_nest_admin/core/theme/mode/light_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -19,5 +20,21 @@ class AppTheme {
     cardTheme: LightTheme.cardTheme,
     shadowColor: AppColors.black,
     hintColor: LightTheme.colorScheme.onSurface.withValues(alpha: 0.3),
+  );
+
+  static ThemeData get darkTheme => ThemeData(
+    brightness: Brightness.dark,
+    primaryColor: DarkTheme.colorScheme.primary,
+    scaffoldBackgroundColor: DarkTheme.colorScheme.surface,
+    colorScheme: DarkTheme.colorScheme,
+    appBarTheme: DarkTheme.appBarTheme,
+    useMaterial3: true,
+    textTheme: DarkTheme.textTheme,
+    elevatedButtonTheme: DarkTheme.elevatedButtonTheme,
+    inputDecorationTheme: DarkTheme.inputDecorationTheme,
+    floatingActionButtonTheme: DarkTheme.floatingActionButtonTheme,
+    cardTheme: DarkTheme.cardTheme,
+    shadowColor: AppColors.white,
+    hintColor: DarkTheme.colorScheme.onSurface.withValues(alpha: 0.3),
   );
 }

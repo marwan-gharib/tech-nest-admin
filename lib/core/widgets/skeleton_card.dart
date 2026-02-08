@@ -21,9 +21,7 @@ class SkeletonCard extends StatelessWidget {
             Container(
               height: 20,
               width: MediaQuery.of(context).size.width * 0.3,
-              color: Theme.of(
-                context,
-              ).colorScheme.secondary.withValues(alpha: 0.5),
+              color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.5),
             ),
           ],
         ),

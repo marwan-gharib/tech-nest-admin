@@ -14,7 +14,7 @@ import 'package:tech_nest_admin/features/categories/presentation/cubit/categorie
 import 'package:tech_nest_admin/core/enums/enums.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/categories_dialoge.dart';
 import 'package:tech_nest_admin/core/widgets/empty_screen_widget.dart';
-import 'package:tech_nest_admin/core/widgets/skeleton_card.dart';
+import "package:tech_nest_admin/core/widgets/skeleton_card.dart";
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
@@ -23,25 +23,21 @@ class CategoriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(title: Text("Categories")),
+        appBar: AppBar(title: const Text("Categories")),
         body: BlocConsumer<CategoriesCubit, CategoriesState>(
           listener: (context, state) {
             final String message = state is CategoriesFailed
                 ? state.message
                 : "Deleting Successfully";
 
-            if (state is CategoriesDeletingSuccess ||
-                state is CategoriesFailed) {
+            if (state is CategoriesDeletingSuccess || state is CategoriesFailed) {
               customSnackBar(context, message: message);
             }
           },
           builder: (context, state) {
             if (state is CategoriesLoading || state is CategoriesLoaded) {
               if (state is CategoriesLoaded && state.categories.isEmpty) {
-                return EmptyScreenWidget(
-                  icon: Icons.category,
-                  label: "category",
-                );
+                return const EmptyScreenWidget(icon: Icons.category, label: "category");
               }
 
               final isLoading = state is CategoriesLoading;
@@ -52,7 +48,7 @@ class CategoriesScreen extends StatelessWidget {
               return CustomGridWidget<CategoriesEntity>(
                 isLoading: isLoading,
                 items: categories,
-                skeltonWidget: SkeletonCard(),
+                skeltonWidget: const SkeletonCard(),
                 itemBuilder: (category) => ItemCard(
                   name: category.name,
                   imgUrl: category.imgUrl,
@@ -60,22 +56,22 @@ class CategoriesScreen extends StatelessWidget {
                   onDelete: () => _onDeletePressed(context, category: category),
                   onTap: () => context.push(
                     "${RouterConsts.productsScreenPath}?categoryId=${category.id}",
+                    extra: category.name,
                   ),
                 ),
               );
             }
             return Center(
               child: RepaintBoundary(
-                child: SpinKitFadingCircle(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                child: SpinKitFadingCircle(color: Theme.of(context).colorScheme.primary),
               ),
             );
           },
         ),
         floatingActionButton: FloatingActionButton.extended(
+          heroTag: null,
           onPressed: () => _onAddPressed(context),
-          label: Icon(Icons.add),
+          label: const Icon(Icons.add),
         ),
       ),
     );
@@ -89,7 +85,7 @@ class CategoriesScreen extends StatelessWidget {
       useRootNavigator: true,
       builder: (context) => BlocProvider<CategoriesCubit>.value(
         value: cubit,
-        child: CategoriesDialoge(DialogeType.add),
+        child: const CategoriesDialoge(DialogeType.add),
       ),
     );
 
@@ -98,10 +94,7 @@ class CategoriesScreen extends StatelessWidget {
     }
   }
 
-  void _onEditPressed(
-    BuildContext context, {
-    required CategoriesEntity category,
-  }) async {
+  void _onEditPressed(BuildContext context, {required CategoriesEntity category}) async {
     final cubit = context.read<CategoriesCubit>();
 
     final String? name = await showDialog<String>(
@@ -109,10 +102,7 @@ class CategoriesScreen extends StatelessWidget {
       useRootNavigator: true,
       builder: (context) => BlocProvider<CategoriesCubit>.value(
         value: cubit,
-        child: CategoriesDialoge(
-          DialogeType.update,
-          initialName: category.name,
-        ),
+        child: CategoriesDialoge(DialogeType.update, initialName: category.name),
       ),
     );
 
@@ -121,10 +111,7 @@ class CategoriesScreen extends StatelessWidget {
     }
   }
 
-  void _onDeletePressed(
-    BuildContext context, {
-    required CategoriesEntity category,
-  }) async {
+  void _onDeletePressed(BuildContext context, {required CategoriesEntity category}) async {
     bool shouldDelete = false;
 
     await AwesomeDialog(
@@ -144,10 +131,10 @@ class CategoriesScreen extends StatelessWidget {
     if (shouldDelete && context.mounted) {
       final cubit = context.read<CategoriesCubit>();
 
-      await Future.delayed(Duration(milliseconds: 200));
+      await Future.delayed(const Duration(milliseconds: 200));
       if (context.mounted) {
         showLoadingDialog(context);
-        await Future.delayed(Duration(milliseconds: 600));
+        await Future.delayed(const Duration(milliseconds: 600));
       }
       await cubit.deleteCategory(categoryId: category.id);
 
