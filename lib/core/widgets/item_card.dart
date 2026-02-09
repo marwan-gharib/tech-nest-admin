@@ -68,7 +68,8 @@ class _ItemCardState extends State<ItemCard> with AutomaticKeepAliveClientMixin 
         child: CachedNetworkImage(
           imageUrl: "${Endpoints.baseUrl}${widget.imgUrl}",
           imageBuilder: (context, imageProvider) => Image(image: imageProvider, fit: BoxFit.cover),
-          errorWidget: (context, url, error) => Image.asset(Assets.brokenImage),
+          errorWidget: (context, url, error) =>
+              Image.asset(Assets.brokenImage, color: Theme.of(context).shadowColor),
         ),
       ),
     );

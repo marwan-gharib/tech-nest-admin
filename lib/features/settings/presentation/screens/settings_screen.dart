@@ -18,7 +18,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void initState() {
-    _isDarkNotifire = ValueNotifier<bool>(context.read<ThemeCubit>().state == ThemeMode.dark);
+    _isDarkNotifire = ValueNotifier<bool>(false);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _isDarkNotifire.value =
+          context.read<ThemeCubit>().state == ThemeMode.dark ||
+          (context.read<ThemeCubit>().state == ThemeMode.system &&
+              MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+    });
 
     super.initState();
   }
@@ -35,11 +42,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ValueListenableBuilder(
                 valueListenable: _isDarkNotifire,
                 builder: (_, value, _) {
-                  if (!value) {
-                    _isDarkNotifire.value =
-                        (context.read<ThemeCubit>().state == ThemeMode.system &&
-                        MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-                  }
                   return ThemeToggleSwitch(
                     isDark: value,
                     onToggle: (value) {
