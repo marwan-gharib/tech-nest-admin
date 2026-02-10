@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-class ThemeToggleSwitch extends StatelessWidget {
+class ToggleThemeSwitch extends StatelessWidget {
   final bool isDark;
   final ValueChanged<bool> onToggle;
 
-  const ThemeToggleSwitch({super.key, required this.isDark, required this.onToggle});
+  const ToggleThemeSwitch({super.key, required this.isDark, required this.onToggle});
 
   @override
   Widget build(BuildContext context) {

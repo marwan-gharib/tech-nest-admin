@@ -4,7 +4,7 @@ import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/theme/cubit/theme_cubit.dart';
 import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
-import 'package:tech_nest_admin/features/settings/presentation/widgets/theme_toggle_switch.dart';
+import 'package:tech_nest_admin/features/settings/presentation/widgets/toggle_theme_switch.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -42,7 +42,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ValueListenableBuilder(
                 valueListenable: _isDarkNotifire,
                 builder: (_, value, _) {
-                  return ThemeToggleSwitch(
+                  return ToggleThemeSwitch(
                     isDark: value,
                     onToggle: (value) {
                       _isDarkNotifire.value = value;
