@@ -8,11 +8,11 @@ class NavItem extends StatelessWidget {
   final VoidCallback onTap;
 
   const NavItem({
-    super.key,
     required this.icon,
     required this.label,
     required this.isSelected,
     required this.onTap,
+    super.key,
   });
 
   @override
@@ -44,10 +44,11 @@ class NavItem extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 8),
                       child: Text(
                         label,
-                        style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.labelMedium!
+                            .copyWith(
+                              color: Theme.of(context).colorScheme.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
                       ),
                     )
                   : const SizedBox.shrink(),

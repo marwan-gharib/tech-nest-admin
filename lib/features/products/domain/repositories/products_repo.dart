@@ -11,5 +11,8 @@ abstract class ProductsRepo {
     required ProductParams params,
   });
   Future<Either<Failure, void>> deleteProduct({required int productId});
-  Future<Either<Failure, List<ProductEntity>>> getProducts({int? categoryId});
+  Future<Either<Failure, List<ProductEntity>>> getProducts({
+    int? categoryId,
+    int page,
+  });
 }

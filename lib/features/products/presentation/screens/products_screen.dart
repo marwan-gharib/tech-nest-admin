@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,44 +14,87 @@ import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
 import 'package:tech_nest_admin/core/widgets/empty_screen_widget.dart';
 import 'package:tech_nest_admin/core/widgets/item_card.dart';
 import 'package:tech_nest_admin/core/widgets/loading_dialoge.dart';
-import 'package:tech_nest_admin/core/widgets/skeleton_card.dart';
 import 'package:tech_nest_admin/features/products/domain/entities/product_entity.dart';
 import 'package:tech_nest_admin/features/products/presentation/cubit/products_cubit.dart';
 import 'package:tech_nest_admin/features/products/presentation/models/product_form.dart';
 import 'package:tech_nest_admin/features/products/presentation/widgets/products_dialoge.dart';
 
-class ProductsScreen extends StatelessWidget {
+class ProductsScreen extends StatefulWidget {
   final String? appBarTitle;
 
   const ProductsScreen({super.key, this.appBarTitle});
 
   @override
+  State<ProductsScreen> createState() => _ProductsScreenState();
+}
+
+class _ProductsScreenState extends State<ProductsScreen> {
+  late final ScrollController _scrollController;
+
+  @override
+  void initState() {
+    _scrollController = ScrollController();
+
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(title: Text(appBarTitle ?? "Products")),
+        appBar: AppBar(title: Text(widget.appBarTitle ?? "Products")),
         body: BlocConsumer<ProductsCubit, ProductsState>(
-          listener: (context, state) {
-            final String message = state is ProductsFailed
-                ? state.message
-                : "Deleting Successfully.";
+          listener: _listener,
+          builder: _builder,
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+          heroTag: null,
+          onPressed: () => _onAddPressed(context),
+          label: const Icon(Icons.add),
+        ),
+      ),
+    );
+  }
 
-            if (state is ProductsFailed || state is DeletingProductSuccess) {
-              customSnackBar(context, message: message);
-            }
-          },
-          builder: (context, state) {
-            if (state is ProductsLoaded || state is ProductsLoading) {
-              if (state is ProductsLoaded && state.products.isEmpty) {
-                return const EmptyScreenWidget(icon: Icons.store, label: "product");
-              }
-              final bool isLoading = state is ProductsLoading;
-              final products = state is ProductsLoaded ? state.products : <ProductEntity>[];
+  void _listener(BuildContext context, ProductsState state) {
+    final String message = state is ProductsFailed
+        ? state.message
+        : "Deleting Successfully.";
 
-              return CustomGridWidget(
-                isLoading: isLoading,
+    if (state is ProductsFailed || state is DeletingProductSuccess) {
+      customSnackBar(context, message: message);
+    }
+  }
+
+  Widget _builder(BuildContext context, ProductsState state) {
+    if (state is ProductsLoaded) {
+      if (state.products.isEmpty) {
+        return const EmptyScreenWidget(icon: Icons.store, label: "product");
+      }
+      final products = state.products;
+
+      log("${products.map((e) => e.id).toList()}");
+
+      return NotificationListener<ScrollNotification>(
+        onNotification: (notification) {
+          if (notification.metrics.pixels >=
+              notification.metrics.maxScrollExtent - 100) {
+            context.read<ProductsCubit>().fetchProduct(loadMore: true);
+          }
+          return true;
+        },
+        child: Column(
+          children: [
+            Expanded(
+              child: CustomGridWidget(
+                scrollController: _scrollController,
                 items: products,
-                skeltonWidget: const SkeletonCard(),
                 itemBuilder: (product) => Hero(
                   tag: product.id,
                   child: Material(
@@ -80,20 +125,19 @@ class ProductsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              );
-            }
-
-            return Center(
-              child: RepaintBoundary(
-                child: SpinKitFadingCircle(color: Theme.of(context).colorScheme.primary),
               ),
-            );
-          },
+            ),
+            if (state.isLoadingMore)
+              const Center(child: CircularProgressIndicator()),
+          ],
         ),
-        floatingActionButton: FloatingActionButton.extended(
-          heroTag: null,
-          onPressed: () => _onAddPressed(context),
-          label: const Icon(Icons.add),
+      );
+    }
+
+    return Center(
+      child: RepaintBoundary(
+        child: SpinKitFadingCircle(
+          color: Theme.of(context).colorScheme.primary,
         ),
       ),
     );
@@ -107,7 +151,9 @@ class ProductsScreen extends StatelessWidget {
       builder: (context) => MultiBlocProvider(
         providers: [
           BlocProvider.value(value: productsCubit),
-          BlocProvider(create: (context) => sl<FetchCategoriesCubit>()..fetchCategories()),
+          BlocProvider(
+            create: (context) => sl<FetchCategoriesCubit>()..fetchCategories(),
+          ),
         ],
         child: const ProductsDialoge(DialogeType.add),
       ),
@@ -124,7 +170,10 @@ class ProductsScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _onEditPressed(BuildContext context, {required ProductEntity product}) async {
+  Future<void> _onEditPressed(
+    BuildContext context, {
+    required ProductEntity product,
+  }) async {
     final productsCubit = context.read<ProductsCubit>();
 
     final productForm = await showDialog<ProductForm>(
@@ -132,7 +181,9 @@ class ProductsScreen extends StatelessWidget {
       builder: (context) => MultiBlocProvider(
         providers: [
           BlocProvider.value(value: productsCubit),
-          BlocProvider(create: (context) => sl<FetchCategoriesCubit>()..fetchCategories()),
+          BlocProvider(
+            create: (context) => sl<FetchCategoriesCubit>()..fetchCategories(),
+          ),
         ],
         child: ProductsDialoge(
           DialogeType.update,

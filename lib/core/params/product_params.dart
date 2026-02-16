@@ -10,12 +10,12 @@ class ProductParams {
   final File? image;
 
   ProductParams({
-    this.id = -1,
     required this.name,
     required this.description,
     required this.price,
     required this.stock,
     required this.categoryId,
+    this.id = -1,
     this.image,
   });
 }

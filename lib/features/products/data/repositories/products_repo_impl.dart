@@ -14,7 +14,9 @@ class ProductsRepoImpl extends ProductsRepo {
   ProductsRepoImpl(this._dataSource);
 
   @override
-  Future<Either<Failure, ProductEntity>> addProduct({required ProductParams params}) async {
+  Future<Either<Failure, ProductEntity>> addProduct({
+    required ProductParams params,
+  }) async {
     try {
       final model = await _dataSource.add(params: params);
 
@@ -27,7 +29,9 @@ class ProductsRepoImpl extends ProductsRepo {
   }
 
   @override
-  Future<Either<Failure, ProductEntity>> updateProduct({required ProductParams params}) async {
+  Future<Either<Failure, ProductEntity>> updateProduct({
+    required ProductParams params,
+  }) async {
     try {
       final model = await _dataSource.update(params: params);
 
@@ -53,9 +57,12 @@ class ProductsRepoImpl extends ProductsRepo {
   }
 
   @override
-  Future<Either<Failure, List<ProductEntity>>> getProducts({int? categoryId}) async {
+  Future<Either<Failure, List<ProductEntity>>> getProducts({
+    int? categoryId,
+    int page = 1,
+  }) async {
     try {
-      final models = await _dataSource.get(categoryId: categoryId);
+      final models = await _dataSource.get(categoryId: categoryId, page: page);
 
       return Right(models.map((model) => model.toEntity()).toList());
     } on ServerException catch (e) {

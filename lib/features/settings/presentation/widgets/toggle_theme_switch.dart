@@ -4,7 +4,11 @@ class ToggleThemeSwitch extends StatelessWidget {
   final bool isDark;
   final ValueChanged<bool> onToggle;
 
-  const ToggleThemeSwitch({super.key, required this.isDark, required this.onToggle});
+  const ToggleThemeSwitch({
+    required this.isDark,
+    required this.onToggle,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +62,9 @@ class ToggleThemeSwitch extends StatelessWidget {
                   color: scheme.surface,
                   boxShadow: [
                     BoxShadow(
-                      color: Theme.of(context).shadowColor.withValues(alpha: 0.35),
+                      color: Theme.of(
+                        context,
+                      ).shadowColor.withValues(alpha: 0.35),
                       blurRadius: 8,
                     ),
                   ],

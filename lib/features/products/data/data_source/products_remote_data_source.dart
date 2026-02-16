@@ -20,7 +20,8 @@ class ProductsRemoteDataSource {
         ApiKeys.price: params.price,
         ApiKeys.stock: params.stock,
         ApiKeys.categoryID: params.categoryId,
-        if (params.image != null) ApiKeys.image: await uploadImageToAPI(params.image!),
+        if (params.image != null)
+          ApiKeys.image: await uploadImageToAPI(params.image!),
       },
     );
 
@@ -54,10 +55,11 @@ class ProductsRemoteDataSource {
     await _api.delete(Endpoints.productsDelete, data: {ApiKeys.id: productId});
   }
 
-  Future<List<ProductModel>> get({int? categoryId}) async {
+  Future<List<ProductModel>> get({int? categoryId, int? page}) async {
     final response = await _api.get(
       Endpoints.productsList,
       data: categoryId != null ? {ApiKeys.categoryID: categoryId} : null,
+      queryParameters: {ApiKeys.limit: 10, ApiKeys.page: page},
     );
 
     final list = response[ApiKeys.data] as List;

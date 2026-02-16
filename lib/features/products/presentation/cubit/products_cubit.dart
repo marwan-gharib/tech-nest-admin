@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -18,6 +19,8 @@ class ProductsCubit extends Cubit<ProductsState> {
   final GetProductsUseCase _getProductsUseCase;
 
   XFile? productPicture;
+
+  int _page = 1;
 
   ProductsCubit(
     this._addProductUseCase,
@@ -53,8 +56,11 @@ class ProductsCubit extends Cubit<ProductsState> {
       ),
     );
 
-    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (newProduct) {
-      final updatedList = List<ProductEntity>.from(currentState.products)..add(newProduct);
+    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (
+      newProduct,
+    ) {
+      final updatedList = List<ProductEntity>.from(currentState.products)
+        ..add(newProduct);
 
       emit(ProductsLoaded(products: updatedList));
     });
@@ -83,7 +89,9 @@ class ProductsCubit extends Cubit<ProductsState> {
       ),
     );
 
-    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (newProduct) {
+    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (
+      newProduct,
+    ) {
       final updatedList = currentState.products
           .map((product) => product.id == newProduct.id ? newProduct : product)
           .toList();
@@ -108,13 +116,47 @@ class ProductsCubit extends Cubit<ProductsState> {
     });
   }
 
-  Future<void> fetchProduct({int? categoryId}) async {
-    emit(const ProductsLoading());
-    final res = await _getProductsUseCase.call(categoryId: categoryId);
+  Future<void> fetchProduct({int? categoryId, bool loadMore = false}) async {
+    if (state is ProductsLoaded) {
+      final currentState = state as ProductsLoaded;
 
-    res.fold(
-      (failure) => emit(ProductsFailed(message: failure.message)),
-      (products) => emit(ProductsLoaded(products: products)),
-    );
+      if (currentState.hasReachedMax) return;
+
+      if (loadMore) {
+        _page++;
+        emit(
+          ProductsLoaded(products: currentState.products, isLoadingMore: true),
+        );
+      }
+
+      final res = await _getProductsUseCase.call(
+        categoryId: categoryId,
+        page: _page,
+      );
+
+      res.fold((l) => emit(ProductsFailed(message: l.message)), (newProducts) {
+        emit(
+          ProductsLoaded(
+            products: loadMore
+                ? [...currentState.products, ...newProducts]
+                : newProducts,
+            isLoadingMore: false,
+            hasReachedMax: newProducts.isEmpty,
+          ),
+        );
+      });
+    } else {
+      emit(const ProductsLoading());
+
+      final res = await _getProductsUseCase.call(
+        categoryId: categoryId,
+        page: 1,
+      );
+
+      res.fold(
+        (failure) => emit(ProductsFailed(message: failure.message)),
+        (newProducts) => emit(ProductsLoaded(products: newProducts)),
+      );
+    }
   }
 }

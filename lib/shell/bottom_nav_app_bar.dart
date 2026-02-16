@@ -6,7 +6,7 @@ import 'package:tech_nest_admin/shell/nav_item.dart';
 class BottomNavAppBar extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const BottomNavAppBar({super.key, required this.navigationShell});
+  const BottomNavAppBar({required this.navigationShell, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,10 @@ class BottomNavAppBar extends StatelessWidget {
         color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
-          BoxShadow(color: Theme.of(context).shadowColor.withValues(alpha: 0.08), blurRadius: 20),
+          BoxShadow(
+            color: Theme.of(context).shadowColor.withValues(alpha: 0.08),
+            blurRadius: 20,
+          ),
         ],
       ),
       child: Row(

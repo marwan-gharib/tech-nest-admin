@@ -4,7 +4,7 @@ class EmptyScreenWidget extends StatelessWidget {
   final IconData icon;
   final String label;
 
-  const EmptyScreenWidget({super.key, required this.icon, required this.label});
+  const EmptyScreenWidget({required this.icon, required this.label, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,15 +18,17 @@ class EmptyScreenWidget extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'No $label yet',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.onSurface),
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             'Start by adding your first $label',
             style: Theme.of(context).textTheme.labelMedium!.copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
           ),

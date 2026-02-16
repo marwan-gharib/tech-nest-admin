@@ -8,7 +8,10 @@ class GetProductsUseCase {
 
   GetProductsUseCase(this._repo);
 
-  Future<Either<Failure, List<ProductEntity>>> call({int? categoryId}) async {
-    return await _repo.getProducts(categoryId: categoryId);
+  Future<Either<Failure, List<ProductEntity>>> call({
+    int? categoryId,
+    int page = 1,
+  }) async {
+    return await _repo.getProducts(categoryId: categoryId, page: page);
   }
 }

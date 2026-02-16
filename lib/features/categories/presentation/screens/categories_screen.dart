@@ -4,17 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
+import 'package:tech_nest_admin/core/domain/entities/categories_entity.dart';
+import 'package:tech_nest_admin/core/enums/enums.dart';
 import 'package:tech_nest_admin/core/router/router_consts.dart';
 import 'package:tech_nest_admin/core/widgets/custom_grid_widget.dart';
 import 'package:tech_nest_admin/core/widgets/custom_snack_bar.dart';
-import 'package:tech_nest_admin/core/domain/entities/categories_entity.dart';
+import 'package:tech_nest_admin/core/widgets/empty_screen_widget.dart';
 import 'package:tech_nest_admin/core/widgets/item_card.dart';
 import 'package:tech_nest_admin/core/widgets/loading_dialoge.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
-import 'package:tech_nest_admin/core/enums/enums.dart';
 import 'package:tech_nest_admin/features/categories/presentation/widgets/categories_dialoge.dart';
-import 'package:tech_nest_admin/core/widgets/empty_screen_widget.dart';
-import "package:tech_nest_admin/core/widgets/skeleton_card.dart";
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
@@ -30,25 +29,27 @@ class CategoriesScreen extends StatelessWidget {
                 ? state.message
                 : "Deleting Successfully";
 
-            if (state is CategoriesDeletingSuccess || state is CategoriesFailed) {
+            if (state is CategoriesDeletingSuccess ||
+                state is CategoriesFailed) {
               customSnackBar(context, message: message);
             }
           },
           builder: (context, state) {
-            if (state is CategoriesLoading || state is CategoriesLoaded) {
-              if (state is CategoriesLoaded && state.categories.isEmpty) {
-                return const EmptyScreenWidget(icon: Icons.category, label: "category");
+            if (state is CategoriesLoaded) {
+              if (state.categories.isEmpty) {
+                return const EmptyScreenWidget(
+                  icon: Icons.category,
+                  label: "category",
+                );
               }
 
               final isLoading = state is CategoriesLoading;
               final List<CategoriesEntity> categories = !isLoading
-                  ? (state as CategoriesLoaded).categories
+                  ? (state).categories
                   : [];
 
               return CustomGridWidget<CategoriesEntity>(
-                isLoading: isLoading,
                 items: categories,
-                skeltonWidget: const SkeletonCard(),
                 itemBuilder: (category) => ItemCard(
                   name: category.name,
                   imgUrl: category.imgUrl,
@@ -63,7 +64,9 @@ class CategoriesScreen extends StatelessWidget {
             }
             return Center(
               child: RepaintBoundary(
-                child: SpinKitFadingCircle(color: Theme.of(context).colorScheme.primary),
+                child: SpinKitFadingCircle(
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
             );
           },
@@ -94,7 +97,10 @@ class CategoriesScreen extends StatelessWidget {
     }
   }
 
-  void _onEditPressed(BuildContext context, {required CategoriesEntity category}) async {
+  void _onEditPressed(
+    BuildContext context, {
+    required CategoriesEntity category,
+  }) async {
     final cubit = context.read<CategoriesCubit>();
 
     final String? name = await showDialog<String>(
@@ -102,7 +108,10 @@ class CategoriesScreen extends StatelessWidget {
       useRootNavigator: true,
       builder: (context) => BlocProvider<CategoriesCubit>.value(
         value: cubit,
-        child: CategoriesDialoge(DialogeType.update, initialName: category.name),
+        child: CategoriesDialoge(
+          DialogeType.update,
+          initialName: category.name,
+        ),
       ),
     );
 
@@ -111,7 +120,10 @@ class CategoriesScreen extends StatelessWidget {
     }
   }
 
-  void _onDeletePressed(BuildContext context, {required CategoriesEntity category}) async {
+  void _onDeletePressed(
+    BuildContext context, {
+    required CategoriesEntity category,
+  }) async {
     bool shouldDelete = false;
 
     await AwesomeDialog(

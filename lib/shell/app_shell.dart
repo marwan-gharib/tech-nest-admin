@@ -5,7 +5,7 @@ import 'package:tech_nest_admin/shell/bottom_nav_app_bar.dart';
 class AppShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const AppShell({super.key, required this.navigationShell});
+  const AppShell({required this.navigationShell, super.key});
 
   @override
   Widget build(BuildContext context) {

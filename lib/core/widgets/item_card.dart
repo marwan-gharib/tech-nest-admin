@@ -12,11 +12,11 @@ class ItemCard extends StatefulWidget {
   final double? price;
 
   const ItemCard({
-    super.key,
     required this.name,
     required this.imgUrl,
     required this.onEdit,
     required this.onDelete,
+    super.key,
     this.onTap,
     this.price,
   });
@@ -25,7 +25,8 @@ class ItemCard extends StatefulWidget {
   State<ItemCard> createState() => _ItemCardState();
 }
 
-class _ItemCardState extends State<ItemCard> with AutomaticKeepAliveClientMixin {
+class _ItemCardState extends State<ItemCard>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -42,7 +43,9 @@ class _ItemCardState extends State<ItemCard> with AutomaticKeepAliveClientMixin 
             padding: const EdgeInsets.only(top: 16),
             child: Card(
               child: Container(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Column(
                   children: [
                     _imgWidget(context),
@@ -67,9 +70,12 @@ class _ItemCardState extends State<ItemCard> with AutomaticKeepAliveClientMixin 
         borderRadius: BorderRadiusGeometry.circular(15),
         child: CachedNetworkImage(
           imageUrl: "${Endpoints.baseUrl}${widget.imgUrl}",
-          imageBuilder: (context, imageProvider) => Image(image: imageProvider, fit: BoxFit.cover),
-          errorWidget: (context, url, error) =>
-              Image.asset(Assets.brokenImage, color: Theme.of(context).shadowColor),
+          imageBuilder: (context, imageProvider) =>
+              Image(image: imageProvider, fit: BoxFit.cover),
+          errorWidget: (context, url, error) => Image.asset(
+            Assets.brokenImage,
+            color: Theme.of(context).shadowColor,
+          ),
         ),
       ),
     );
@@ -92,15 +98,17 @@ class _ItemCardState extends State<ItemCard> with AutomaticKeepAliveClientMixin 
                       children: [
                         TextSpan(
                           text: '${widget.price} ',
-                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
+                          style: Theme.of(context).textTheme.labelMedium!
+                              .copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
                         ),
                         TextSpan(
                           text: '\$',
-                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                            color: Theme.of(context).colorScheme.tertiary,
-                          ),
+                          style: Theme.of(context).textTheme.labelMedium!
+                              .copyWith(
+                                color: Theme.of(context).colorScheme.tertiary,
+                              ),
                         ),
                       ],
                     ),
@@ -111,7 +119,11 @@ class _ItemCardState extends State<ItemCard> with AutomaticKeepAliveClientMixin 
           ),
           InkWell(
             onTap: widget.onDelete,
-            child: Icon(Icons.delete, size: 24, color: Theme.of(context).colorScheme.secondary),
+            child: Icon(
+              Icons.delete,
+              size: 24,
+              color: Theme.of(context).colorScheme.secondary,
+            ),
           ),
         ],
       ),

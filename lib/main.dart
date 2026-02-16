@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tech_nest_admin/core/theme/cubit/theme_cubit.dart';
-import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/router/app_router.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
 import 'package:tech_nest_admin/core/theme/app_theme.dart';
+import 'package:tech_nest_admin/core/theme/cubit/theme_cubit.dart';
+import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,7 +24,10 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
-      child: BlocProvider(create: (context) => ThemeCubit(), child: const MyApp()),
+      child: BlocProvider(
+        create: (context) => ThemeCubit(),
+        child: const MyApp(),
+      ),
     ),
   );
 }

@@ -17,11 +17,17 @@ final class ProductsLoading extends ProductsState {
 
 final class ProductsLoaded extends ProductsState {
   final List<ProductEntity> products;
+  final bool isLoadingMore;
+  final bool hasReachedMax;
 
-  const ProductsLoaded({required this.products});
+  const ProductsLoaded({
+    required this.products,
+    this.isLoadingMore = false,
+    this.hasReachedMax = false,
+  });
 
   @override
-  List<Object> get props => [products];
+  List<Object> get props => [products, isLoadingMore, hasReachedMax];
 }
 
 final class ProductsFailed extends ProductsState {
