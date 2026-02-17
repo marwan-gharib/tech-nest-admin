@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:tech_nest_admin/core/constants/assets.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
 import 'package:tech_nest_admin/core/theme/app_colors.dart';
@@ -86,7 +87,18 @@ class ProductDetailsScreen extends StatelessWidget {
               Hero(
                 tag: product.id,
                 child: CachedNetworkImage(
+                  memCacheHeight: 300,
+                  memCacheWidth: 300,
                   imageUrl: "${Endpoints.baseUrl}${product.imgUrl}",
+                  placeholder: (context, url) => Center(
+                    child: SpinKitWaveSpinner(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => Image.asset(
+                    Assets.brokenImage,
+                    color: Theme.of(context).shadowColor,
+                  ),
                   fit: BoxFit.fill,
                 ),
               ),

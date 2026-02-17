@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
-import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/core/constants/api_keys.dart';
+import 'package:tech_nest_admin/core/cubits/fetch_categories_cubit/fetch_categories_cubit.dart';
 import 'package:tech_nest_admin/core/di/injection_container.dart';
 import 'package:tech_nest_admin/core/router/router_consts.dart';
 import 'package:tech_nest_admin/core/services/local/cache/cache_service.dart';
+import 'package:tech_nest_admin/core/utils/auth/auth_notifire.dart';
 import 'package:tech_nest_admin/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:tech_nest_admin/features/auth/presentation/screens/login_screen.dart';
 import 'package:tech_nest_admin/features/categories/presentation/cubit/categories_cubit.dart';
@@ -40,7 +40,8 @@ class AppRouter {
     ],
     redirect: (context, state) {
       final bool isAuth = _authNotifire.isAuth;
-      final bool isLoggedIn = state.matchedLocation == RouterConsts.loginScreenPath;
+      final bool isLoggedIn =
+          state.matchedLocation == RouterConsts.loginScreenPath;
 
       if (!isAuth && !isLoggedIn) {
         return RouterConsts.loginScreenPath;
@@ -54,8 +55,10 @@ class AppRouter {
 
   static final GoRoute _authRoutes = GoRoute(
     path: RouterConsts.loginScreenPath,
-    builder: (context, state) =>
-        BlocProvider(create: (context) => sl<AuthCubit>(), child: const LoginScreen()),
+    builder: (context, state) => BlocProvider(
+      create: (context) => sl<AuthCubit>(),
+      child: const LoginScreen(),
+    ),
   );
 
   static final GoRoute _categoriesRoutes = GoRoute(
@@ -73,7 +76,11 @@ class AppRouter {
 
       return BlocProvider(
         create: (context) => sl<ProductsCubit>()
-          ..fetchProduct(categoryId: int.tryParse(state.uri.queryParameters['categoryId'] ?? '')),
+          ..fetchProducts(
+            categoryId: int.tryParse(
+              state.uri.queryParameters['categoryId'] ?? '',
+            ),
+          ),
         child: ProductsScreen(appBarTitle: extra),
       );
     },
@@ -81,11 +88,15 @@ class AppRouter {
       GoRoute(
         path: RouterConsts.productDetailsScreenPath,
         builder: (context, state) {
-          final Map<String, dynamic> extra = state.extra! as Map<String, dynamic>;
+          final Map<String, dynamic> extra =
+              state.extra! as Map<String, dynamic>;
 
           return BlocProvider(
             create: (context) => sl<FetchCategoriesCubit>()..fetchCategories(),
-            child: ProductDetailsScreen(product: extra['product'], onDelete: extra['onDelete']),
+            child: ProductDetailsScreen(
+              product: extra['product'],
+              onDelete: extra['onDelete'],
+            ),
           );
         },
       ),

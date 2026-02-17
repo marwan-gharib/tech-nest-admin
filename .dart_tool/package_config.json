@@ -248,6 +248,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "flutter_staggered_grid_view",
+      "rootUri": "file:///C:/Users/marwa/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_staggered_grid_view-0.7.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "flutter_test",
       "rootUri": "file:///C:/Users/marwa/Downloads/flutter_windows_3.32.7-stable/flutter/packages/flutter_test",
       "packageUri": "lib/",
@@ -360,6 +366,12 @@
       "rootUri": "file:///C:/Users/marwa/AppData/Local/Pub/Cache/hosted/pub.dev/image_picker_windows-0.2.2",
       "packageUri": "lib/",
       "languageVersion": "3.6"
+    },
+    {
+      "name": "infinite_scroll_pagination",
+      "rootUri": "file:///C:/Users/marwa/AppData/Local/Pub/Cache/hosted/pub.dev/infinite_scroll_pagination-5.1.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
     },
     {
       "name": "io",
@@ -630,6 +642,12 @@
       "rootUri": "file:///C:/Users/marwa/Downloads/flutter_windows_3.32.7-stable/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
       "languageVersion": "3.9"
+    },
+    {
+      "name": "sliver_tools",
+      "rootUri": "file:///C:/Users/marwa/AppData/Local/Pub/Cache/hosted/pub.dev/sliver_tools-0.2.12",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
     },
     {
       "name": "source_map_stack_trace",

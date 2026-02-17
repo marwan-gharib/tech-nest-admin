@@ -28,6 +28,7 @@ dependencies:
   awesome_dialog:
   count_stepper:
   cached_network_image:
+  infinite_scroll_pagination: ^5.1.1
 
 dev_dependencies:
   flutter_test:

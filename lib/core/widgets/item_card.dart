@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tech_nest_admin/core/constants/assets.dart';
 import 'package:tech_nest_admin/core/constants/endpoints.dart';
 
@@ -69,9 +70,15 @@ class _ItemCardState extends State<ItemCard>
       child: ClipRRect(
         borderRadius: BorderRadiusGeometry.circular(15),
         child: CachedNetworkImage(
+          memCacheHeight: 300,
+          memCacheWidth: 300,
+          fit: BoxFit.cover,
           imageUrl: "${Endpoints.baseUrl}${widget.imgUrl}",
-          imageBuilder: (context, imageProvider) =>
-              Image(image: imageProvider, fit: BoxFit.cover),
+          placeholder: (context, url) => Center(
+            child: SpinKitWaveSpinner(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
           errorWidget: (context, url, error) => Image.asset(
             Assets.brokenImage,
             color: Theme.of(context).shadowColor,

@@ -22,6 +22,7 @@
         "get_it",
         "go_router",
         "image_picker",
+        "infinite_scroll_pagination",
         "shared_preferences",
         "skeletonizer"
       ],
@@ -53,6 +54,17 @@
         "stream_channel",
         "test_api",
         "vector_math"
+      ]
+    },
+    {
+      "name": "infinite_scroll_pagination",
+      "version": "5.1.1",
+      "dependencies": [
+        "collection",
+        "flutter",
+        "flutter_staggered_grid_view",
+        "meta",
+        "sliver_tools"
       ]
     },
     {
@@ -298,6 +310,20 @@
         "stream_channel",
         "string_scanner",
         "term_glyph"
+      ]
+    },
+    {
+      "name": "sliver_tools",
+      "version": "0.2.12",
+      "dependencies": [
+        "flutter"
+      ]
+    },
+    {
+      "name": "flutter_staggered_grid_view",
+      "version": "0.7.0",
+      "dependencies": [
+        "flutter"
       ]
     },
     {

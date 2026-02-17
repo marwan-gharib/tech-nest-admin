@@ -20,7 +20,8 @@ class ProductsCubit extends Cubit<ProductsState> {
 
   XFile? productPicture;
 
-  int _page = 1;
+  int _currentPage = 1;
+  bool _hasReachedMax = false;
 
   ProductsCubit(
     this._addProductUseCase,
@@ -37,7 +38,10 @@ class ProductsCubit extends Cubit<ProductsState> {
     required int categoryId,
   }) async {
     final currentState = state;
-    if (currentState is! ProductsLoaded) return;
+    if (currentState is! ProductsLoaded) {
+      emit(const ProductsFailed(message: "Failed to add product."));
+      return;
+    }
 
     if (productPicture == null) {
       emit(const ProductsFailed(message: "Please select an image"));
@@ -75,7 +79,10 @@ class ProductsCubit extends Cubit<ProductsState> {
     required int categoryId,
   }) async {
     final currentState = state;
-    if (currentState is! ProductsLoaded) return;
+    if (currentState is! ProductsLoaded) {
+      emit(const ProductsFailed(message: "Failed to update product."));
+      return;
+    }
 
     final res = await _updateProductUseCase.call(
       params: ProductParams(
@@ -102,7 +109,10 @@ class ProductsCubit extends Cubit<ProductsState> {
 
   Future<void> deleteProduct({required int productId}) async {
     final currentState = state;
-    if (currentState is! ProductsLoaded) return;
+    if (currentState is! ProductsLoaded) {
+      emit(const ProductsFailed(message: "Failed to delete product."));
+      return;
+    }
 
     final res = await _deleteProductUseCase.call(productId: productId);
 
@@ -116,47 +126,49 @@ class ProductsCubit extends Cubit<ProductsState> {
     });
   }
 
-  Future<void> fetchProduct({int? categoryId, bool loadMore = false}) async {
-    if (state is ProductsLoaded) {
-      final currentState = state as ProductsLoaded;
+  Future<void> fetchProducts({int? categoryId, bool loadMore = false}) async {
+    if (!loadMore) {
+      _currentPage = 1;
+      _hasReachedMax = false;
+    }
 
-      if (currentState.hasReachedMax) return;
+    if (!loadMore) emit(const ProductsLoading());
 
-      if (loadMore) {
-        _page++;
-        emit(
-          ProductsLoaded(products: currentState.products, isLoadingMore: true),
-        );
+    if (_hasReachedMax && loadMore) return;
+
+    if (loadMore) {
+      final currentState = state;
+      if (currentState is ProductsLoaded) {
+        emit(currentState.copyWith(isLoadingMore: true));
       }
+      _currentPage++;
+    }
 
-      final res = await _getProductsUseCase.call(
-        categoryId: categoryId,
-        page: _page,
-      );
+    final res = await _getProductsUseCase.call(
+      categoryId: categoryId,
+      page: _currentPage,
+    );
 
-      res.fold((l) => emit(ProductsFailed(message: l.message)), (newProducts) {
+    res.fold((failure) => emit(ProductsFailed(message: failure.message)), (
+      newProducts,
+    ) {
+      _hasReachedMax = newProducts.isEmpty;
+
+      final currentState = state;
+
+      if (currentState is ProductsLoaded) {
         emit(
-          ProductsLoaded(
-            products: loadMore
-                ? [...currentState.products, ...newProducts]
-                : newProducts,
+          currentState.copyWith(
+            products: [...currentState.products, ...newProducts],
             isLoadingMore: false,
-            hasReachedMax: newProducts.isEmpty,
+            hasReachedMax: _hasReachedMax,
           ),
         );
-      });
-    } else {
-      emit(const ProductsLoading());
-
-      final res = await _getProductsUseCase.call(
-        categoryId: categoryId,
-        page: 1,
-      );
-
-      res.fold(
-        (failure) => emit(ProductsFailed(message: failure.message)),
-        (newProducts) => emit(ProductsLoaded(products: newProducts)),
-      );
-    }
+      } else {
+        emit(
+          ProductsLoaded(products: newProducts, hasReachedMax: _hasReachedMax),
+        );
+      }
+    });
   }
 }

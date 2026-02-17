@@ -26,6 +26,18 @@ final class ProductsLoaded extends ProductsState {
     this.hasReachedMax = false,
   });
 
+  ProductsLoaded copyWith({
+    List<ProductEntity>? products,
+    bool? isLoadingMore,
+    bool? hasReachedMax,
+  }) {
+    return ProductsLoaded(
+      products: products ?? this.products,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      hasReachedMax: hasReachedMax ?? this.hasReachedMax,
+    );
+  }
+
   @override
   List<Object> get props => [products, isLoadingMore, hasReachedMax];
 }

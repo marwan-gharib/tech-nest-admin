@@ -19,36 +19,16 @@ import 'package:tech_nest_admin/features/products/presentation/cubit/products_cu
 import 'package:tech_nest_admin/features/products/presentation/models/product_form.dart';
 import 'package:tech_nest_admin/features/products/presentation/widgets/products_dialoge.dart';
 
-class ProductsScreen extends StatefulWidget {
+class ProductsScreen extends StatelessWidget {
   final String? appBarTitle;
 
   const ProductsScreen({super.key, this.appBarTitle});
 
   @override
-  State<ProductsScreen> createState() => _ProductsScreenState();
-}
-
-class _ProductsScreenState extends State<ProductsScreen> {
-  late final ScrollController _scrollController;
-
-  @override
-  void initState() {
-    _scrollController = ScrollController();
-
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.appBarTitle ?? "Products")),
+        appBar: AppBar(title: Text(appBarTitle ?? "Products")),
         body: BlocConsumer<ProductsCubit, ProductsState>(
           listener: _listener,
           builder: _builder,
@@ -83,53 +63,46 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
       return NotificationListener<ScrollNotification>(
         onNotification: (notification) {
-          if (notification.metrics.pixels >=
-              notification.metrics.maxScrollExtent - 100) {
-            context.read<ProductsCubit>().fetchProduct(loadMore: true);
+          if (notification is ScrollEndNotification &&
+              notification.metrics.extentAfter < 300 &&
+              !state.hasReachedMax) {
+            context.read<ProductsCubit>().fetchProducts(loadMore: true);
           }
-          return true;
+          return false;
         },
-        child: Column(
-          children: [
-            Expanded(
-              child: CustomGridWidget(
-                scrollController: _scrollController,
-                items: products,
-                itemBuilder: (product) => Hero(
-                  tag: product.id,
-                  child: Material(
-                    borderRadius: BorderRadius.circular(12),
-                    type: MaterialType.transparency,
-                    child: ItemCard(
-                      name: product.name,
-                      imgUrl: product.imgUrl,
-                      onEdit: () => _onEditPressed(context, product: product),
-                      onDelete: () => _onDeletePressed(
-                        context,
-                        productId: product.id,
-                        productName: product.name,
-                      ),
-                      onTap: () => context.push(
-                        "${RouterConsts.productsScreenPath}/${RouterConsts.productDetailsScreenPath}",
-                        extra: {
-                          "cubit": context.read<ProductsCubit>(),
-                          "product": product,
-                          "onDelete": () async => await _onDeletePressed(
-                            context,
-                            productName: product.name,
-                            productId: product.id,
-                          ),
-                        },
-                      ),
-                      price: product.price,
-                    ),
-                  ),
+        child: CustomGridWidget(
+          items: products,
+          isScrolling: state.isLoadingMore,
+          itemBuilder: (product) => Hero(
+            tag: product.id,
+            child: Material(
+              borderRadius: BorderRadius.circular(12),
+              type: MaterialType.transparency,
+              child: ItemCard(
+                name: product.name,
+                imgUrl: product.imgUrl,
+                onEdit: () => _onEditPressed(context, product: product),
+                onDelete: () => _onDeletePressed(
+                  context,
+                  productId: product.id,
+                  productName: product.name,
                 ),
+                onTap: () => context.push(
+                  "${RouterConsts.productsScreenPath}/${RouterConsts.productDetailsScreenPath}",
+                  extra: {
+                    "cubit": context.read<ProductsCubit>(),
+                    "product": product,
+                    "onDelete": () async => await _onDeletePressed(
+                      context,
+                      productName: product.name,
+                      productId: product.id,
+                    ),
+                  },
+                ),
+                price: product.price,
               ),
             ),
-            if (state.isLoadingMore)
-              const Center(child: CircularProgressIndicator()),
-          ],
+          ),
         ),
       );
     }
