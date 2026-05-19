@@ -1,6 +1,5 @@
 part of 'fetch_categories_cubit.dart';
 
-@immutable
 abstract class CategoriesState extends Equatable {
   const CategoriesState();
 
