@@ -89,7 +89,7 @@ Get the project running on your local machine in minutes.
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/your-org/tech-nest-admin.git
+git clone https://github.com/marwan-gharib/tech-nest-admin.git
 cd tech-nest-admin
 ```
 
